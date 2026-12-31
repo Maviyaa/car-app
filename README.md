@@ -1,10 +1,10 @@
-# Altis Studio 1.5 Beta
+# Altis Studio Beta
 
 Choose a 2015 Toyota Corolla Altis or a Pakistan Suzuki Alto AGS. Pick a colour and variant, then select **Preview dashboard**. The year and trim of the Alto can stay unspecified. Driver name and plate are optional.
 
 ## One Android installer
 
-Both cars use [the same signed APK](https://github.com/Maviyaa/car-app/releases/download/v1.5/Altis-Studio.apk). It requires Android 6 or later, a compatible current Android System WebView and permission to install apps on the head unit. It runs directly on Android. Android Auto and CarPlay projection cannot install this app.
+Both cars use [the same signed APK](https://car-app-psi-rose.vercel.app/api/download). It requires Android 6 or later, a compatible current Android System WebView and permission to install apps on the head unit. It runs directly on Android. Android Auto and CarPlay projection cannot install this app.
 
 1. Park the car and install the APK using the head unit's file manager. Restore any temporary installation permission afterwards.
 2. Open **Altis Studio** as an ordinary app. Select the car and tap **Start launcher**. The app remembers your choice. Use **Apps → My car** to switch later.
@@ -14,7 +14,7 @@ You can also set up your car on the website. Pick **Free Android APK → Save ca
 
 ## Optional updates
 
-Install **1.5** once over any previous beta, keeping the old app installed. Future versions can be downloaded from the launcher. It periodically checks a small [release file](updates.json) on GitHub while open. This request includes no driver name, plate, location or car readings.
+Install **1.5 or later** once over any earlier beta, keeping the old app installed. Future versions can be downloaded from the launcher. It periodically checks a small [release file](updates.json) on GitHub while open. This request includes no driver name, plate, location or car readings.
 
 - **Update now** downloads the new package after you choose it. While parked, follow the Android prompts to allow installation if required and confirm the update. The app checks file size, SHA-256, version, package and signer before opening Android's installer.
 - **Later** dismisses that version. Use **Settings → System → Check for updates** to revisit it manually.
@@ -37,12 +37,19 @@ Open [the owner dashboard](https://car-app-psi-rose.vercel.app/admin/) and enter
 - The all-time total and per-version figures are public GitHub Release asset counts. The dashboard refreshes while visible. Repeated downloads count. Installations, individual drivers, legacy raw links, the backup file, USB copies and native updater traffic are outside these metrics.
 - The website's main download button redirects to the same signed release file for both cars. The app saves aggregate website request counts by chosen model and Pakistan calendar day. No driver name, plate, GPS, device ID or address is stored by the counter. Hosting providers handle normal network requests.
 - The last 7 or 30 days can be exported to CSV. Vercel Runtime Cache yields estimates that may lose requests under concurrency or eviction. For durable atomic counters, configure a Redis REST store using `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` together. Only new requests enter that store. Request counters expire after 30 days.
-- For each new version publish the matching signed asset named `Altis-Studio.apk` in a GitHub release tagged `v<versionName>` before promoting the site. Keep the file in `downloads/` for the backup and installed clients. Verify the GitHub asset digest matches `updates.json`. Never count an install from a download.
+
+### Publish an Android update
+
+On the configured Windows build PC, start Laragon and open the owner dashboard. Choose **Publish update**. If your session predates this feature, sign out and sign in once. Allow local network access if prompted, or use **Open on this PC**.
+
+Choose a signed Altis Studio APK with a higher Android version code and version name. The build PC checks the package, signature and version. Add release notes, choose **Review update**, then **Publish update**. The APK and notes will become public. The publisher verifies the GitHub release asset and updates the installer and release file on main. Vercel redeploys from main. The launcher checks for updates while online and drivers choose whether to install.
+
+Publishing requires the configured local helper, Android build tools and authorized GitHub access on the build PC. The hosted dashboard contains no GitHub write token or APK signing key. Keep these credentials off the website.
 
 ## Deploy on Vercel
 
 Import the repository as a project with root directory `./`, framework **Other**, and no build step. Serve the repository root. Keep the install command from vercel.json so the Node functions can load the runtime cache SDK. No database credentials are required for estimated traffic. Use HTTPS for GPS, camera and offline support. For a static launcher preview without server functions use `python -m http.server 8000 --bind 127.0.0.1` and visit `http://localhost:8000`.
 
-The APK's SHA-256 digest is `632fc003d796a39f270460accb234aa067ff861336a8b30ee25ec48067178e46`. The installer is deliberately excluded from the offline browser cache.
+The current APK size and SHA-256 digest are in [updates.json](updates.json). The installer is deliberately excluded from the offline browser cache.
 
 Inter is bundled with its [font license](assets/Inter-LICENSE.txt). Toyota and Suzuki marks come from Simple Icons. Car artwork is illustrative. This independent beta is unaffiliated with Toyota or Suzuki.

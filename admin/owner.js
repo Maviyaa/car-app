@@ -15,6 +15,8 @@
  }
  function error(id,msg=''){set(id,msg);$(id).hidden=!msg}
  function clear(){
+   if(window.PublisherUI)PublisherUI.close();
+   window.dispatchEvent(new Event('studio-signed-out'));
    current++;data=null;days=[];loading=false;$('refresh').disabled=false;$('ownerLogin').reset();
    $('releases').replaceChildren();$('chart').replaceChildren();
    for(const id of ['total','period','latestCount','today','altis','alto','direct','stamp','periodNote','chartInfo','latestNote','source'])set(id,'');
@@ -130,6 +132,7 @@
    finally{$('logout').disabled=false}
  };
  $('refresh').onclick=refresh;
+ window.addEventListener('studio-published',()=>{refresh();setTimeout(()=>{if(data&&!document.hidden)refresh()},70000)});
  for(const b of document.querySelectorAll('[data-range]'))b.onclick=()=>{if(data){range=+b.dataset.range;draw()}};
  $('export').onclick=()=>{
    if(!data)return;

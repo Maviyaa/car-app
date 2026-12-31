@@ -3,13 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Downloads · Altis Studio</title>
+<title>Downloads and updates · Altis Studio</title>
 <meta name="theme-color" content="#090d13">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="/icons/icon.svg">
 <link rel="preload" as="font" type="font/woff2" href="/assets/inter.woff2" crossorigin>
 <link rel="stylesheet" href="/admin/owner.css">
+<link rel="stylesheet" href="/admin/publish.css">
 <script src="/admin/owner.js" defer></script>
+<script src="/admin/bridge.js" defer></script>
+<script src="/admin/publish.js" defer></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -38,7 +41,7 @@
  <form id="ownerLogin" class="card" method="post" action="/api/owner">
   <div class="lock"><svg><use href="#lockIcon"/></svg></div>
   <h2>Owner sign in</h2>
-  <p>Use your private key to view download reports.</p>
+  <p>Use your private key to view downloads and publish updates.</p>
   <label for="ownerKey">Owner key</label>
   <input type="password" id="ownerKey" name="key" placeholder="Paste your owner key" autocomplete="current-password" maxlength="192" required>
   <p role="alert" id="loginError" hidden></p>
@@ -51,6 +54,7 @@
  <div class="titlebar">
   <div><h1>Downloads</h1><p>Android launcher <span>·</span> Pakistan time</p></div>
   <div class="actions">
+   <button id="openPublisher" class="primary" type="button">Publish update</button>
    <div class="switch" role="group" aria-label="Website reporting period"><button data-range="7" aria-pressed="true">7 days</button><button data-range="30" aria-pressed="false">30 days</button></div>
    <button id="refresh" title="Refresh" aria-label="Refresh dashboard"><svg><use href="#refreshIcon"/></svg></button>
    <button id="export"><svg><use href="#downloadIcon"/></svg>Export CSV</button>
