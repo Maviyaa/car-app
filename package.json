@@ -6,6 +6,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@vercel/functions": "4.0.10"
+    "@vercel/functions": "4.0.10",
+    "jose": "6.3.1"
   }
 }

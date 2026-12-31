@@ -1,86 +1,81 @@
 (() => {
  'use strict';
- const site='https://car-app-psi-rose.vercel.app';
- const localOrigin='http://127.0.0.1';
- const localURL=localOrigin+'/car%20launcher/Altis%20Studio/publisher/';
- const local=location.origin===localOrigin&&location.href.startsWith(localURL);
- const endpoint=localURL+'index.php?action=';
- let child=null,confirm=null;
- const expired='Sign out of the dashboard, then sign back in to enable publishing.';
- async function permit(){
-   if(local){
-     if(!window.opener||window.opener.closed)throw Error('Open this window from the signed-in owner dashboard.');
-     return new Promise((resolve,reject)=>{
-       const id=crypto.randomUUID();
-       const timer=setTimeout(()=>{confirm=null;reject(Error(expired))},18000);
-       confirm={id,resolve:value=>{clearTimeout(timer);confirm=null;value?resolve(value):reject(Error(expired))}};
-       window.opener.postMessage({type:'altis-request',id},site);
-     });
-   }
-   if(location.origin!==site)throw Error('Open the production owner dashboard to publish.');
-   const response=await fetch('/api/owner?action=publish-permit',{
-     cache:'no-store',credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(15000)
-   });
-   if(!response.ok)throw Error(expired);
-   const data=await response.json();
-   if(typeof data.permit!=='string')throw Error('Refresh this page and sign in again.');
-   return data.permit;
- }
- async function send(action,body={},head){
-   const file=action==='inspect';
-   if(file&&(body.size<65536||body.size>67108864))throw Error('Choose a signed APK between 64 KB and 64 MB.');
-   const headers={'Content-Type':file?'application/octet-stream':'application/json','X-Altis-Permit':await permit()};
-   if(file)headers['X-Altis-Head']=head;
-   let response;
+ // Only the signed-in dashboard calls this API. The release runner handles GitHub access.
+ async function request(action,payload={},signal){
+   const timeout=new AbortController();
+   const stop=()=>timeout.abort();
+   if(signal?.aborted)throw Error('Upload stopped.');
+   signal?.addEventListener('abort',stop,{once:true});
+   const timer=setTimeout(stop,action==='inspect'||action==='publish'?120000:45000);
+   let response,data;
    try{
-     response=await fetch(endpoint+action,{
-       method:'POST',headers,mode:local?'same-origin':'cors',referrerPolicy:'no-referrer',
-       credentials:'omit',cache:'no-store',redirect:'error',body:file?body:JSON.stringify(body),
-       signal:AbortSignal.timeout(action==='publish'?270000:action==='inspect'?115000:50000)
+     response=await fetch('/api/publish?action='+action,{
+       method:'POST',headers:{'Content-Type':'application/json'},mode:'same-origin',credentials:'same-origin',
+       cache:'no-store',redirect:'error',referrerPolicy:'strict-origin-when-cross-origin',signal:timeout.signal,body:JSON.stringify(payload)
      });
+     data=await response.json().catch(()=>null);
    }catch{
-     throw Error(action==='publish'?'The connection ended. Reopen the manager to check the live version before retrying.':'Cannot reach this PC. Start Laragon and allow local network access, or choose Open on this PC.');
+     const error=Error(action==='publish'?'Could not confirm submission. Check the release before trying again.':'Connection interrupted. Please try again.');
+     error.transient=!signal?.aborted;
+     throw error;
+   }finally{
+     clearTimeout(timer);
+     signal?.removeEventListener('abort',stop);
    }
-   let result;
-   try{result=await response.json()}catch{throw Error('The local publisher did not respond. Check Laragon on the build PC.')}
-   if(!response.ok)throw Error(result.error||'Could not complete this request.');
-   return result;
+   if(!response.ok||!data||typeof data!=='object'){
+     const error=Error(typeof data?.error==='string'&&data.error.trim()?data.error.slice(0,420):
+       response.status===401?'Sign in again to publish an update.':'The update service did not respond. Please try again.');
+     error.transient=[408,429,500,502,503,504].includes(response.status);
+     throw error;
+   }
+   return data;
+ }
+ async function sendPart(payload,signal){
+   // An indexed part is safe to resend. Never automatically retry a publish request.
+   for(let attempt=0;;attempt++){
+     try{return await request('chunk',payload,signal)}
+     catch(error){
+       if(!error.transient||attempt>=2||signal.aborted)throw error;
+       await new Promise(resolve=>setTimeout(resolve,500*2**attempt));
+     }
+   }
+ }
+ function encode(buffer){
+   const bytes=new Uint8Array(buffer);
+   let result='';
+   for(let i=0;i<bytes.length;i+=16384)result+=String.fromCharCode(...bytes.subarray(i,i+16384));
+   return btoa(result);
+ }
+ async function inspect(file,head,onProgress,signal){
+   if(file.size<65536||file.size>67108864)throw Error('Choose a signed APK between 64 KB and 64 MB.');
+   const {upload,partSize}=await request('start',{size:file.size,head},signal);
+   if(typeof upload!=='string'||!upload||!Number.isSafeInteger(partSize)||partSize<65536||partSize>393216)
+     throw Error('Unable to start the upload. Please try again.');
+   const count=Math.ceil(file.size/partSize),group=new AbortController(),stop=()=>group.abort();
+   if(signal?.aborted)throw Error('Upload stopped.');
+   signal?.addEventListener('abort',stop,{once:true});
+   let next=0,done=0;
+   async function worker(){
+     while(next<count&&!group.signal.aborted){
+       const part=next++,offset=part*partSize;
+       const bytes=await file.slice(offset,offset+partSize).arrayBuffer();
+       await sendPart({upload,part,data:encode(bytes)},group.signal);
+       done+=bytes.byteLength;
+       onProgress?.(Math.floor(done/file.size*100));
+     }
+   }
+   try{
+     await Promise.all(Array.from({length:Math.min(count,3)},worker));
+     return await request('inspect',{upload,head},signal);
+   }finally{
+     group.abort();
+     signal?.removeEventListener('abort',stop);
+   }
  }
  window.PublishBridge={
-   localURL,
-   current:()=>send('current'),
-   inspect:(file,head)=>send('inspect',file,head),
-   publish:({ticket,notes,expectedHead})=>send('publish',{ticket,notes,expectedHead})
+   current:()=>request('current'),
+   inspect,
+   publish:({ticket,notes,expectedHead})=>request('publish',{ticket,notes,expectedHead}),
+   cancel:job=>request('cancel',{job})
  };
- // For browsers which require the build tools to run in a separate tab.
- // Only the tab we opened can request the scoped proof. No key or ticket in URLs.
- window.addEventListener('message',async e=>{
-   if(local){
-     if(e.origin===site&&e.source===window.opener&&e.data?.type==='altis-response'&&confirm&&confirm.id===e.data.id)confirm.resolve(e.data.proof);
-     return;
-   }
-   if(!child||child.closed||e.source!==child||e.origin!==localOrigin||document.getElementById('dashboard').hidden)return;
-   if(e.data?.type==='altis-published'){window.dispatchEvent(new Event('studio-published'));return}
-   if(e.data?.type!=='altis-request'||typeof e.data.id!=='string'||e.data.id.length>50)return;
-   const proof=await permit().catch(()=>null);
-   if(e.source===child&&!document.getElementById('dashboard').hidden)
-     e.source.postMessage({type:'altis-response',id:e.data.id,proof},localOrigin);
- });
- if(local){
-   window.addEventListener('DOMContentLoaded',()=>{
-     if(window.opener)document.getElementById('openPublisher').click();
-   });
-   window.addEventListener('studio-published',()=>window.opener?.postMessage({type:'altis-published'},site));
- }else{
-   document.addEventListener('click',event=>{
-     if(!event.target.closest('#publishLocal'))return;
-     event.preventDefault();
-     if(child&&!child.closed)child.close();
-     child=window.open(localURL,'_blank');
-   });
-   window.addEventListener('studio-signed-out',()=>{
-     if(child&&!child.closed)child.close();
-     child=null;
-   });
- }
 })();

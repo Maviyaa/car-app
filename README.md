@@ -40,11 +40,15 @@ Open [the owner dashboard](https://car-app-psi-rose.vercel.app/admin/) and enter
 
 ### Publish an Android update
 
-On the configured Windows build PC, start Laragon and open the owner dashboard. Choose **Publish update**. If your session predates this feature, sign out and sign in once. Allow local network access if prompted, or use **Open on this PC**.
+Open the production [owner dashboard](https://car-app-psi-rose.vercel.app/admin/) on a phone or computer. Choose **Publish update**, select the newer signed APK and add release notes. Check **Review update**, then confirm with **Publish update**. A queued update can be cancelled before processing starts. Reopen this panel to see progress.
 
-Choose a signed Altis Studio APK with a higher Android version code and version name. The build PC checks the package, signature and version. Add release notes, choose **Review update**, then **Publish update**. The APK and notes will become public. The publisher verifies the GitHub release asset and updates the installer and release file on main. Vercel redeploys from main. The launcher checks for updates while online and drivers choose whether to install.
+The website verifies the package, original signer and version. APKs up to 64 MiB upload in small parts. The upload and approval use temporary Vercel Runtime Cache storage in one region. Review within 30 minutes. If a request is still waiting after four hours or a file is evicted, check the live version first and upload again.
 
-Publishing requires the configured local helper, Android build tools and authorized GitHub access on the build PC. The hosted dashboard contains no GitHub write token or APK signing key. Keep these credentials off the website.
+The [Android release workflow](https://github.com/Maviyaa/car-app/actions/workflows/publish-android.yml) checks for approved releases about every 15 minutes. Scheduled checks can be delayed. For immediate processing choose **Run workflow** on main with the connection test unchecked. The connection test only checks identity and the current signed package. After 60 days without repository activity, [GitHub may disable scheduled runs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). Re-enable the workflow in Actions if needed.
+
+GitHub Actions uses a short-lived workflow identity and verifies the package again with Android SDK tools. It publishes the APK and notes to a GitHub release and updates downloads/Altis-Studio.apk and updates.json on main. The GitHub release and website can take different amounts of time to refresh. Drivers choose whether to install.
+
+Keep the signing key offline. This workflow needs no personal token. For optional immediate dispatch, configure ALTIS_DISPATCH_TOKEN on the production Vercel deployment only, with Actions write on this single repository. Keep owner keys and credentials out of the repository. The production host, repository ID, workflow path and original signing certificate are pinned.
 
 ## Deploy on Vercel
 

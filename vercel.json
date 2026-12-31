@@ -11,7 +11,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob: http://127.0.0.1/car%20launcher/Altis%20Studio/publisher/ https://api.open-meteo.com https://tile.openstreetmap.org; worker-src 'self' blob:; form-action 'none'; frame-src 'none'"
+          "value": "default-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://api.open-meteo.com https://tile.openstreetmap.org; worker-src 'self' blob:; form-action 'none'; frame-src 'none'"
         },
         {
           "key": "Referrer-Policy",

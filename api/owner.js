@@ -2,7 +2,6 @@
 
 const crypto = require('node:crypto');
 const COOKIE = '__Host-altis_owner';
-const PUBLISH_COOKIE = '__Host-altis_publish';
 const LIFETIME = 8 * 60 * 60;
 const MAX_BODY = 512;
 const REPO = 'Maviyaa/car-app';
@@ -43,41 +42,25 @@ function now() { return Math.floor(Date.now() / 1000); }
 function signable(host, ticket) {
   return Buffer.from(['altis-owner-v1', host.toLowerCase(), ticket].join('\n'));
 }
-function newSession() {
-  return (now() + LIFETIME) + '.' + crypto.randomBytes(16).toString('base64url');
-}
-function loginTicket(host, key, ticket=newSession()) {
+function loginTicket(host, key) {
+  const ticket = (now() + LIFETIME) + '.' + crypto.randomBytes(16).toString('base64url');
   return ticket + '.' + crypto.sign(null, signable(host,ticket), signingKey(key)).toString('base64url');
 }
-function readCookie(headers, name) {
-  const pair=(headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(name+'='));
-  return pair ? pair.slice(name.length+1) : '';
-}
-function authorized(headers,pub){
-  return verifyTicket(readCookie(headers,COOKIE),headers.host,pub);
-}
-function verifyTicket(token,host,pub) {
+function authorized(headers, pub) {
+  const pair = (headers.cookie || '').split(';').map(x=>x.trim()).find(x=>x.startsWith(COOKIE+'='));
+  if (!pair) return false;
+  const token = pair.slice(COOKIE.length+1);
   if (!/^\d{10}\.[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{86}$/.test(token)) return false;
   const [expires,nonce,sig] = token.split('.');
   const remaining = Number(expires) - now();
   if (remaining <= 0 || remaining > LIFETIME + 30) return false;
   const signature = Buffer.from(sig,'base64url');
   return signature.toString('base64url') === sig &&
-    crypto.verify(null, signable(host,expires+'.'+nonce),pub,signature);
+    crypto.verify(null, signable(headers.host,expires+'.'+nonce),pub,signature);
 }
-// The local publisher can verify an independent, scoped proof. The owner
-// session itself and the GitHub credentials never cross origins.
-function setSession(res, key, host) {
-  const session=newSession();
-  const cookie=(name,scope)=>name+'='+(key?loginTicket(scope,key,session):'')+
-    '; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age='+(key?LIFETIME:0);
-  res.setHeader('Set-Cookie',[cookie(COOKIE,host),cookie(PUBLISH_COOKIE,'publish@'+host)]);
-}
-function publishPermit(headers,pub){
-  const proof=readCookie(headers,PUBLISH_COOKIE);
-  const session=readCookie(headers,COOKIE);
-  if(proof.split('.').slice(0,2).join('.')!==session.split('.').slice(0,2).join('.'))return null;
-  return verifyTicket(proof,'publish@'+headers.host,pub)?proof:null;
+function setSession(res, value) {
+  res.setHeader('Set-Cookie', COOKIE+'='+value+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age='+
+    (value ? LIFETIME : 0));
 }
 function sameOrigin(headers) {
   const host = headers.host;
@@ -192,15 +175,10 @@ async function owner(req,res) {
       try { key = await readLogin(req); }
       catch (e) { return reply(res,[413,415].includes(e)?e:400,{error:'Invalid request.'}); }
       if (!validKey(key) || !crypto.timingSafeEqual(digest(key),hash)) return badLogin(res);
-      setSession(res,key,req.headers.host);
+      setSession(res,loginTicket(req.headers.host,key));
       return reply(res,200,{ok:true});
     }
     if (!authorized(req.headers,pub)) return reply(res,401,{error:'Please sign in.'});
-    if(new URL(req.url||'/api/owner','https://admin.invalid').searchParams.get('action')==='publish-permit'){
-      const permit=publishPermit(req.headers,pub);
-      if(!permit)return reply(res,401,{error:'Sign out and back in to enable publishing.'});
-      return reply(res,200,{permit});
-    }
     const [releases,history] = await Promise.all([releaseData(),siteHistory()]);
     return reply(res,200,{asOf:new Date().toISOString(),releases,history});
   } catch {
@@ -209,6 +187,9 @@ async function owner(req,res) {
 }
 module.exports = owner;
 module.exports.publicConfig = publicConfig;
-// Only used by the loopback service on the build machine.
-module.exports.verifyPublish = (proof,host,cfg) => verifyTicket(proof,'publish@'+host,
-  crypto.createPublicKey({key:Buffer.from(cfg.sessionPublicKey,'base64url'),format:'der',type:'spki'}));
+// Return an opaque session binding only to the server-side upload handler.
+module.exports.dashboardSession = headers => {
+  if (!sameOrigin(headers) || !authorized(headers,config().pub)) return null;
+  const signed=(headers.cookie||'').split(';').map(c=>c.trim()).find(c=>c.startsWith(COOKIE+'='));
+  return digest(signed).toString('hex');
+};
