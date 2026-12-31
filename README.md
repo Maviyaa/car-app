@@ -38,6 +38,12 @@ Open [the owner dashboard](https://car-app-psi-rose.vercel.app/admin/) and enter
 - The website's main download button redirects to the same signed release file for both cars. The app saves aggregate website request counts by chosen model and Pakistan calendar day. No driver name, plate, GPS, device ID or address is stored by the counter. Hosting providers handle normal network requests.
 - The last 7 or 30 days can be exported to CSV. Vercel Runtime Cache yields estimates that may lose requests under concurrency or eviction. For durable atomic counters, configure a Redis REST store using `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` together. Only new requests enter that store. Request counters expire after 30 days.
 
+### Optional panel reports
+
+In the 1.6 test build, **Settings → System → Panel check** shows Android hardware features and a recommended performance mode. The local check and the optional app scan do not submit a report. **Review report → Send once** shares only the panel model, Android API level, rounded memory, recommended mode and launcher version. The hosting service handles a normal HTTPS request.
+
+The dashboard shows estimated submission counts by model, Android API, RAM and recommended mode over the last 30 Pakistan calendar days. A panel can submit again after 24 hours. Counts may include repeats and can change if temporary cache entries expire. Each feature still needs a real-world test on the installed head unit.
+
 ### Publish an Android update
 
 Open the production [owner dashboard](https://car-app-psi-rose.vercel.app/admin/) on a phone or computer. Choose **Publish update**, select the newer signed APK and add release notes. Check **Review update**, then confirm with **Publish update**. A queued update can be cancelled before processing starts. Reopen this panel to see progress.

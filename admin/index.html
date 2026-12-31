@@ -10,6 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/inter.woff2" crossorigin>
 <link rel="stylesheet" href="/admin/owner.css">
 <link rel="stylesheet" href="/admin/publish.css">
+<link rel="stylesheet" href="/admin/panels.css">
+<script src="/admin/panels.js" defer></script>
 <script src="/admin/owner.js" defer></script>
 <script src="/admin/bridge.js" defer></script>
 <script src="/admin/publish.js" defer></script>
@@ -41,7 +43,7 @@
  <form id="ownerLogin" class="card" method="post" action="/api/owner">
   <div class="lock"><svg><use href="#lockIcon"/></svg></div>
   <h2>Owner sign in</h2>
-  <p>Use your private key to view downloads and publish updates.</p>
+  <p>Use your private key to view downloads, read panel reports and publish updates.</p>
   <label for="ownerKey">Owner key</label>
   <input type="password" id="ownerKey" name="key" placeholder="Paste your owner key" autocomplete="current-password" maxlength="192" required>
   <p role="alert" id="loginError" hidden></p>
@@ -83,6 +85,15 @@
  <article class="card versions">
   <div class="pair"><h2>Release history</h2><span>All time</span></div>
   <div class="tableFrame"><table><thead><tr><th>Version</th><th>Published</th><th>APK size</th><th>Downloads</th></tr></thead><tbody id="releases"></tbody></table></div>
+ </article>
+ <article id="panelReports" class="card" aria-labelledby="panelTitle">
+  <div class="pair"><h2 id="panelTitle">Panel reports</h2><span class="pill">Last 30 days</span></div>
+  <div id="panelNotice" role="status">Loading panel reports…</div>
+  <table id="panelTable" aria-label="Most reported Android panel configurations" hidden>
+   <thead><tr><th scope="col">Panel model</th><th scope="col">Android</th><th scope="col">RAM</th><th scope="col">Auto mode</th><th scope="col">Reports</th></tr></thead>
+   <tbody id="panelRows"></tbody>
+  </table>
+  <p class="caption">Drivers can choose to send a report from version 1.6 onwards. Totals are estimates and can include repeats. No device IDs are collected, so reports cannot confirm unique installs.</p>
  </article>
  <footer>GitHub counts release downloads, including repeats. Website requests show which car was selected when a download was requested. Neither measures installations or active drivers. Older direct links, USB copies and in-app updates are outside these counts.</footer>
 </section>

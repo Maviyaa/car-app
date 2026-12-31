@@ -109,6 +109,7 @@
      releaseRows();draw();
      set('stamp','Updated '+clock.format(new Date(report.asOf))+' PKT');
      mode('dashboard');error('error');error('loginError');
+     window.dispatchEvent(new Event('studio-report-ready'));
    }catch(e){
      if(request!==current)return;
      if(e.status===401||!data){
