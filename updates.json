@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "package": "work.altis.studio",
+  "versionCode": 6,
+  "versionName": "1.5",
+  "size": 4833071,
+  "sha256": "632fc003d796a39f270460accb234aa067ff861336a8b30ee25ec48067178e46",
+  "notes": "Choose when to update from the launcher. Get four extra dashboard colours and new theme options without reinstalling.",
+  "catalog": {
+    "themes": [
+      {
+        "name": "Solar Gold",
+        "color": "#ffd369"
+      },
+      {
+        "name": "Lagoon",
+        "color": "#4ee7de"
+      },
+      {
+        "name": "Lime",
+        "color": "#b3ef6c"
+      },
+      {
+        "name": "Blossom",
+        "color": "#ff9fda"
+      }
+    ]
+  }
+}

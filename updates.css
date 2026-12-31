@@ -1,0 +1,35 @@
+#updateRow>div{min-width:0}
+#updateStatus{overflow-wrap:anywhere}
+#updateCheck{min-height:44px;font-size:max(13px,calc(18 * var(--u)))}
+/* A non-modal card keeps the vehicle and launcher controls accessible. */
+#updatePrompt{
+ --edge:max(12px,var(--pad));--space:clamp(14px,2.6vh,24px);
+ position:fixed;right:var(--edge);bottom:var(--edge);z-index:16;
+ width:min(400px,calc(100% - 2 * var(--edge)));max-height:calc(100% - 2 * var(--edge));
+ overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;
+ padding:var(--space);border:1px solid rgba(var(--rgb),.28);border-radius:22px;
+ background:linear-gradient(145deg,#1d2734,#10161f 80%);box-shadow:0 8px 36px #0009;
+ font-size:clamp(14px,2vh,17px);line-height:1.4;
+}
+#openWarning:not([hidden])~#updatePrompt{bottom:calc(var(--edge) + 46px);max-height:calc(100% - 2 * var(--edge) - 46px)}
+#updatePrompt header,#updatePrompt footer{display:flex;gap:12px;align-items:center}
+#updatePrompt header svg{box-sizing:content-box;flex:none;padding:11px;color:var(--accent);background:rgba(var(--rgb),.11);border-radius:15px}
+#updatePrompt h2{font-size:1.34em;font-weight:610;letter-spacing:-.035em;line-height:1.25}
+#updateInfo{margin-top:2px;color:var(--accent);font-weight:500}
+#updateNotes{margin-top:var(--space);white-space:pre-line;overflow:auto;max-height:min(18vh,7em);color:#d6dfef;font-weight:440}
+#updateNotes:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#updateAdvice{margin-top:12px;color:#b4c2d4;font-weight:460}
+#updatePrompt footer{margin-top:var(--space)}
+#updatePrompt button{flex:1;border-radius:99px;min-height:48px;padding:8px 10px;line-height:1.2;background:#283445;font-size:1.04em;font-weight:600}
+#updatePrompt #updateNow{flex:1.4;background:var(--accent);color:#08141e}
+#updateProgress{display:block;margin-top:var(--space);width:100%;height:6px;appearance:none;-webkit-appearance:none;border:0}
+#updateProgress::-webkit-progress-bar{background:#2c3a49;border-radius:99px}
+#updateProgress::-webkit-progress-value{background:var(--accent);border-radius:99px}
+@media(max-height:360px){
+ #updatePrompt{--space:12px;--edge:8px}
+ #updateNotes{max-height:14vh}
+ #updateAdvice{margin-top:8px}
+}
+@media(max-aspect-ratio:4/5){
+ #updateRow>div:first-child{max-width:100%}
+}

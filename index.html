@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="parking-art.css">
 <link rel="stylesheet" href="instruments.css">
 <link rel="stylesheet" href="profile.css">
+<link rel="stylesheet" href="updates.css">
 <link rel="stylesheet" href="demo.css">
 </head>
 <body>
@@ -125,6 +126,7 @@
         <div class="row"><label>Local weather</label><button class="capsule" data-view="weather">Choose city</button></div>
       </section>
       <section id="system" hidden>
+        <div class="row androidOnly" id="updateRow" hidden><div><label for="updateCheck">Launcher updates</label><p id="updateStatus" role="status">Checks automatically when online.</p></div><button class="capsule" id="updateCheck">Check for updates</button></div>
         <div class="row"><div><label>Quick controls</label><p>Connections, sound, brightness and favourite apps.</p></div><button class="capsule" data-view="controls">Controls</button></div>
         <div class="row"><div><label>Car devices</label><p>Camera, steering buttons and phone projection apps.</p></div><button class="capsule" id="systemDevices">Set up</button></div>
         <div class="row androidOnly"><div><label>Default Home app</label><p>Use Altis Studio or switch back to your previous launcher.</p></div><button class="capsule" data-os="homeSettings">Choose Home</button></div>
@@ -132,7 +134,7 @@
         <div class="row androidOnly"><label>Bluetooth devices</label><button class="capsule" data-os="bluetoothSettings">Connect</button></div>
         <div class="row androidOnly"><label>Android location services</label><button class="capsule" data-os="locationSettings">Location</button></div>
         <div class="row webOnly"><div><label>Browser preview</label><p>Demo preferences stay in this browser tab. Live maps request tiles for the viewed area from OpenStreetMap. Location and camera are optional.</p></div></div>
-        <div class="row"><div><label>Altis Studio · 1.4 Beta</label><p>One launcher for Corolla Altis and Alto AGS. Vehicle status is read-only. Use Vehicle to check available inputs and your device details.</p></div></div>
+        <div class="row"><div><label>Altis Studio · 1.5 Beta</label><p>One launcher for Corolla Altis and Alto AGS. Vehicle status is read-only. Use Vehicle to check available inputs and your device details.</p></div></div>
       </section>
     </article>
   </div>
@@ -174,7 +176,9 @@
 <script src="parking-art.js"></script>
 <script src="car-devices.js"></script>
 <script src="instruments.js"></script>
+<script src="catalog.js"></script>
 <script src="profile.js"></script>
+<script src="updates.js"></script>
 <dialog id="installInfo" aria-labelledby="installHeading"><h2 id="installHeading">Install Altis Studio</h2><p id="installSteps"></p><button id="installClose">Got it</button></dialog>
 <script src="app.js"></script>
 <script src="demo.js"></script>

@@ -10,7 +10,9 @@ window.ProfileSetup.start(function initializeLauncher(){
  document.body.classList.toggle('reduce',prefs.motion);
  const save=()=>{try{sessionStorage.setItem(key,JSON.stringify(prefs))}catch{}};
  const same=(sel,str)=>each(sel,el=>{if(el.textContent!==str)el.textContent=str});
- const colors=[['Ice','#71dbff'],['Glacier','#8ba9ff'],['Orchid','#c2a0ff'],['Rose','#ff7b9e'],['Ember','#ffb162'],['Mint','#64e6b2']];
+ const presets=[['Ice','#71dbff'],['Glacier','#8ba9ff'],['Orchid','#c2a0ff'],['Rose','#ff7b9e'],['Ember','#ffb162'],['Mint','#64e6b2']];
+ if(!Number.isInteger(prefs.accent)||!presets[prefs.accent])prefs.accent=0;
+ let colors=[];
  let tab='garage',page='home',toneTimer,toastTimer,hideTimer,closeTimer,tripStart=Date.now(),firstApp=true;
 
  const isNative=!!native;
@@ -45,6 +47,7 @@ window.ProfileSetup.start(function initializeLauncher(){
  window.onAltisBack=()=>{
    if(ProfileSetup.active())return ProfileSetup.back();
    if(!$('welcomeScreen').hidden){endWelcome(true);return true}
+   if(window.StudioUpdates&&StudioUpdates.back())return true;
    if(page==='instruments')return instruments.back();
    if(page==='controls'&&controls.back())return true;
    if(page==='vehicle'&&vehicle.back())return true;
@@ -67,6 +70,7 @@ window.ProfileSetup.start(function initializeLauncher(){
  };
  const pad=n=>String(n).padStart(2,'0');
  function tick(){
+   if(window.StudioUpdates)StudioUpdates.refresh();
    const now=new Date(),h=now.getHours(),mins=Math.max(0,Math.floor((Date.now()-tripStart)/60000));
    same('.time',(prefs.hours?pad(h):h%12||12)+':'+pad(now.getMinutes()));
    same('.meridian',prefs.hours?'':h<12?'AM':'PM');
@@ -103,10 +107,61 @@ window.ProfileSetup.start(function initializeLauncher(){
    $('resetPhoto').hidden=!custom;$('prevPaint').hidden=$('nextPaint').hidden=custom;
    each('#paints button',(el,index)=>{el.setAttribute('aria-pressed',String(!custom&&prefs.paint===index));el.disabled=custom});
  }
- function setAccent(index){
-   prefs.accent=index;save();const hex=colors[index][1],css=document.documentElement.style;
+ const swatches=$('accents'),accentName=document.createElement('small');
+ accentName.id='accentName';swatches.previousElementSibling.appendChild(accentName);
+ swatches.setAttribute('role','group');swatches.setAttribute('aria-label','Accent colour');
+ function luminance(hex){
+   const [r,g,b]=hex.slice(1).match(/../g).map(pair=>{
+     const c=parseInt(pair,16)/255;
+     return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);
+   });
+   return .2126*r+.7152*g+.0722*b;
+ }
+ const minLuminance=4.5*(luminance('#1b2431')+.05)-.05;
+ function catalogColors(catalog){
+   if(!catalog||!Array.isArray(catalog.themes))return null;
+   const list=presets.slice();
+   for(const theme of catalog.themes.slice(0,6)){
+     if(!theme||typeof theme!=='object'||Array.isArray(theme))continue;
+     const keys=Object.keys(theme);
+     if(keys.length!==2||!keys.includes('name')||!keys.includes('color'))continue;
+     const {name,color}=theme;
+     if(typeof name!=='string'||name.length>20||!/^[A-Za-z][A-Za-z0-9]*(?:[ -][A-Za-z0-9]+)*$/.test(name))continue;
+     if(typeof color!=='string'||!/^#[0-9a-fA-F]{6}$/.test(color)||luminance(color)<minLuminance)continue;
+     const hex=color.toLowerCase();
+     if(!list.some(([n,c])=>c===hex||n.toLowerCase()===name.toLowerCase()))list.push([name,hex]);
+   }
+   // Only an explicitly empty list clears a valid catalog.
+   return catalog.themes.length&&list.length===presets.length?null:list;
+ }
+ function setAccent(index,remember=true){
+   const [name,hex]=colors[index],css=document.documentElement.style;
+   if(remember){
+     // Keep the last built-in index as an offline fallback. Extras may be reordered.
+     if(index<presets.length){prefs.accent=index;delete prefs.accentColor}
+     else prefs.accentColor=hex;
+     save();
+   }
+   accentName.textContent=name;
+   each('#accents button',(el,n)=>el.setAttribute('aria-pressed',String(n===index)));
+   if(css.getPropertyValue('--accent')===hex)return;
    css.setProperty('--accent',hex);css.setProperty('--rgb',hex.slice(1).match(/../g).map(x=>parseInt(x,16)).join(','));
-   each('#accents button',(el,n)=>el.setAttribute('aria-pressed',String(n===index)));Player.visible();
+   Player.visible();
+ }
+ function refreshAccents(catalog){
+   const validated=catalogColors(catalog);
+   if(!validated&&colors.length)return false;
+   const next=validated||presets;
+   if(next.length===colors.length&&next.every(([n,c],i)=>n===colors[i][0]&&c===colors[i][1]))return;
+   const focused=colors[Array.prototype.indexOf.call(swatches.children,document.activeElement)];
+   colors=next;swatches.textContent='';addOptions(colors,'accents',setAccent);
+   const saved=colors.findIndex(([,hex])=>hex===prefs.accentColor);
+   const selected=saved<0?prefs.accent:saved;
+   setAccent(selected,false);
+   if(focused){
+     const index=colors.findIndex(([,hex])=>hex===focused[1]);
+     swatches.children[index<0?selected:index].focus();
+   }
  }
  function addOptions(list,root,select){
    list.forEach(([name,color],i)=>{
@@ -115,7 +170,7 @@ window.ProfileSetup.start(function initializeLauncher(){
    });
  }
  const paint=n=>{prefs.paint=(n+Garage.paints.length)%Garage.paints.length;save();renderCar()};
- addOptions(Garage.paints,'paints',paint);addOptions(colors,'accents',setAccent);
+ addOptions(Garage.paints,'paints',paint);
  $('prevPaint').onclick=()=>paint(prefs.paint-1);$('nextPaint').onclick=()=>paint(prefs.paint+1);
  $('mainCar').onclick=()=>go('vehicle');
  $('mainCar').role='button';$('mainCar').tabIndex=0;$('mainCar').setAttribute('aria-label','Vehicle status');
@@ -292,7 +347,8 @@ window.ProfileSetup.start(function initializeLauncher(){
  window.showInstruments=instruments.open;
  $('systemDevices').onclick=()=>instruments.open('devices');
  const vehicle=window.createVehicleView({renderCar,instruments,stopWelcome:()=>endWelcome(true)});
- Player.mount();Atlas.mount();openTab('garage');setAccent(prefs.accent);applyBrightness();
+ Player.mount();Atlas.mount();openTab('garage');refreshAccents(window.StudioCatalog);applyBrightness();
+ window.onStudioCatalog=refreshAccents;
  const controls=window.createQuickControls({prefs,save,configure,applyBrightness,setNight});
  syncNight();
  document.body.classList.toggle('reduce',prefs.motion);

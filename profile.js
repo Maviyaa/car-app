@@ -5,6 +5,16 @@
    altis:{make:'Toyota',name:'Corolla Altis',badge:'assets/toyota.svg',plate:'ALTIS',type:'Sedan',trims:[['','Altis'],['16','Altis 1.6'],['18','Altis 1.8'],['grande','Altis Grande']]},
    alto:{make:'Suzuki',name:'Alto',badge:'assets/suzuki.svg',plate:'ALTO',type:'Hatchback',trims:[['','AGS'],['vxr','VXR AGS'],['vxl','VXL AGS']]}
  };
+ // Extra trim labels share their model's artwork. Never execute remote model code.
+ function variants(catalog){
+   if(!catalog||!Array.isArray(catalog.variants))return;
+   for(const item of catalog.variants){
+     const list=model[item.car].trims;
+     if(list.length>=16||list.some(([id])=>id===item.id))continue;
+     list.push([item.id,item.name]);
+     if(opened&&selection&&selection.car===item.car)$('setupTrim').add(new Option(item.name,item.id));
+   }
+ }
  const key='studio.profile.v1';
  const maxYear=Math.min(2100,Math.max(2027,new Date().getFullYear()));
  const settingsKey=car=>car==='alto'?'altis.studio.alto.v1':'altis.studio.settings.v1';
@@ -29,6 +39,7 @@
    return ['altis','alto'].includes(c)?defaults(c):null;
  }
  let selection,opened=false,started=false,boot,webFile='',notice='',drafts={};
+ variants(window.StudioCatalog);
  const host=$('setup');
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened&&!started)cancel()});
  const dIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>';
@@ -185,7 +196,7 @@
  }
  window.onAltisSetupReady=()=>{const p=pending();if(p)open(p);else message('Choose a valid Alto or Altis profile.')};
  window.onAltisSetupError=reason=>{if(reason!=='cancelled')message('Profile unavailable. Choose a small Altis Studio JSON file.')};
- window.ProfileSetup={open:()=>open(null),back:cancel,active:()=>opened,start(fn){
+ window.ProfileSetup={variants,open:()=>open(null),back:cancel,active:()=>opened,start(fn){
    boot=fn;
    const incoming=pending(),p=current();
    if(incoming||!p){
