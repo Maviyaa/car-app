@@ -325,6 +325,194 @@
     </g>`;
   }
 
+
+  // Short bonnet and a flat, full-length roof. The vertical rear glass and
+  // tailgate lift together around the hinge at the top of the hatch.
+  const altoShell='M0 4 Q74 4 111 13 Q142 18 145 56 L151 171 V610 Q151 667 136 683 Q127 697 0 697 Q-127 697 -136 683 Q-151 667 -151 610 V171 L-145 56 Q-142 18 -111 13 Q-74 4 0 4Z';
+  const altoHood='M-77 35 Q0 40 77 35 L111 63 121 129 Q0 111 -121 129 L-111 63Z';
+  const altoHatch='M-114 558 Q0 571 114 558 L128 641 Q127 664 109 670 Q0 682 -109 670 Q-127 664 -128 641Z';
+  function altoNose() {
+    return `
+      <path d="M-138 59 Q-132 11 -80 11 Q0 5 80 11 Q132 11 138 59 L120 133 H-120Z" fill="url(#va-bonnet)"/>
+      <path d="M-110 20 Q0 6 110 20" fill="none" stroke="#fff" stroke-width="3" opacity=".82"/>
+      <path d="M-76 33 Q0 37 76 33" fill="none" stroke="#455362" stroke-width="2.2"/>
+      <path d="M-74 37 Q0 41 74 37" fill="none" stroke="#fff" stroke-width="2.2" opacity=".77"/>
+      <path d="M-64 28V17 M-52 28V17 M-40 28V17 M-28 28V17 M28 24H61" stroke="#15212b" stroke-width="7" stroke-linecap="round"/>
+      <g transform="translate(0 23) rotate(180) scale(1.13 .82)">
+        <path d="M0-10 12-3 7 0 0-4 -2-3 12 4 0 10 -12 3 -7 0 0 4 2 3 -12-4Z" fill="url(#va-steel)" stroke="#192735" stroke-width="1.5"/>
+      </g>
+      ${bothSides(()=>`
+        <path d="M76 25 L113 18 Q134 17 138 35 L140 62 Q139 76 128 78 L88 59 Q77 55 76 46Z" fill="#192530" stroke="#526473" stroke-width="2.5"/>
+        <path d="M81 29 115 23 Q129 20 132 35 L135 63 Q134 71 127 71 L86 52 Q80 48 81 29Z" fill="url(#va-headlamp-off)"/>
+        <path d="M83 30 L91 29 93 51 84 46Z" fill="#c78141"/>
+        <ellipse cx="113" cy="43" rx="18" ry="16" fill="url(#va-steel)" stroke="#273440" stroke-width="2"/>
+        <circle cx="113" cy="43" r="11" fill="#44586b" stroke="#b4c7d7" stroke-width="2.8"/>
+        <circle cx="113" cy="43" r="6" fill="#182738"/>
+        <path d="M93 29 118 24 Q129 22 132 36" fill="none" stroke="#e0edff" stroke-width="2.6"/>
+        <g class="va-lit-lamp">
+          <path d="M95 28 114 23 Q129 20 132 35 L135 63 130 67 95 53Z" fill="url(#va-headlamp)"/>
+          <ellipse cx="113" cy="43" rx="30" ry="23" fill="#b4e6ff" filter="url(#va-blur)"/>
+          <ellipse cx="113" cy="43" rx="16" ry="14" fill="#f6ffff"/>
+          <path d="M94 29 Q123 19 128 27 L134 53" stroke="#f8feff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+        </g>
+        <path d="M81 56 Q118 75 119 128 L130 130 Q124 81 112 69Z" fill="#405e74" opacity=".26"/>
+        <path d="M84 58 Q106 74 114 127" fill="none" stroke="#fff" opacity=".86" stroke-width="3.6"/>
+        <path d="M139 76 Q145 120 140 153" fill="none" stroke="#8093a1" stroke-width="2.6"/>
+        <path d="M137 78 Q140 125 136 151" fill="none" stroke="#f6fbff" opacity=".82" stroke-width="2.3"/>
+      `)}
+      <path d="M-127 132 Q-127 126 -114 124 Q0 105 114 124 Q127 126 127 132 L105 238 Q0 225 -105 238Z" stroke="#536573" stroke-width="2.5" fill="#071321"/>
+      <path d="M-120 137 Q0 113 120 137 L100 227 Q0 216 -100 227Z" fill="url(#va-windshield)"/>
+      <path d="M-118 137 Q-76 126 -31 128 L-78 223 L-100 226Z M37 129 L72 131 25 222 -7 221Z" fill="#d9eeff" opacity=".11"/>
+      <path d="M-116 137 Q0 114 116 137 M-99 225 Q0 213 99 225" stroke="#728da2" stroke-width="2.3" fill="none"/>
+      <path d="M-110 137 -30 127 -18 132 M-27 132 76 126 88 135" fill="none" stroke="#071423" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M-65 132 V140 M57 131 V137" stroke="#8799a8" stroke-width="2"/>
+      <rect x="-16" y="207" width="32" height="9" rx="4" fill="#0d1a29"/>
+    `;
+  }
+
+  function altoRoof() {
+    return `
+      <path d="M-105 225 Q0 213 105 225 C115 309 115 461 112 562 Q0 578 -112 562 C-115 461 -115 309 -105 225Z" fill="url(#va-roof)" stroke="#a4b4bf" stroke-width="2"/>
+      <path d="M-94 232 Q0 221 94 232" stroke="#f5fcff" fill="none" stroke-width="3.5" opacity=".69"/>
+      ${bothSides(()=>`
+        <path d="M128 132 Q109 222 110 261 L116 562" fill="none" stroke="#f9fcff" stroke-width="6" opacity=".84"/>
+        <path d="M131 136 Q113 223 114 259 L119 567" stroke="#374e60" fill="none" stroke-width="3.5"/>
+        <path d="M128 141 Q108 225 108 260 L112 554" stroke="#b0c2d1" fill="none" stroke-width="2"/>
+        <path d="M88 260 Q85 245 83 259 L86 524 Q88 542 92 528Z" fill="#435769" opacity=".13"/>
+        <path d="M86 259 L89 526" fill="none" stroke="#fff" stroke-width="2.6" opacity=".6"/>
+        <path d="M57 271 Q54 255 52 273 L54 522 Q57 537 59 521Z" fill="#435769" opacity=".08"/>
+        <path d="M56 271 L57 518" fill="none" stroke="#fff" stroke-width="2" opacity=".48"/>
+      `)}
+      <path d="M-107 552 Q0 563 107 552" fill="none" stroke="#6f808d" stroke-width="2"/>
+      <path d="M-107 548 Q0 559 107 548" fill="none" stroke="#fff" opacity=".69" stroke-width="3"/>
+    `;
+  }
+
+  function altoLeaf(i,rearDoor) {
+    const axis=rearDoor?356:165;
+    const body=rearDoor?'M113 355 H151 L151 495 Q147 512 122 536 L113 510Z':'M123 161 L151 167 V352 H111 L108 226Z';
+    const glazing=rearDoor?'M117 362 H138 V481 Q136 496 122 509 L117 487Z':'M125 176 137 191 V343 H115 L113 230Z';
+    return `<g transform="translate(143 ${axis})"><g class="va-leaf" data-part="${i}"><g transform="translate(-143 -${axis})">
+      <path class="va-depth" d="${body}" transform="translate(-3 5)" fill="#020813"/>
+      <path d="${body}" fill="url(#va-side)" stroke="#526676" stroke-width="1.8"/>
+      <path d="${glazing}" fill="url(#va-windows)" stroke="#091624" stroke-width="4"/>
+      <path d="M141 ${axis+9} V${rearDoor?479:344}" stroke="#f8fcff" stroke-width="2.6"/>
+      <path d="M149 ${axis+11} V${rearDoor?490:345}" stroke="#475f71" stroke-width="1.7"/>
+      ${rearDoor?`
+        <path d="M116 365 H139 M117 475 137 463" stroke="#0c131c" stroke-width="6"/>
+        <path d="M117 413 L137 389 V421 L117 447Z" fill="#ecf8ff" opacity=".14"/>
+      `:`
+        <path d="M115 339 H138 M123 185 136 213" fill="none" stroke="#07111a" stroke-width="6"/>
+        <path d="M114 249 L137 220 V261 L114 284Z" fill="#eefaff" opacity=".15"/>
+        <path d="M131 194 L162 208 160 222 130 209Z" fill="#101d2a"/>
+        <path d="M151 210 Q158 201 178 206 Q192 210 190 229 L185 234 Q170 223 151 226Z" fill="url(#va-rim)" stroke="#283943" stroke-width="2.2"/>
+        <path d="M152 225 Q165 221 187 232" fill="none" stroke="#0d1a23" stroke-width="4"/>
+        <path d="M160 208 Q181 205 186 217" fill="none" stroke="#fff" stroke-width="2.5" opacity=".87"/>
+      `}
+      <g transform="translate(141 ${rearDoor?456:304})">
+        <rect width="11" height="29" rx="5.5" fill="#44586c"/>
+        <rect x="1" y="1" width="8" height="25" rx="4" fill="url(#va-rim)" stroke="#91a1ae"/>
+      </g>
+      <path d="${body}" class="va-edge" fill="#ff6448" fill-opacity=".41" stroke="#ff4936" stroke-width="7" stroke-linejoin="round"/>
+      <path d="${body}" class="va-seam" stroke="#ffe2c8" fill="none" stroke-width="2"/>
+    </g></g></g>`;
+  }
+
+
+  function liftGlass(){
+    return `<path d="M-106 571 Q0 582 106 571 L118 627 Q119 640 104 641 Q0 652 -104 641 Q-119 640 -118 627Z" fill="url(#va-glass)" stroke="#0e1b25" stroke-width="6"/>
+      <path d="M-103 575  -34 579 -69 642 -107 637 -115 630Z M53 578 83 576 45 643 19 644Z" fill="#ebf5fd" opacity=".094"/>
+      ${Array.from({length:5},(_,i)=>`<path d="M-${105+i*2} ${582+i*11} Q0 ${591+i*12} ${105+i*2} ${582+i*11}" fill="none" stroke="#afc4d7" stroke-width="1.6" opacity=".23"/>`).join('')}
+      <path d="M-24 579 H24 L18 587 H-18Z" stroke="#06101c" stroke-width="3" fill="#a31925"/>
+      <path d="M-19 582 H19" stroke="#fc6e5b" stroke-width="1.7"/>
+      <path d="M-118 645 Q0 663 118 645" fill="none" stroke="#f9feff" stroke-width="3" opacity=".78"/>
+      <path d="M0 657 9 661 6 663 0 661 -2 662 9 664 0 669 -9 665 -6 663 0 665 2 664 -9 661Z" stroke="#344452" stroke-width="1" fill="url(#va-steel)"/>`;
+  }
+  function altoTail(){
+    return `
+      ${bothSides(()=>`
+       <path d="M115 490 133 494 Q146 531 142 641 Q132 669 119 658 L114 575Z" fill="url(#va-side)" stroke="#667984" stroke-width="1.7"/>
+       <path d="M121 537 133 516 136 579 121 594Z" fill="url(#va-windows)" stroke="#101c26" stroke-width="3"/>
+       <path d="M136 588 136 654" stroke="#fdffff" opacity=".74" stroke-width="2"/>
+       <path d="M41 681 126 673 123 686 49 692Z" fill="url(#va-tail)" stroke="#591823" stroke-width="2"/>
+       <path d="M52 684 82 681 82 686 55 688Z" fill="url(#va-steel)" stroke="#622c27" stroke-width="1.3"/>
+       <g class="va-tail-lit">
+         <path d="M49 684 121 677 119 682 52 689Z" fill="url(#va-light)"/>
+         <path d="M48 685 123 678" fill="none" stroke="#ff6255" stroke-width="13" filter="url(#va-blur)"/>
+         <path d="M51 685 121 678" stroke="#fee1d6" stroke-width="2.6" stroke-linecap="round"/>
+       </g>`)}
+      <path d="M-36 686 H36 L31 694 H-31Z" fill="#142230" stroke="#bacad5" stroke-width="1.5"/>
+      <path d="${altoHatch}" fill="url(#va-roof)" stroke="#516371" stroke-width="2.5"/>
+      ${liftGlass()}`;
+  }
+
+  function altoLid(hood){
+    const shape=hood?altoHood:altoHatch;
+    const edge=hood?'M-106 61 L-77 35 Q0 40 77 35 L106 61':'M-126 649 Q-122 666 -109 670 Q0 682 109 670 Q122 666 126 649';
+    const y=hood?-11:712;
+    return `<g class="va-panel" data-panel="${hood?'hood':'trunk'}">
+      <g transform="translate(0 ${y})">
+        <path class="va-mark va-q" d="M-34 0 H34" stroke="#97a3af" stroke-dasharray="9 12" stroke-width="5" stroke-linecap="round"/>
+        <path class="va-mark va-ok" d="M-31 0 H31" stroke="var(--accent,#71dbff)" stroke-width="6" stroke-linecap="round"/>
+        <path class="va-mark va-warn" d="M-48 0 H48" stroke="#ff6959" stroke-width="8" stroke-linecap="round"/>
+      </g>
+      <g class="va-assembly" visibility="hidden">
+        <path d="${shape}" fill="#0d151f" stroke="#ff5944" stroke-width="6"/>
+        ${hood?`<g transform="translate(0 13) scale(1.06 .725)">${engineBay()}</g>`:`
+          <path d="M-106 569 Q0 577 106 569 L117 639 Q119 655 97 660 Q0 669 -97 660 Q-119 655 -117 639Z" stroke="#667985" stroke-width="3" fill="url(#va-felt)"/>
+          ${bothSides(()=>`
+            <path d="M7 577 H96 L99 596 6 598Z" fill="url(#va-seat)" stroke="#607487" stroke-width="1.8"/>
+            <path d="M103 591 Q87 595 84 614 L84 649 108 648 115 641Z" fill="#111b25" stroke="#596c7e" stroke-width="2.1"/>
+            <path d="M96 644 V616 Q98 608 107 605" fill="none" stroke="#9baaba" stroke-width="2"/>
+          `)}
+          <path d="M-75 607 H75 V649 Q0 655 -75 649Z" fill="#162331" stroke="#44596b" stroke-width="2"/>
+          ${Array.from({length:15},(_,i)=>`<path d="M${i*9-63} 613 V644" stroke="#3b4b5a" stroke-width="2.8" stroke-linecap="round"/>`).join('')}
+          <path d="M-95 658 Q0 668 95 658" fill="none" stroke="url(#va-steel)" stroke-width="6"/>
+          <rect x="-9" y="655" width="18" height="9" rx="2" stroke="#b6c0cf" stroke-width="2" fill="#0d141d"/>`}
+        <path d="${edge}" fill="none" stroke="#ff7761" stroke-width="4.6" stroke-linecap="round"/>
+        ${bothSides(()=>`<g class="va-strut" stroke-linecap="round">
+          <path d="M0 0 H1" vector-effect="non-scaling-stroke" stroke="#070c16" stroke-width="3.8"/>
+          <path d="M0 0 H1" vector-effect="non-scaling-stroke" stroke="#d5dde6" stroke-width="1.6"/>
+          <path d="M0 0 H.55" vector-effect="non-scaling-stroke" stroke="#586d83" stroke-width="2.6"/>
+        </g>`)}
+        <g class="va-lid" stroke-linejoin="round">
+          <path d="${shape}" fill="url(#va-bonnet)" stroke="#ff5841" stroke-width="7"/>
+          ${hood?`<path d="M-77 44 Q0 48 77 44 L103 70 112 117 Q0 102 -112 117 L-103 70Z" stroke="#e6eff7" stroke-width="3" fill="#122333" fill-opacity=".14"/>
+            <path d="M-81 49 -92 71 -104 118 M81 49 92 71 104 118" fill="none" stroke="#fff" opacity=".86" stroke-width="4"/>`:liftGlass()}
+          <path d="${edge}" stroke="#ff4e3d" stroke-width="9" fill="none"/>
+          <path d="${edge}" stroke="#ffdfce" stroke-width="3.2" fill="none"/>
+        </g>
+      </g>
+    </g>`;
+  }
+  function altoVehicle(prefix) {
+    const markup=`<svg class="va-vehicle va-initial" data-model="alto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 644 844" preserveAspectRatio="xMidYMid meet" width="100%" height="100%" aria-hidden="true" focusable="false">
+      <style>${styles}</style>
+      ${paints}
+      <g transform="translate(322 114)">
+        <path d="${altoShell}" transform="translate(0 8)" stroke="#000" stroke-width="21" opacity=".7" filter="url(#va-shadow)"/>
+        ${bothSides(i=>`
+          <g class="va-lit-lamp">
+            <path d="M86 34 23 -108 H225 L133 48Z" fill="url(#va-cone)" filter="url(#va-blur)"/>
+            <ellipse cx="110" cy="28" rx="81" ry="87" fill="url(#va-beam)"/>
+            <ellipse cx="113" cy="9" rx="44" ry="23" fill="url(#va-beam)"/>
+          </g>
+          <path class="va-no-lights" d="M66 0 Q113 3 133 13" fill="none" stroke="#93a0ac" stroke-dasharray="9 11" stroke-width="5" stroke-linecap="round"/>
+          <path class="va-lit-lamp" d="M47 683 123 676" stroke="#ff343a" stroke-width="18" filter="url(#va-shadow)"/>
+          <ellipse class="va-lit" data-lamp="${i}" cx="214" cy="270" rx="106" ry="84" fill="url(#va-puddle)"/>
+          <ellipse class="va-lit" data-lamp="${i+2}" cx="208" cy="452" rx="107" ry="77" fill="url(#va-puddle)"/>
+        `)}
+        <path d="${altoShell}" fill="url(#va-pearl)" stroke="#697e8d" stroke-width="2"/>
+        <g transform="translate(0 -35) scale(1.127 1.083)">${bothSides(cabin)}</g>
+        ${altoNose()}${altoTail()}
+        ${bothSides(i=>`<g transform="translate(17 0)">${indicator(i,287)}${indicator(i+2,446)}</g>`)}
+        ${bothSides(i=>altoLeaf(i+2,true)+altoLeaf(i,false))}
+        ${altoRoof()}${altoLid(true)}${altoLid(false)}
+      </g>
+    </svg>`;
+    return markup.replace(/(id="|url\(#)va-/g,'$1'+prefix);
+  }
+
   function vehicle(prefix) {
     const markup = `<svg class="va-vehicle va-initial" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 644 844" preserveAspectRatio="xMidYMid meet" width="100%" height="100%" aria-hidden="true" focusable="false">
       <style>${styles}</style>
@@ -377,11 +565,12 @@
   }
 
 
-  function panelController(svg, name) {
+  function panelController(svg, name, alto) {
     const root=svg.querySelector('[data-panel="'+name+'"]'), assembly=root.querySelector('.va-assembly');
-    const hood=name==='hood', hinge=hood?158:581, limit=hood?-1.31:1.42;
+    const hood=name==='hood', hinge=alto?(hood?125:561):(hood?158:581), limit=hood?-1.31:1.42;
     const rods=root.querySelectorAll('.va-strut');
-    const skins=Array.from(root.querySelectorAll('.va-lid path'), p=>[p,p.getAttribute('d')]);
+    const lidGroup=root.querySelector('.va-lid');
+    const skins=alto?null:Array.from(lidGroup.querySelectorAll('path'), p=>[p,p.getAttribute('d')]);
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame=0, phase=0, prior;
     function render(){
@@ -394,12 +583,18 @@
         const offset=y-hinge, magnify=1800/(1800-offset*sin);
         return [x*magnify,350+(hinge+offset*cos-350)*magnify];
       }
-      skins.forEach(([p,d])=>p.setAttribute('d',d.replace(/(-?\d+) (-?\d+)/g,(_,x,y)=>{
+      // The Alto's glass and hatch travel as one. An affine approximation
+      // of the centre-plane projection updates a single SVG transform per lid.
+      if(alto){
+        const end=hood?35:676;
+        const y=project(0,end)[1],sy=(y-hinge)/(end-hinge),sx=1800/(1800-(end-hinge)*.5*sin);
+        lidGroup.setAttribute('transform','matrix('+sx+' 0 0 '+sy+' 0 '+(hinge*(1-sy))+')');
+      }else skins.forEach(([p,d])=>p.setAttribute('d',d.replace(/(-?\d+) (-?\d+)/g,(_,x,y)=>{
         const point=project(+x,+y);
         return point[0].toFixed(2)+' '+point[1].toFixed(2);
       })));
-      const mx=hood?98:95, my=hood?77:641;
-      const [tipX,tipY]=hood?project(85,101):project(82,624);
+      const mx=alto?(hood?104:108):(hood?98:95), my=alto?(hood?73:641):(hood?77:641);
+      const [tipX,tipY]=alto?(hood?project(94,84):project(98,625)):(hood?project(85,101):project(82,624));
       const dx=tipX-mx,dy=tipY-my;
       const rod='translate('+mx+' '+my+') rotate('+(Math.atan2(dy,dx)*180/Math.PI)+') scale('+Math.sqrt(dx*dx+dy*dy)+' 1)';
       rods.forEach(el=>el.setAttribute('transform',rod));
@@ -429,10 +624,11 @@
 
   window.installVehicleArt = function installVehicleArt(container) {
     const prefix='altis-vehicle-' + (++serial) + '-';
-    container.innerHTML=vehicle(prefix);
+    const alto=!!(window.CarProfile && window.CarProfile.id==='alto');
+    container.innerHTML=alto?altoVehicle(prefix):vehicle(prefix);
     const svg=container.firstElementChild, colorize=paintStops(svg,prefix);
     const groups=keys.map((_,i) => svg.querySelectorAll('[data-part="'+i+'"],[data-lamp="'+i+'"]'));
-    const hood=panelController(svg,'hood'), trunk=panelController(svg,'trunk');
+    const hood=panelController(svg,'hood',alto), trunk=panelController(svg,'trunk',alto);
     let previousColor = '', previous = {};
     function update(state, paintHex) {
       state = state || {};

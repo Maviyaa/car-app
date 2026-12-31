@@ -88,7 +88,7 @@
 
   function mapWindow(key, small) {
     return `<div id="at-${key}" class="at-map">
-      ${illustration(key)}
+      ${small ? illustration(key) : ''}
       <div class="at-tiles" aria-hidden="true"></div>
       <div class="at-shade"></div>
       <div class="at-cursor" aria-hidden="true"><svg viewBox="0 0 48 48">
@@ -109,8 +109,11 @@
       Number.isFinite(gps.lat) && Number.isFinite(gps.lon) && Math.abs(gps.lat) <= 85.0511 && Math.abs(gps.lon) <= 180;
   }
   function mode(view, live) {
+    const label = live ? (gps.provider==='network'||gps.precise===false?'Approximate':'Live GPS') : 'Preview';
+    if(view.label===label && (!live||view.small||view.zoom===zoom))return;
+    view.label=label;view.zoom=zoom;
     view.el.classList.toggle('at-live',live);
-    view.el.querySelector('.at-mode span').textContent = live ? (gps.provider==='network'||gps.precise===false?'Approximate':'Live GPS') : 'Preview';
+    view.el.querySelector('.at-mode span').textContent=label;
     view.el.querySelector('.at-credit').hidden = !live;
     const zoomBar = view.el.querySelector('.at-zoom');
     if (zoomBar) {
@@ -120,29 +123,37 @@
     }
   }
   function reset(view) {
-    view.items.clear();
-    view.layer.textContent = '';
+    if(view.items.size){
+      for(const tile of view.items.values())tile.onload=tile.onerror=null;
+      view.items.clear();
+      view.layer.textContent='';
+    }
+    view.position='';
     mode(view,false);
   }
   function updateStatus() {
-    const status = id('at-status');
-    if (!webTiles) status.textContent = 'Live maps are available in the Android app. Saved places and search open in Maps.';
-    else if (!prefs.live) status.textContent = 'Use GPS and request nearby map tiles from OpenStreetMap. This shares your approximate area.';
-    else if (navigator.onLine === false || Date.now() < retryAt) status.textContent = 'Map unavailable. Showing the preview until the connection returns.';
-    else if (gps.status === 'denied') status.textContent = 'Location permission is off. Allow GPS in Settings, then retry.';
-    else if (gps.status === 'disabled') status.textContent = 'Location is disabled on this device. Turn it on in Settings.';
-    else if (gps.status === 'unavailable') status.textContent = 'GPS unavailable. You can still search or use a saved place.';
-    else if (gps.status === 'off') status.textContent = 'Map access is on. Enable GPS to see your position.';
-    else if (!canLocate()) status.textContent = 'Waiting for GPS. Preview stays on until your location is ready.';
-    else if (active && active.el.classList.contains('at-live')) status.textContent = (gps.provider==='network' ? 'Approximate network position.' : 'Centered on your GPS position.') + (Number.isFinite(gps.accuracy) ? ' Accuracy ±' + Math.round(gps.accuracy) + ' m.' : '');
-    else status.textContent = 'Loading nearby streets from OpenStreetMap…';
-    id('at-retry').hidden = !webTiles || !prefs.live || !['off','denied','disabled','unavailable'].includes(gps.status);
+    const status=id('at-status');let message;
+    if (!webTiles) message = 'Live maps are available in the Android app. Saved places and search open in Maps.';
+    else if (!prefs.live) message = 'Use GPS and request nearby map tiles from OpenStreetMap. This shares your approximate area.';
+    else if (navigator.onLine === false || Date.now() < retryAt) message = 'Map unavailable. Showing the preview until the connection returns.';
+    else if (gps.status === 'denied') message = 'Location permission is off. Allow GPS in Settings, then retry.';
+    else if (gps.status === 'disabled') message = 'Location is disabled on this device. Turn it on in Settings.';
+    else if (gps.status === 'unavailable') message = 'GPS unavailable. You can still search or use a saved place.';
+    else if (gps.status === 'off') message = 'Map access is on. Enable GPS to see your position.';
+    else if (!canLocate()) message = 'Waiting for GPS. Preview stays on until your location is ready.';
+    else if (active && active.el.classList.contains('at-live')) message = (gps.provider==='network' ? 'Approximate network position.' : 'Centered on your GPS position.') + (Number.isFinite(gps.accuracy) ? ' Accuracy ±' + Math.round(gps.accuracy) + ' m.' : '');
+    else message = 'Loading nearby streets from OpenStreetMap…';
+    if(status.textContent!==message)status.textContent=message;
+    const retry=id('at-retry'),hideRetry=!webTiles||!prefs.live||!['off','denied','disabled','unavailable'].includes(gps.status);
+    if(retry.hidden!==hideRetry)retry.hidden=hideRetry;
     const btn = id('at-live');
-    btn.setAttribute('aria-pressed',String(prefs.live));
-    btn.textContent = prefs.live ? 'Turn off' : 'Use live map';
+    if(btn.getAttribute('aria-pressed')!==String(prefs.live)){
+      btn.setAttribute('aria-pressed',String(prefs.live));
+      btn.textContent=prefs.live?'Turn off':'Use live map';
+    }
   }
   function schedule() {
-    if (!mounted || scheduled) return;
+    if (!mounted || scheduled || document.hidden) return;
     scheduled = true;
     requestAnimationFrame(function () { scheduled = false; render(); });
   }
@@ -157,8 +168,14 @@
     const nextView = document.hidden ? null : views.find(v => v.el.clientWidth && v.el.clientHeight);
     if (active && active !== nextView) reset(active);
     active = nextView;
-    if (!active || !canLocate() || navigator.onLine === false || retryAt > Date.now()) {
-      if (active && active.items.size) reset(active);
+    if(!active)return;
+    // Only the dashboard illustration is needed at startup.
+    if(!active.small&&!active.hasIllustration){
+      active.el.insertAdjacentHTML('afterbegin',illustration('large'));
+      active.hasIllustration=true;
+    }
+    if (!canLocate() || navigator.onLine === false || retryAt > Date.now()) {
+      if (active.items.size) reset(active);
       updateStatus();
       return;
     }
@@ -167,6 +184,14 @@
     const lat = gps.lat * Math.PI / 180;
     const px = (gps.lon + 180) / 360 * count * size - w/2;
     const py = (1 - Math.log(Math.tan(lat) + 1/Math.cos(lat))/Math.PI) / 2 * count * size - h/2;
+    // Bearings and speed can change without moving the map by even one pixel.
+    const position=[level,w,h,Math.round(px),Math.round(py)].join(':');
+    if(view.position===position){
+      mode(view,view.el.classList.contains('at-live'));
+      if(!view.small)updateStatus();
+      return;
+    }
+    view.position=position;
     const needed = new Set();
     const wasLive = view.el.classList.contains('at-live');
     let complete = true, centerReady = false;
@@ -181,7 +206,10 @@
           tile.alt = '';
           tile.width = tile.height = size;
           view.items.set(key,tile);
-          tile.onload = () => { if (view.items.get(key) === tile) schedule(); };
+          tile.decoding='async';
+          tile.onload = () => {
+            if(view.items.get(key)===tile){view.position='';schedule()}
+          };
           tile.onerror = () => { if (view.items.get(key) === tile) fail(); };
           if (window.AltisNative) tile.referrerPolicy = 'no-referrer';
           tile.src = 'https://tile.openstreetmap.org/' + key + '.png';
@@ -189,7 +217,8 @@
         }
         if (!tile.complete || !tile.naturalWidth) complete = false;
         else if (x === Math.floor((px+w/2)/size) && y === Math.floor((py+h/2)/size)) centerReady = true;
-        tile.style.transform = 'translate(' + Math.round(x*size-px) + 'px,' + Math.round(y*size-py) + 'px)';
+        const offset='translate(' + Math.round(x*size-px) + 'px,' + Math.round(y*size-py) + 'px)';
+        if(tile._atOffset!==offset){tile.style.transform=offset;tile._atOffset=offset}
       }
     }
     view.items.forEach((tile,key) => { if (!needed.has(key)) { tile.remove(); view.items.delete(key); } });
@@ -365,13 +394,25 @@
     window.addEventListener('resize',schedule);
     window.addEventListener('online',()=> { retryAt = 0; schedule(); });
     window.addEventListener('offline',schedule);
-    document.addEventListener('visibilitychange',schedule);
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden){
+        if(active)reset(active);
+        active=null;
+      }else schedule();
+    });
     syncPlaces();
     updateStatus();
     schedule();
   }
   window.Atlas = {
     mount, back, visible: schedule,
-    gps(data) { gps = data || {status:'off'}; schedule(); }
+    gps(data) {
+      const prior=gps;gps=data||{status:'off'};
+      if(!prefs.live||document.hidden)return;
+      if(id('navigation').hidden&&id('home').hidden)return;
+      if(gps.status===prior.status&&gps.lat===prior.lat&&gps.lon===prior.lon&&
+         gps.accuracy===prior.accuracy&&gps.precise===prior.precise&&gps.provider===prior.provider)return;
+      schedule();
+    }
   };
 })();

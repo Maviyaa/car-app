@@ -11,3 +11,4 @@ Thumbs.db
 *.pem
 *.zip
 *.log
+!downloads/Altis-Studio.apk

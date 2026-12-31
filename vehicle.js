@@ -61,7 +61,18 @@
       <p>Vehicle inputs are read-only. Check each door, trunk, bonnet and headlights while parked. Use the car’s own instruments for safety.</p>
     </div>
    </div>`;
-   const vector=installVehicleArt($('vDrawing')),homeVector=installVehicleArt($('homeVector'));
+   let bigDiagram,warningDiagram;
+   $('vCaption').textContent=CarProfile.name+'  ·  '+CarProfile.sub;
+   function vector(s,hex){
+     if(current!=='vehicle'||!$('vSources').hidden)return;
+     if(!bigDiagram)bigDiagram=installVehicleArt($('vDrawing'));
+     bigDiagram(s,hex);
+   }
+   function homeVector(s,hex){
+     if(current!=='home'||!doors(s).length)return;
+     if(!warningDiagram)warningDiagram=installVehicleArt($('homeVector'));
+     warningDiagram(s,hex);
+   }
    const known=v=>v===true||v===false;
    const readings=s=>keys.filter(k=>known(s[k])).length;
    const panels=keys.filter(k=>k!=='lights');

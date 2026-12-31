@@ -1,11 +1,13 @@
-(() => {
+window.ProfileSetup.start(function initializeLauncher(){
  'use strict';
  const $=id=>document.getElementById(id), each=(sel,fn)=>document.querySelectorAll(sel).forEach(fn);
- const native=window.AltisNative, key='altis.studio.settings.v1';
- const prefs={driver:'Driver',plate:'ALTIS',paint:0,accent:0,hours:false,lights:true,
+ const native=window.AltisNative,auto=window.CarProfile,key=auto.key;
+ const prefs={driver:'Driver',plate:auto.plate,paint:0,accent:0,hours:false,lights:true,
    gps:false,limit:100,brightness:85,sysLight:true,nightMode:'off',autoPark:false,city:'Islamabad',live:false,
-   motion:matchMedia('(prefers-reduced-motion: reduce)').matches,intro:true,voice:false};
+   motion:!!native||matchMedia('(prefers-reduced-motion: reduce)').matches,intro:true,voice:false};
  try{Object.assign(prefs,JSON.parse(sessionStorage.getItem(key)||'{}'))}catch{}
+ if(!Number.isInteger(prefs.paint)||!Garage.paints[prefs.paint])prefs.paint=0;
+ document.body.classList.toggle('reduce',prefs.motion);
  const save=()=>{try{sessionStorage.setItem(key,JSON.stringify(prefs))}catch{}};
  const same=(sel,str)=>each(sel,el=>{if(el.textContent!==str)el.textContent=str});
  const colors=[['Ice','#71dbff'],['Glacier','#8ba9ff'],['Orchid','#c2a0ff'],['Rose','#ff7b9e'],['Ember','#ffb162'],['Mint','#64e6b2']];
@@ -22,6 +24,7 @@
    tab=which;
    each('#tabs button',el=>el.setAttribute('aria-pressed',String(el.dataset.tab===which)));
    each('#prefs>section',el=>el.hidden=el.id!==which);$('prefs').scrollTop=0;
+   if(which==='garage')Garage.refresh();
  }
  function go(next){
    if(!$(next)||!$(next).classList.contains('view'))return;
@@ -30,6 +33,7 @@
    const previous=page;page=next;vehicle.page(next);each('.view',v=>v.hidden=v.id!==page);
    controls.page(next);instruments.page(next,previous);
    if(page==='settings')openTab(tab);
+   if(page==='home'||page==='settings')Garage.refresh();
    if(page==='apps')renderApps();
    if(page==='drive')syncTrack();
    if(page==='home'||page==='navigation')Atlas.visible();
@@ -39,6 +43,7 @@
  function configure(which){tab=which;go('settings')}
  window.onAltisHome=()=>{endWelcome(true);go('home')};
  window.onAltisBack=()=>{
+   if(ProfileSetup.active())return ProfileSetup.back();
    if(!$('welcomeScreen').hidden){endWelcome(true);return true}
    if(page==='instruments')return instruments.back();
    if(page==='controls'&&controls.back())return true;
@@ -92,7 +97,7 @@
    Garage.update(Object.assign({},prefs,{liveLights:vehicle.lights()}),mediaCache.photo);
    vehicle.paint(Garage.paints[prefs.paint][1]);
    const custom=!!mediaCache.photo;
-   $('finish').textContent=custom?'Your photo':Garage.paints[prefs.paint][0]+' · 2015';
+   $('finish').textContent=custom?'Your photo':Garage.paints[prefs.paint][0]+' · '+auto.sub;
    $('lampSwitch').setAttribute('aria-pressed',String(prefs.lights));$('lampSwitch').disabled=custom;
    $('plate').disabled=custom;
    $('resetPhoto').hidden=!custom;$('prevPaint').hidden=$('nextPaint').hidden=custom;
@@ -147,7 +152,7 @@
      if(id==='live')weather();
      if(id==='hours')tick();
      if(id==='sysLight')applyBrightness();
-     if(id==='motion')document.body.classList.toggle('reduce',prefs.motion);
+     if(id==='motion'){document.body.classList.toggle('reduce',prefs.motion);window.dispatchEvent(new Event('altisperformance'))}
    };
  });
  for(const id of ['driver','plate','limit','brightness']){
@@ -160,7 +165,7 @@
    };
    input.onchange=()=>{
      if(id==='limit'){input.value=prefs.limit=Math.min(250,Math.max(10,Math.round(+input.value||100)));gpsControl.refresh()}
-     if(id==='driver'||id==='plate')input.value=prefs[id]=prefs[id]||(id==='driver'?'Driver':'ALTIS');
+     if(id==='driver'||id==='plate')input.value=prefs[id]=prefs[id]||(id==='driver'?'Driver':auto.plate);
      save();
    };
  }
@@ -213,9 +218,9 @@
    endWelcome(true);
    const name=prefs.driver||'Driver',s=$('welcomeScreen');
    $('greetName').previousElementSibling.textContent=name==='Driver'?'Welcome to':'Welcome back,';
-   $('greetName').textContent=name==='Driver'?'Altis Studio':name;s.hidden=false;
+   $('greetName').textContent=name==='Driver'?auto.name:name;s.hidden=false;Garage.refresh();
    function fade(){s.classList.add('fading');hideTimer=setTimeout(()=>endWelcome(false),480)}
-   closeTimer=setTimeout(fade,prefs.motion?2200:3100);
+   closeTimer=setTimeout(fade,prefs.motion?1150:2650);
    if(!prefs.voice)return;
    if(mediaCache.recording){
      welcomeAudio.src=mediaCache.recording;
@@ -292,7 +297,8 @@
  syncNight();
  document.body.classList.toggle('reduce',prefs.motion);
  attachPersonal('photo','choosePhoto','resetPhoto');attachPersonal('recording','pickAudio','resetRecording');
- tick();setInterval(tick,1000);weather();useGPS(!!prefs.gps);
+ tick();setInterval(()=>{if(!document.hidden&&['home','drive','trip'].includes(page))tick()},1000);weather();useGPS(!!prefs.gps);
  if(native&&native.ready)native.ready();
+ if(native&&native.refreshVehicle)native.refreshVehicle();
  if(prefs.intro)welcome(false);
-})();
+});

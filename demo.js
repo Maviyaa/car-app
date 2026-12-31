@@ -22,7 +22,6 @@
  panel.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()});
  update();
  $('demoVehicle').onclick=()=>{window.go('vehicle');if(!$('viewTest').hidden&&!$('vehicle').classList.contains('isTest'))$('viewTest').click()};
- $('linkState').onclick=$('demoVehicle').onclick;
  $('linkState').setAttribute('title','Try doors, boot, bonnet and lights');
  $('demoFull').onclick=async()=>{
    try{
@@ -32,7 +31,11 @@
      else await install();
    }catch{window.showToast('Full screen is unavailable in this browser.')}
  };
- $('expand').onclick=$('demoFull').onclick;
+ function linkDemo(){
+   $('linkState').onclick=$('demoVehicle').onclick;
+   $('expand').onclick=$('demoFull').onclick;
+ }
+ linkDemo();window.addEventListener('studiostarted',linkDemo);
  if('serviceWorker' in navigator&&window.isSecureContext){
    navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).catch(()=>{});
  }

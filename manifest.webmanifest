@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Altis Studio",
   "short_name": "Altis",
-  "description": "Interactive Corolla dashboard demo",
+  "description": "Interactive Altis and Alto dashboards",
   "lang": "en",
   "start_url": "/",
   "scope": "/",

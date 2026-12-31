@@ -58,7 +58,8 @@
    function card(key,text,active){
      const el=$('q-'+key);
      el.classList.toggle('on',!!active);
-     el.querySelector('small').textContent=text;
+     const detail=el.querySelector('small');
+     if(detail.textContent!==text)detail.textContent=text;
      if(key==='wifi'||key==='bluetooth'){
        $(key).classList.toggle('on',!!active);
        $(key).title=text;
@@ -85,8 +86,11 @@
      input.min=min;input.max=known?max:100;input.value=known?level:min;
      input.disabled=!!(n&&(!known||s.fixed||!n.mediaVolume));
      $('qMute').disabled=input.disabled||min>0;
-     $('qMute').innerHTML=symbol(known&&!level?'mute':'speaker');
-     $('qMute').setAttribute('aria-label',known&&!level?'Unmute media':'Mute media');
+     const muteLabel=known&&!level?'Unmute media':'Mute media';
+     if($('qMute').getAttribute('aria-label')!==muteLabel){
+       $('qMute').innerHTML=symbol(known&&!level?'mute':'speaker');
+       $('qMute').setAttribute('aria-label',muteLabel);
+     }
      $('qVolText').textContent=s.fixed?'Fixed':known?Math.round((level-min)*100/(max-min))+'%':'—';
      if(known&&level>min)remembered=level;
      ranged(input);
@@ -97,7 +101,7 @@
        let ok=false;
        try{ok=n.mediaVolume(value)}catch{}
        if(!ok){window.showToast('Use the panel’s volume controls.');refresh();return}
-       status.volume=value;
+       status.volume=value;lastState='';
      }else Player.volumeTo(value/100);
      volume();
    }
@@ -119,19 +123,51 @@
    }
    $('qBrightness').oninput=e=>{prefs.brightness=+e.target.value;setLight(false)};
    $('qAuto').onclick=()=>setLight(!prefs.sysLight);
-   function refresh(){
-     if(document.hidden||!['controls','home'].includes(view))return;
-     if(connected){try{status=JSON.parse(n.quickStatus())||{}}catch{status={}}}
-     renderNetwork();
+   // Android's status bridge is synchronous. Avoid blocking first paint, and
+   // coalesce activity-resume, focus and rapid view changes into one reading.
+   let timer=0,frame=0,lastRead=-Infinity,lastState='',listedAt=-Infinity;
+   const shown=()=>!document.hidden&&(view==='home'||view==='controls');
+   function refresh(force=true){
+     clearTimeout(timer);timer=0;
+     if(!shown())return;
+     const now=performance.now();
+     if(connected&&(force||now-lastRead>1000)){
+       let raw;
+       try{raw=n.quickStatus()||'{}'}catch{raw='{}'}
+       lastRead=now;
+       if(raw!==lastState){
+         try{status=JSON.parse(raw)||{}}catch{status={}}
+         lastState=raw;renderNetwork();
+       }
+     }
      if(view==='controls'){volume();light()}
+     if(connected)timer=setTimeout(refresh,Math.max(300,(view==='controls'?5000:10000)-(now-lastRead)));
    }
-   window.onAltisQuickChanged=refresh;
-   window.addEventListener('focus',refresh);
-   document.addEventListener('visibilitychange',refresh);
-   if(connected)setInterval(refresh,5000);
+   function resume(){
+     if(!shown()){
+       clearTimeout(timer);timer=0;
+       if(frame)cancelAnimationFrame(frame);
+       frame=0;
+       if(document.hidden)lastRead=-Infinity;
+       return;
+     }
+     if(!connected){if(view==='controls'){volume();light()}return}
+     if(!frame)frame=requestAnimationFrame(()=>{
+       frame=0;
+       if(lastRead===-Infinity){
+         clearTimeout(timer);timer=setTimeout(()=>refresh(false),0);
+       }else refresh(false);
+     });
+   }
+   window.onAltisQuickChanged=()=>refresh(true);
+   window.addEventListener('focus',resume);
+   document.addEventListener('visibilitychange',resume);
    function apps(reload){
-     if(reload&&n&&n.apps){
-       try{selectedApps=JSON.parse(n.apps()).filter(a=>a&&a.label&&a.packageName).map(a=>['pkg:'+a.packageName,'apps',a.label,a.icon])}catch{selectedApps=[]}
+     if(reload&&n&&n.apps&&performance.now()-listedAt>=15000){
+       try{
+         selectedApps=JSON.parse(n.apps()).filter(a=>a&&a.label&&a.packageName).map(a=>['pkg:'+a.packageName,'apps',a.label,a.icon]);
+         listedAt=performance.now();
+       }catch{selectedApps=[]}
      }
      return builtins.concat(selectedApps);
    }
@@ -139,7 +175,7 @@
      const b=document.createElement('button'),cap=document.createElement('span');
      const [id,icon,title,url]=item;
      if(typeof url==='string'&&url.startsWith('data:image/png;base64,')){
-       const img=new Image();img.alt='';img.src=url;b.appendChild(img);
+       const img=new Image();img.alt='';img.decoding='async';img.loading='lazy';img.src=url;b.appendChild(img);
      }else b.innerHTML=symbol(icon);
      cap.textContent=title;b.appendChild(cap);
      if(edit){const mark=document.createElement('i');mark.innerHTML=symbol('edit');b.appendChild(mark)}
@@ -185,14 +221,13 @@
    $('qDevices').onclick=()=>window.showInstruments('devices');
    $('qEdit').onclick=()=>{editing=!editing;drawPins()};
    $('qBack').onclick=()=>{if(!back())window.go('home')};
-   refresh();
+   if(connected)resume();
    return {back,page(next){
      view=next;
      if(next==='controls'){
        editing=false;
-       apps(pins.some(id=>id.startsWith('pkg:')));closeList();
-     }
-     refresh();
+       apps(pins.some(id=>id.startsWith('pkg:')));closeList();refresh(false);
+     }else resume();
    }};
  };
 })();

@@ -91,6 +91,68 @@
       </g>`)}
   </g>`;
 
+
+  // Pakistan-market Alto. Tall one-piece liftgate, low bumper-mounted lamps
+  // and recessed registration panel, seen from just above the rear axle.
+  function altoRear() {
+    return `<g transform="translate(310 0)" data-model="alto" aria-hidden="true">
+      <ellipse cy="250" rx="165" ry="21" fill="url(#pa-shadow)"/>
+      ${pair(`
+        <rect x="89" y="172" width="35" height="86" rx="9" fill="url(#pa-tire)" stroke="#030a0e" stroke-width="2"/>
+        <path d="M96 233V253 M105 218V254 M115 228V253" stroke="#010409" stroke-width="2" opacity=".8"/>
+        <path d="M108 93 141 82 148 93 116 105Z" fill="#111b25" stroke="#32404a" stroke-width="1.5"/>
+        <path d="M125 92 126 76 Q132 69 149 71 Q159 72 157 83 L154 92 Q138 96 125 92Z" fill="url(#pa-roof)" stroke="#122030" stroke-width="1.8"/>
+        <path d="M129 78 Q140 74 151 76 L153 80 151 89 129 90Z" fill="url(#pa-mirror)" stroke="#0a121d" stroke-width="2"/>
+      `)}
+      <path d="M0 7 Q83 6 94 15 Q104 18 111 43 L123 88 Q130 103 128 128 L126 168 Q134 189 129 219 L123 239 L101 243 L50 245 L44 238 H-44 L-50 245 L-101 243 L-123 239 Q-135 204 -126 168 L-128 128 Q-130 103 -123 88 L-111 43 Q-104 18 -94 15 Q-83 6 0 7Z" fill="url(#pa-body)" stroke="#607282" stroke-width="1.5"/>
+      <path d="M-103 25 Q-98 6 0 8 Q98 6 103 25 L91 27 Q0 20 -91 27Z" fill="url(#pa-roof)"/>
+      <path d="M-96 18 Q0 5 96 18" stroke="#f6fcff" stroke-width="2" fill="none" opacity=".7"/>
+      <path d="M0 18 Q77 16 92 23 Q103 31 113 76 L124 114 L121 167 Q117 184 93 185 Q0 192 -93 185 Q-117 184 -121 167 L-124 114 L-113 76 Q-103 31 -92 23 Q-77 16 0 18Z" fill="url(#pa-roof)" stroke="#334250" stroke-width="1.5"/>
+      <path d="M-124 112 Q-100 119 0 119 Q100 119 124 112 L120 163 Q118 183 99 183 Q0 190 -99 183 Q-118 183 -120 163Z" fill="url(#pa-body)"/>
+      <path d="M-113 107 Q-120 104 -113 81 L-99 43 Q-94 31 -84 30 Q0 23 84 30 Q94 31 99 43 L113 81 Q120 104 113 107 Q108 114 0 115 Q-108 114 -113 107Z" fill="url(#pa-glass)" stroke="#111d2a" stroke-width="4"/>
+      <path d="M-90 36 Q-72 30 -15 31 L-79 111 L-107 107 Q-115 103 -108 80Z M42 31 92 36 31 110 -14 113Z" fill="#dfefff" opacity=".074"/>
+      ${pair(`<path d="M37 111 V90 Q37 84 44 84 H73 Q80 84 80 91 V109Z" fill="#060c15" opacity=".8"/>
+        <path d="M90 23 Q108 30 119 90" fill="none" stroke="#f5f9ff" opacity=".59" stroke-width="2.3"/>`)}
+      ${Array.from({length:8},(_,i)=>`<path d="M-${96+2*i} ${47+i*8} Q0 ${42+i*9.1} ${96+2*i} ${47+i*8}" stroke="#9ab5c4" opacity=".24" stroke-width=".9" fill="none"/>`).join('')}
+      <path d="M-23 31 H23 L16 42 H-16Z" fill="#151f2b" stroke="#030f16" stroke-width="2"/>
+      <path d="M-18 34 H18 L14 39 H-14Z" fill="#c33443"/><path d="M-15 35 H15" stroke="#fa6769" stroke-width="1.2"/>
+      <path d="M-121 111 Q-92 122 0 121 Q92 122 121 111" fill="none" stroke="#effbff" stroke-width="2.8" opacity=".75"/>
+      <path d="M-116 122 Q0 131 116 122 L110 161 Q106 175 80 178 L-81 179 Q-107 176 -110 161Z" fill="url(#pa-roof)" opacity=".46"/>
+      <g transform="translate(0 144) scale(.97)" stroke="#34404a" stroke-linejoin="round">
+        <path d="M0-9 11-3 7 0 0-4 -2-3 11 4 0 10 -11 4 -7 1 0 5 2 4 -11-3Z" fill="url(#pa-chrome)" stroke-width="1.2"/>
+        <path d="M-10-3 0-8 10-3 M-9 4 0 9 10 4" fill="none" stroke="#f2f6f9" stroke-width="1"/>
+      </g>
+      <rect x="-18" y="158" width="36" height="9" rx="4.5" fill="#27323d"/>
+      <rect x="-17" y="158" width="34" height="7" rx="3.5" fill="url(#pa-roof)" stroke="#6d7d8a"/>
+      <g transform="translate(69 150) skewX(-16)" fill="url(#pa-chrome)" stroke="#273444" stroke-width=".65" font-family="Arial,sans-serif" font-weight="900">
+        <text font-size="10" letter-spacing=".6">ALTO</text>
+        <text y="10" font-size="7" letter-spacing="1" fill="#982435" stroke-width=".25">AGS</text>
+      </g>
+      <path d="M-127 166 Q-122 183 -101 185 Q0 195 101 185 Q122 183 127 166 Q136 200 125 236 L112 243 49 245 43 236 H-43 L-49 245 -112 243 -125 236 Q-136 200 -127 166Z" fill="url(#pa-bumper)" stroke="#566978" stroke-width="1.5"/>
+      <path d="M-127 180 Q-96 193 0 194 Q96 193 127 180" fill="none" stroke="#f2f8ff" stroke-width="2" opacity=".77"/>
+      <path d="M-47 242 -39 209 Q-38 205 -31 205 H31 Q38 205 39 209 L47 242Z" fill="url(#pa-body)" stroke="#657581"/>
+      <path d="M-46 242 -38 210 Q0 207 38 210 L41 218 Q0 212 -41 218Z" fill="#17232c" opacity=".48"/>
+      <rect x="-32" y="210" width="64" height="24" rx="3" fill="#0b131d" stroke="#52616a" stroke-width="2"/>
+      <rect x="-29.5" y="212.5" width="59" height="19" rx="1.5" fill="none" stroke="#364351"/>
+      <text text-anchor="middle" y="227.1" fill="#f7fcff" font-family="Arial,sans-serif" letter-spacing="1.5" font-style="italic" font-size="14.5" font-weight="800">ALTO</text>
+      ${pair(`
+        <path d="M46 203 110 200 Q115 200 115 204 L114 211 Q113 214 107 215 L51 217Z" fill="url(#pa-lens)" stroke="#3c1620" stroke-width="2"/>
+        <path d="M50 204 110 201 M54 216 111 213" stroke="#fa6c75" stroke-width="1.5" fill="none"/>
+        <path d="M54 205 83 204 83 213 56 214Z" fill="url(#pa-steel)" stroke="#59202a" stroke-width="1.5"/>
+        <path d="M69 205V213 M86 204V214 M103 202V212" fill="none" stroke="#2a1922" opacity=".78" stroke-width="1.5"/>
+        <path d="M109 204V211 H104V204Z" fill="#ee4456"/>
+        <path d="M52 226 Q78 227 106 221 L113 239 50 241Z" fill="url(#pa-roof)" stroke="#71808a" stroke-width=".7"/>
+        <path d="M51 239 L109 236" stroke="#eaf8ff" stroke-width="1.5" opacity=".65"/>
+        <g class="pa-white">
+          <path d="M55 205 82 204 82 213 57 214Z" fill="#f0fcff"/>
+          <ellipse cx="68" cy="209" rx="35" ry="26" fill="url(#pa-reverse)"/>
+          <ellipse cx="68" cy="209" rx="46" ry="2.4" fill="url(#pa-reverse)"/>
+          <path d="M58 243 84 243 136 297 30 302Z" fill="url(#pa-cast)"/>
+        </g>
+      `)}
+    </g>`;
+  }
+
   // Each sector spans a quarter of one elliptical sweep behind the bumper.
   function arc(index,radius) {
     const angle = -48+index*24, ry=radius*.70;
@@ -101,9 +163,10 @@
     return 'M'+at(angle+1.7)+' A'+radius+' '+ry+' 0 0 0 '+at(angle+22.3);
   }
 
-  function sector(label,index) {
+  function sector(label,index,alto) {
     const center=77.5 + index*155;
-    const pinX=310+[-123,-51,51,123][index], pinY=(index===0||index===3)?201:209;
+    const pinX=310+(alto?[-119,-44,44,119]:[-123,-51,51,123])[index];
+    const pinY=alto?((index===0||index===3)?195:199):((index===0||index===3)?201:209);
     return `<g class="pa-sector" data-sensor="${keys[index]}" role="img">
       <circle cx="${pinX}" cy="${pinY}" r="4.1" fill="#142431" stroke="#35404f" stroke-width=".8"/>
       <circle cx="${pinX}" cy="${pinY}" r="2.6" fill="currentColor"/>
@@ -133,11 +196,12 @@
     };
   }
   window.installParkingArt=function installParkingArt(container){
+    const alto=!!(window.CarProfile && window.CarProfile.id==='alto');
     const id='altis-park-'+(++serial)+'-';
     const template=`<svg class="pa-render" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 480" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Rear parking sensors">
-      ${paints}${car}
+      ${paints}${alto?altoRear():car}
       <path class="pa-dividers" d="M155 400 V456 M310 400 V456 M465 400 V456" stroke="#9eb7cc" stroke-opacity=".16" fill="none" stroke-width="1.5"/>
-      ${labels.map(sector).join('')}
+      ${labels.map((label,i)=>sector(label,i,alto)).join('')}
     </svg>`;
     container.innerHTML=template.replace(/(id="|url\(#)pa-/g,'$1'+id);
     const svg=container.firstElementChild;
@@ -158,11 +222,16 @@
         levels.forEach((level,i)=>level.classList.toggle('pa-active',i>=4-strength));
       };
     });
+    let lastReverse;
     function update(telemetry,paintHex){
       const t=telemetry||{};
       paint(paintHex);
-      svg.setAttribute('data-reverse',t.reverse===true?'on':t.reverse===false?'off':'missing');
-      svg.setAttribute('aria-label','Rear parking sensors, '+(t.reverse===true?'reverse selected':t.reverse===false?'reverse not selected':'reverse unknown'));
+      const gear=t.reverse===true?'on':t.reverse===false?'off':'missing';
+      if(lastReverse!==gear){
+        svg.setAttribute('data-reverse',gear);
+        svg.setAttribute('aria-label','Rear parking sensors, '+(gear==='on'?'reverse selected':gear==='off'?'reverse not selected':'reverse unknown'));
+        lastReverse=gear;
+      }
       channels.forEach((render,i)=>render(t[keys[i]]));
     }
     update({});

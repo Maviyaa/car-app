@@ -78,7 +78,8 @@
    </div>
    <div id="iOverlay" hidden></div>`;
    $('roadFlags').innerHTML=switches.map(([k,icon,label])=>'<button id="road-'+k+'" aria-label="'+label+' active" hidden>'+(k==='reverse'?'R':symbol(icon))+'</button>').join('');
-   const drawPark=installParkingArt($('iSonar')),drawTyres=installVehicleArt($('iTyreArt')),devices=createCarDevices({prefs,save});
+   let drawPark,drawTyres;
+   const devices=createCarDevices({prefs,save});
    const paint=()=>((Garage.paints[prefs.paint]||Garage.paints[0])[1]);
    const bits=()=>bodyLive||count(live)>0;
    function flags(){
@@ -103,6 +104,7 @@
      }
    }
    function tyres(s){
+     if(!drawTyres)drawTyres=installVehicleArt($('iTyreArt'));
      drawTyres({},paint());
      const scale=unit==='psi'?1:unit==='kPa'?6.894757293:.068947573;
      for(const name of ['psi','bar','kPa'])$('unit-'+name).setAttribute('aria-pressed',String(unit===name));
@@ -115,6 +117,7 @@
    }
    function parking(s){
      const data=s;
+     if(!drawPark)drawPark=installParkingArt($('iSonar'));
      drawPark(data,paint());
      set('iReverse',data.reverse==null?'Unknown':data.reverse?'Selected':'Not selected');
      const values=distances.map(k=>s[k]).filter(Number.isFinite);
