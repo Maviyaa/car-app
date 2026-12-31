@@ -1,0 +1,14 @@
+#installInfo{max-width:min(90vw,470px);padding:26px;background:#101925;color:#e7f1fa;border:1px solid #395164;border-radius:24px;font:500 16px/1.5 Inter,sans-serif}
+#installInfo::backdrop{background:#02060cbd;backdrop-filter:blur(5px)}
+#installInfo h2{font-size:24px}
+#installInfo p{font-size:16px;color:#bfd0e4;margin:13px 0 22px}
+#installClose{padding:11px 24px;background:var(--accent);color:#0d1a27;font-weight:600;border-radius:4em}
+#demoActions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:calc(15 * var(--u));margin:calc(25 * var(--u)) 0 0}
+#apps #demoActions .capsule{font-size:max(13px,calc(18 * var(--u)));min-height:39px}
+#demoActions .installAltis{background:var(--accent);color:#0c1822}
+#apps p.webOnly{font-size:max(13px,calc(16 * var(--u)));text-align:center}
+#linkState.signal-missing,#linkState.signal-missing i{color:var(--accent)}
+#linkState.signal-missing{white-space:nowrap}
+@media(max-aspect-ratio:6/5){#linkState.signal-missing span{display:none}#demoActions{gap:9px}}
+@media(display-mode:standalone){#expand,#demoFull{display:none}}
+@supports (height:100dvh){body{height:100dvh}}

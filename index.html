@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=contain">
+<meta name="theme-color" content="#080b11">
+<title>Altis Studio · Interactive Corolla demo</title>
+<meta name="description" content="Explore a Corolla Altis dashboard with interactive doors, gauges, parking sensors and optional live GPS.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Altis Studio">
+<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="music.css">
+<link rel="stylesheet" href="vehicle.css">
+<link rel="stylesheet" href="controls.css">
+<link rel="stylesheet" href="parking-art.css">
+<link rel="stylesheet" href="instruments.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main id="home" class="view">
+  <nav class="rail panel" aria-label="Launcher">
+    <button id="badge" title="Replay welcome" aria-label="Replay welcome"><img src="assets/toyota.svg" alt="Toyota"></button>
+    <div class="railGroup">
+      <button data-view="home" aria-current="page"><i data-icon="house"></i>Home</button>
+      <button data-view="navigation"><i data-icon="nav"></i>Maps</button>
+      <button data-view="library"><i data-icon="note"></i>Music</button>
+      <button data-view="apps"><i data-icon="apps"></i>Apps</button>
+    </div>
+    <div class="railGroup small">
+      <button data-view="vehicle" id="openVehicle"><i data-icon="car"></i><span>Vehicle</span></button>
+      <button data-view="settings"><i data-icon="gear"></i>Settings</button>
+    </div>
+  </nav>
+  <section class="stage">
+    <header class="head">
+      <button id="clock" title="Change time format"><strong class="time"></strong><small class="meridian"></small><span class="date"></span></button>
+      <div class="headActions">
+        <button class="capsule" data-view="vehicle" id="linkState" aria-label="Vehicle status"><i data-icon="beam"></i><span>Vehicle</span></button>
+        <button class="orb" id="expand" aria-label="Full screen"><i data-icon="expand"></i></button>
+        <div id="links">
+          <button id="wifi" aria-label="Wi-Fi settings"><i data-icon="wifi"></i></button>
+          <button id="bluetooth" aria-label="Bluetooth settings"><i data-icon="bt"></i></button>
+          <button id="quickLaunch" data-view="controls" aria-label="Quick controls"><i data-icon="sliders"></i><span>Controls</span></button>
+        </div>
+        <button class="capsule" data-view="drive"><i data-icon="gauge"></i>Drive</button>
+      </div>
+    </header>
+    <div class="showroom">
+      <div class="horizon"></div>
+      <div class="carWrap" id="mainCar"></div>
+      <div class="floor"></div>
+      <button id="overheadHome" data-view="vehicle" hidden aria-label="Open vehicle status">
+        <span id="homeVector"></span><span class="homeWarning" id="homeWarning"></span>
+      </button>
+      <button id="prevPaint" class="nudge" aria-label="Previous paint colour"><i data-icon="left"></i></button>
+      <button id="nextPaint" class="nudge" aria-label="Next paint colour"><i data-icon="right"></i></button>
+    </div>
+    <div id="roadFlags" hidden></div>
+    <div class="model">
+      <button id="garageShortcut"><span class="modelName">Corolla Altis</span><span class="modelSub">2015</span><i data-icon="edit"></i></button>
+    </div>
+    <div class="metrics panel">
+      <button data-view="trip"><i data-icon="timer"></i><span><strong class="tripTime">00:00</strong><small>Trip time</small></span></button>
+      <button id="gpsMetric"><i data-icon="gauge"></i><span><strong><b class="kmh">– –</b> <em>km/h</em></strong><small class="gpsState">Enable GPS</small></span></button>
+      <button data-view="weather"><i data-icon="weather" id="wxIcon"></i><span><strong class="degrees">Weather</strong><small class="wxPlace">Islamabad</small></span></button>
+    </div>
+  </section>
+  <div class="widgets">
+    <section class="panel" id="atlas" aria-label="Map and destinations"></section>
+    <section class="panel" id="player" aria-label="Music player"></section>
+  </div>
+</main>
+<section id="instruments" class="view sub" hidden></section>
+<section id="controls" class="view sub" hidden></section>
+<section id="vehicle" class="view sub" hidden></section>
+<button id="openWarning" data-view="vehicle" role="status" hidden></button>
+<section id="library" class="view" hidden></section>
+<section id="navigation" class="view" hidden></section>
+<section id="settings" class="view sub" hidden>
+  <header class="bar"><button class="orb" data-view="home" aria-label="Back to Home"><i data-icon="left"></i></button><h1>Settings</h1><button class="capsule" id="replay"><i data-icon="play"></i>Preview welcome</button></header>
+  <div class="prefBody">
+    <nav id="tabs">
+      <button data-tab="garage"><i data-icon="car"></i>My Altis</button>
+      <button data-tab="welcome"><i data-icon="wave"></i>Welcome</button>
+      <button data-tab="display"><i data-icon="sun"></i>Display</button>
+      <button data-tab="location"><i data-icon="gps"></i>Driving</button>
+      <button data-tab="system"><i data-icon="apps"></i>System</button>
+    </nav>
+    <article id="prefs">
+      <section id="garage">
+        <div class="preview"><div id="smallCar" class="carWrap"></div><div><h2>Corolla Altis</h2><p id="finish"></p><button class="capsule" id="lampSwitch"><i data-icon="beam"></i>Welcome lights</button></div></div>
+        <div class="row"><label>Paint colour</label><div id="paints" class="swatches"></div></div>
+        <div class="row"><label for="plate">Plate text</label><input id="plate" maxlength="9" autocomplete="off" spellcheck="false"></div>
+        <div class="row"><div><label>Car photo</label><p>Choose an image stored on this device.</p></div><div class="buttons"><button id="resetPhoto" hidden>Remove</button><button class="capsule" id="choosePhoto">Choose photo</button><input id="photo" type="file" accept="image/*" hidden></div></div>
+      </section>
+      <section id="welcome" hidden>
+        <div class="row"><label for="driver">Your name</label><input id="driver" maxlength="22" autocomplete="off"></div>
+        <div class="row"><div><label for="intro">Show welcome</label><p>Plays when the launcher starts.</p></div><input id="intro" type="checkbox"></div>
+        <div class="row"><div><label for="voice">Spoken greeting</label><p>Use a local device voice or a recording you select.</p></div><input id="voice" type="checkbox"></div>
+        <div class="row"><div><label>Personal recording</label><p>Use a short audio clip in place of the greeting.</p></div><div class="buttons"><button id="resetRecording" hidden>Remove</button><button class="capsule" id="pickAudio">Choose audio</button><input type="file" accept="audio/*" id="recording" hidden></div></div>
+      </section>
+      <section id="display" hidden>
+        <div class="row"><label>Accent colour</label><div id="accents" class="swatches"></div></div>
+        <div class="row"><label for="hours">24-hour clock</label><input id="hours" type="checkbox"></div>
+        <div class="row"><label for="sysLight">Use system brightness</label><input id="sysLight" type="checkbox"></div>
+        <div class="row"><label for="brightness">Launcher brightness</label><div class="buttons"><input type="range" min="25" max="100" id="brightness"><span id="brightnessValue"></span></div></div>
+        <div class="row"><div><label for="nightMode">Night dimming</label><p>With headlights uses the live vehicle signal. Display tests leave brightness unchanged.</p></div><select id="nightMode"><option value="off">Off</option><option value="on">Always on</option><option value="lights">With headlights</option></select></div>
+        <div class="row"><label for="motion">Reduce motion</label><input id="motion" type="checkbox"></div>
+      </section>
+      <section id="location" hidden>
+        <div class="row"><div><label for="autoPark">Show sensors in reverse</label><p>Open Parking from Home when a live reverse signal and rear distances are available. The factory camera stays in charge.</p></div><input type="checkbox" id="autoPark"></div>
+        <div class="row"><div><label>Vehicle status</label><p>Check doors, trunk, bonnet and headlights.</p></div><button class="capsule" data-view="vehicle">Vehicle</button></div>
+        <div class="row"><div><label for="gps">GPS speed</label><p>Precise fixes are needed for speed. Estimates are labelled. Approximate location is for the map only. Use your car’s speedometer when driving.</p></div><input id="gps" type="checkbox"></div>
+        <div class="row"><div><label for="limit">Speed warning</label><p>Above this speed the GPS readout turns red.</p></div><div class="buttons"><input id="limit" type="number" min="10" max="250" step="5"><span>km/h</span></div></div>
+        <div class="row"><label>Trip timer</label><button class="capsule" data-view="trip">Trip details</button></div>
+        <div class="row"><label>Local weather</label><button class="capsule" data-view="weather">Choose city</button></div>
+      </section>
+      <section id="system" hidden>
+        <div class="row"><div><label>Quick controls</label><p>Connections, sound, brightness and favourite apps.</p></div><button class="capsule" data-view="controls">Controls</button></div>
+        <div class="row"><div><label>Car devices</label><p>Camera, steering buttons and phone projection apps.</p></div><button class="capsule" id="systemDevices">Set up</button></div>
+        <div class="row androidOnly"><div><label>Default Home app</label><p>Use Altis Studio or switch back to your previous launcher.</p></div><button class="capsule" data-os="homeSettings">Choose Home</button></div>
+        <div class="row androidOnly"><label>Android preferences</label><button class="capsule" data-os="settings">Open settings</button></div>
+        <div class="row androidOnly"><label>Bluetooth devices</label><button class="capsule" data-os="bluetoothSettings">Connect</button></div>
+        <div class="row androidOnly"><label>Android location services</label><button class="capsule" data-os="locationSettings">Location</button></div>
+        <div class="row webOnly"><div><label>Browser preview</label><p>Demo preferences stay in this browser tab. Live maps request tiles for the viewed area from OpenStreetMap. Location and camera are optional.</p></div></div>
+        <div class="row"><div><label>Altis Studio · 1.3</label><p>Personal launcher for the 2015 Corolla Altis. Vehicle status is read-only. Use Vehicle to check available inputs and your device details.</p></div></div>
+      </section>
+    </article>
+  </div>
+</section>
+<section id="apps" class="view sub" hidden>
+  <header class="bar"><button class="orb" data-view="home" aria-label="Back to Home"><i data-icon="left"></i></button><h1>Apps</h1><button class="capsule androidOnly" data-os="settings">Android settings</button></header>
+  <div id="appGrid"></div>
+ <div id="demoActions"><button id="demoVehicle" class="capsule">Test doors &amp; lights</button><button class="capsule" id="demoFull">Full screen</button><button class="capsule installAltis">Install app</button></div><p class="webOnly">Use Test in Engine, Tyres or Parking for sample data. GPS uses this device’s location with permission.</p>
+</section>
+<section id="weather" class="view sub" hidden>
+  <header class="bar"><button class="orb" data-view="home" aria-label="Back to Home"><i data-icon="left"></i></button><h1>Weather</h1><select id="city" aria-label="Weather city"></select></header>
+  <div class="wxBody"><div class="forecast"><i id="sky" data-icon="weather"></i><div><strong id="temperature">– –</strong><h2 id="description">Local forecast</h2><p id="updated"></p></div></div>
+  <div id="weatherGrid" class="statGrid"></div>
+  <div class="row"><div><label for="live">Live weather</label><p>Uses your selected city and an internet connection. Forecast by Open-Meteo.</p></div><input id="live" type="checkbox"></div></div>
+</section>
+<section id="trip" class="view sub" hidden>
+  <header class="bar"><button class="orb" data-view="home" aria-label="Back to Home"><i data-icon="left"></i></button><h1>Current trip</h1><button id="restart" class="capsule"><i data-icon="reset"></i>Reset trip</button></header>
+  <div class="tripInfo"><div><strong class="tripTime">00:00</strong><p>Elapsed time</p></div><div><strong id="distance">– –</strong><p>GPS distance · km</p></div><div><strong id="maxSpeed">– –</strong><p>Peak speed · km/h</p></div></div>
+  <div class="row"><div><label class="gpsState"></label><p>Distance is estimated from GPS speed while the launcher is visible. The timer starts when the app opens.</p></div><button class="capsule" id="locationPrefs">GPS settings</button></div>
+</section>
+<section id="drive" class="view sub" hidden>
+  <header class="bar"><span class="driveClock"><span class="time"></span> <small class="meridian"></small></span><span class="date"></span><button class="capsule" data-view="home"><i data-icon="close"></i>Exit drive</button></header>
+  <button id="speedFocus"><span class="kmh">– –</span><span>km/h</span><small class="gpsState">Enable GPS</small></button>
+  <div class="strip panel"><div><i data-icon="timer"></i><strong class="tripTime"></strong></div><button id="driveTrack"><img id="driveCover" alt=""><span id="driveTitle"></span></button><button id="drivePrev" aria-label="Previous track"><i data-icon="skipBack"></i></button><button id="driveToggle" aria-label="Play or pause"></button><button id="driveNext" aria-label="Next track"><i data-icon="skip"></i></button></div>
+</section>
+<button id="welcomeScreen" hidden aria-label="Skip welcome">
+  <div id="splashCar" class="carWrap"></div><div class="welcomeWords"><span>Welcome to</span> <b id="greetName"></b></div>
+  <span class="splashMark">COROLLA &nbsp; ALTIS</span>
+</button>
+<div id="shade"></div><div id="nightShade" aria-hidden="true"></div><div id="toast" role="status" hidden></div>
+<script src="symbols.js"></script>
+<script src="garage.js"></script>
+<script src="atlas.js"></script>
+<script src="music.js"></script>
+<script src="location.js"></script>
+<script src="vehicle-art.js"></script>
+<script src="vehicle.js"></script>
+<script src="controls.js"></script>
+<script src="parking-art.js"></script>
+<script src="car-devices.js"></script>
+<script src="instruments.js"></script>
+<dialog id="installInfo" aria-labelledby="installHeading"><h2 id="installHeading">Install Altis Studio</h2><p id="installSteps"></p><button id="installClose">Got it</button></dialog>
+<script src="app.js"></script>
+<script src="demo.js"></script>
+</body></html>

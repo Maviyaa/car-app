@@ -1,0 +1,166 @@
+#instruments{--ig:calc(19 * var(--u));--ip:calc(30 * var(--u));background:radial-gradient(ellipse at 19% 39%,rgba(var(--rgb),.065),transparent 57%),#090d14}
+#instruments svg:not(#iDial):not(.pa-render):not([class*=va-]),#roadFlags svg,#vDash svg{height:1.42em;width:1.42em;flex:none}
+#vDash{margin-left:0}
+#roadFlags{position:absolute;display:flex;align-items:center;justify-content:center;left:50%;top:14%;transform:translateX(-50%);border-radius:100px;background:#101924f7;padding:.16em .45em;z-index:4;border:1px solid #91b1d331;gap:.3em}
+#roadFlags button{display:grid;place-items:center;width:2em;height:1.75em;font-size:calc(21 * var(--u));font-weight:650;color:#65eab0}
+#roadFlags #road-brake{color:#ff8582}#roadFlags #road-reverse{color:var(--accent)}
+#iBody,#iOverlay{flex:1;display:flex;flex-direction:column;min-height:calc(620 * var(--u))}
+#iOverlay{min-height:max-content}
+#iHeader{justify-content:space-between;gap:var(--ig);margin-bottom:0}
+#iHeader .capsule{margin-left:0;min-width:calc(137 * var(--u))}
+#iTabs,#iTabs button,.iState,#iConnect,.icTitle,#iFuel>div:first-child,.iGauges section>div,#iSwitches button,#iUnits,.iParkLine,#iRearApp,.icRoute,.icRoute i,.icKeys,#wheelKeys,#wheelKeys i,#receiverItems button,.icCameraBar,#camEmpty{display:flex;align-items:center}
+#iTabs{gap:.42em;background:#111a25;border:1px solid var(--line);border-radius:5em;padding:calc(5 * var(--u))}
+#iTabs button{height:calc(55 * var(--u));gap:.62em;justify-content:center;padding:0 calc(25 * var(--u));font-weight:510;border-radius:5em;color:#adbdd0}
+#iTabs [aria-pressed=true],#iUnits [aria-pressed=true]{background:rgba(var(--rgb),.13);color:var(--accent);box-shadow:inset 0 0 0 1px rgba(var(--rgb),.22)}
+.iState{gap:1em;min-height:calc(77 * var(--u));font-size:calc(17 * var(--u));color:var(--muted)}
+.iState strong{font-size:.9em;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;font-weight:620}
+.iState strong:before{content:"";display:inline-block;margin-right:.58em;background:currentColor;width:.48em;height:.48em;border-radius:50%;vertical-align:.15em}
+#instruments.iDemo .iState strong,#instruments.iDemo #iTest{color:#ffd18a}
+#instruments.iDemo #iTest{background:#ffbd581a;box-shadow:inset 0 0 0 1px #ffbd5857}
+#instruments.iLive .iState strong{color:#72e6be}
+#iConnect{margin-left:auto;gap:.38em;color:var(--accent);min-height:2.7em}
+.iPage{flex:1;min-height:0}
+#i-engine,.iTach,.icParking,.iPressure,.icRoutes,.icWheel,#iCamActions{display:flex;flex-direction:column}
+#i-engine{gap:var(--ig)}
+.iEngine,#i-parking,.icDevices{display:grid;gap:var(--ig);grid-template-columns:1.03fr 1.19fr;flex:1;min-height:0}
+.iTach,.iRadar{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(var(--rgb),.12),transparent 75%),linear-gradient(135deg,#151e2b,#0c121c)}
+.iTach{align-items:center;justify-content:center}
+#iDial{display:block;position:absolute;top:1%;height:84%;width:100%;overflow:visible}
+#iDial .rpmTrack,#iDial .rpmLit{stroke-width:12;stroke:#2a3544;stroke-linecap:round;fill:none}
+#iDial .rpmLit{stroke:url(#rpmInk);stroke-linecap:butt}
+#iDial text{text-anchor:middle;font:500 18px Inter,Arial,sans-serif;fill:#b4c4d4}
+#iDial #iRpm{font-size:55px;font-weight:540;letter-spacing:-2px;fill:#f0f7ff;font-variant-numeric:tabular-nums}
+#iDial .rpmLabel{font-size:16px;letter-spacing:3px;fill:var(--accent)}
+#iDial .rpmScale{font-size:14px;letter-spacing:1.2px}
+#iFuel{position:absolute;left:10%;right:10%;bottom:7%;font-size:calc(18 * var(--u));color:#d5dfed}
+#iFuel>div:first-child{gap:.6em}
+#iFuel b{margin-left:auto;font-size:1.17em;font-weight:540}
+#iFuel svg,.iGauges svg,.icTitle svg,.icRoute i,.icVideoWrap #camEmpty>svg{color:var(--accent)}
+.fuelTrack{margin-top:.55em;height:calc(8 * var(--u));border-radius:8em;background:#344153;overflow:hidden}
+#fuelFill{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#529ace,var(--accent))}
+#iRPMtest{display:flex;align-items:center;gap:.85em;position:absolute;bottom:5%;width:80%;font-size:calc(15 * var(--u));color:#ffc97d}
+#iRPMtest input,#iParkSlider{flex:1;accent-color:var(--accent);margin:0;height:calc(36 * var(--u));min-width:0}
+.iDemo #iFuel{bottom:16%;font-size:calc(16 * var(--u))}
+.iDemo #iDial{height:75%}
+.iGauges{min-width:0;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:var(--ig)}
+.iGauges section{display:flex;flex-direction:column;justify-content:center;padding:calc(16 * var(--u)) var(--ip);gap:calc(19 * var(--u));background:linear-gradient(118deg,#1a2331,#101722)}
+.iGauges section>div{gap:.63em;color:#c7d3e2;font-size:calc(21 * var(--u))}
+.iGauges section>div+div{align-items:baseline;color:#acbbcf;gap:.55em}
+.iGauges strong,.iWheel strong{font-size:calc(59 * var(--u));letter-spacing:-.047em;line-height:1.1;font-weight:480;color:#f3f8ff;font-variant-numeric:tabular-nums}
+#iSwitches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ig);min-height:calc(93 * var(--u))}
+#iSwitches button{padding:calc(12 * var(--u)) calc(21 * var(--u));font-size:calc(19 * var(--u));gap:.69em;border-radius:calc(20 * var(--u));color:#c6d1df}
+#iSwitches button:disabled,.iWheel:disabled{cursor:default;opacity:1;transform:none}
+#iSwitches strong{margin-left:auto;font-weight:480;color:var(--muted)}
+#iSwitches button.active{color:#71e8b5;background:#72e6be12;border-color:#72e6be50}
+#iSwitches #flag-brake.active{color:#ff9293;background:#fe787818;border-color:#fe787845}
+#iSwitches #flag-reverse.active{color:var(--accent);background:rgba(var(--rgb),.11);border-color:rgba(var(--rgb),.25)}
+#iSwitches .active strong{color:inherit}
+#i-tyres{display:flex}
+.icTitle{gap:.67em;font-size:calc(23 * var(--u))}
+.icTitle h2{font-size:calc(28 * var(--u));letter-spacing:-.035em}
+.iPressure{flex:1;padding:calc(22 * var(--u)) var(--ip);min-height:0;background:radial-gradient(ellipse at 50% 45%,rgba(var(--rgb),.105),transparent 52%),#101722}
+#iUnits{margin-left:auto;border-radius:5em;padding:calc(4 * var(--u));border:1px solid var(--line);background:#0d141e}
+#iUnits button{border-radius:5em;font-weight:510;font-size:calc(17 * var(--u));min-width:calc(75 * var(--u));height:calc(44 * var(--u));color:#bac8d8}
+#iUnits button[aria-pressed=true]{color:var(--accent)}
+.iWheelMap{position:relative;flex:1;display:grid;grid-template-columns:1fr 38% 1fr;grid-template-rows:1fr 1fr;margin-inline:6%;align-items:center}
+#iTyreArt{grid-row:1/3;grid-column:2;position:relative;height:100%}
+#instruments #iTyreArt>svg{position:absolute;inset:-4% 0 0;width:100%;height:108%}
+.iWheel{position:relative;border-radius:calc(22 * var(--u));background:linear-gradient(114deg,#202d3b,#151f2d);border:1px solid var(--line);padding:calc(21 * var(--u)) calc(28 * var(--u));text-align:left;color:#b2c1d6}
+.iWheel>div{display:flex;align-items:baseline;gap:.58em;margin-top:.45em}
+.iWheel strong{font-size:calc(45 * var(--u))}
+.iWheel small{color:var(--accent);font-size:1em}
+.iWheel:after{content:"";position:absolute;top:55%;left:100%;width:32%;height:2px;background:linear-gradient(to left,rgba(var(--rgb),.65),rgba(var(--rgb),.12))}
+.iWheel:nth-child(odd):after{left:auto;right:100%;transform:scaleX(-1)}
+#tyreHint{align-self:center;text-align:center}
+#i-parking{grid-template-columns:1.24fr 1fr}
+#iSonar{position:absolute;inset:4% 3% 2%}
+.icParking{padding:var(--ip);justify-content:space-between;gap:calc(11 * var(--u))}
+.iParkLine{font-size:calc(20 * var(--u));justify-content:space-between;gap:.5em;color:#bbc8db;border-bottom:1px solid var(--line);padding-block:.66em}
+.iParkLine b{font-weight:550;color:#e8f4ff}
+#iDemoRange,#iCamActions{display:flex;flex-direction:column;gap:.65em}
+#iDemoRange label{font-size:.88em;color:#ffce85}#iParkSlider{width:100%;flex:auto}
+#iCamActions #iCamera{background:var(--accent);color:#091624;height:calc(62 * var(--u))}
+#iRearApp{justify-content:center;color:var(--accent);gap:.4em;font-size:calc(18 * var(--u));min-height:calc(43 * var(--u))}
+#i-devices{display:flex;padding-top:calc(26 * var(--u))}
+.icDevices{grid-template-columns:1.25fr 1fr}
+.icRoutes,.icWheel{min-width:0;justify-content:space-between;padding:var(--ip);gap:calc(11 * var(--u))}
+.icRoute{gap:.82em;min-width:0;padding-block:calc(19 * var(--u));border-bottom:1px solid var(--line)}
+.icRoute i{font-size:calc(23 * var(--u));background:rgba(var(--rgb),.09);width:2.25em;height:2.25em;border-radius:.78em;justify-content:center;flex:none}
+.icRoute>div{flex:1;min-width:0}
+.icRoute strong{font-size:calc(22 * var(--u));font-weight:540;letter-spacing:-.025em}
+.icRoute small{display:block;overflow:hidden;font-weight:420;text-overflow:ellipsis;margin-top:.25em;color:#acbbcd;font-size:calc(16 * var(--u));overflow-wrap:anywhere;max-height:2.7em}
+.icRoute button{color:var(--accent)}
+.icRoute .icConfigured{background:rgba(var(--rgb),.12)}
+.icKeys{flex-direction:column;justify-content:center;gap:.6em;min-height:calc(130 * var(--u));border-radius:calc(20 * var(--u));border:1px solid var(--line);background:#0b121d;color:var(--muted)}
+.icKeys strong{font-size:calc(29 * var(--u));font-weight:530;letter-spacing:-.03em;color:var(--accent)}
+#wheelKeys{gap:.6em;justify-content:center}
+#wheelKeys i{justify-content:center;flex:1;aspect-ratio:1;border-radius:.9em;background:#243244;color:#bccbdc}
+#wheelKeys i.received{color:#0c1b25;background:var(--accent)}
+#receiverItems{margin-top:var(--ip);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ig)}
+#receiverItems button{min-height:calc(88 * var(--u));gap:.8em;padding:.7em 1em;border-radius:1em;background:#182232;text-align:left;border:1px solid var(--line)}
+#receiverItems span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#receiverItems img{width:2em;height:2em}
+#receiverItems button[aria-pressed=true]{color:var(--accent);border-color:rgba(var(--rgb),.7)}
+#cameraPanel{display:flex;flex-direction:column;position:fixed;inset:0;z-index:12;background:#04070a}
+.icVideoWrap{flex:1;min-height:0;display:grid;place-items:center;position:relative}
+#camVideo{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+#camEmpty{flex-direction:column;text-align:center;padding:1em;gap:.75em;max-width:32em}
+#instruments #camEmpty svg{font-size:2em}
+#camEmpty p{margin:0 0 .8em}
+#camClose,#camLive{position:absolute;top:var(--ip)}
+#camClose{right:var(--ip)}
+#camLive{left:var(--ip);padding:.55em 1em;background:#051218de;color:#87eac3;border-radius:4em}
+.icCameraBar{gap:var(--ig);padding:var(--ig) var(--ip);background:#101823}
+.icCameraBar span{flex:1;font-size:.91em;color:#c0cee0}
+.icCameraBar select{max-width:30%}
+
+
+@media(max-aspect-ratio:6/5){
+ #vDash span{display:none}#vDash{min-width:36px;padding-inline:calc(14 * var(--u))}
+ #instruments{--ip:calc(22 * var(--u));--ig:calc(14 * var(--u))}
+ #iBody{min-height:max-content}
+ #iHeader{display:grid;grid-template-columns:auto 1fr auto;gap:calc(10 * var(--u))}
+ #iTabs{grid-column:1/4;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ #iTabs button{height:max(41px,calc(68 * var(--u)));font-size:max(12px,calc(17 * var(--u)));padding:0;gap:.36em}
+ #iTest{grid-column:3;grid-row:1}
+ #iHeader:before{content:'Instruments';grid-column:2;grid-row:1;font-size:max(18px,calc(31 * var(--u)));letter-spacing:-.035em}
+ #iBack{grid-column:1;grid-row:1}
+ .iState{min-height:max(50px,calc(76 * var(--u)));gap:.65em;font-size:max(11px,calc(16 * var(--u)));padding:6px 0}
+ #iConnect{font-size:0}#instruments #iConnect svg{width:25px;height:25px}
+ .iEngine,#i-parking,.icDevices{grid-template-columns:1fr;grid-template-rows:auto auto}
+ .iTach{min-height:max(255px,calc(397 * var(--u)))}
+ .iGauges section{min-height:max(83px,calc(139 * var(--u)));padding:calc(17 * var(--u)) var(--ip);gap:calc(10 * var(--u))}
+ .iGauges section>div,#iFuel,.iDemo #iFuel{font-size:max(13px,calc(21 * var(--u)))}
+ .iGauges strong{font-size:max(28px,calc(48 * var(--u)))}
+ #iRPMtest{font-size:max(11px,calc(16 * var(--u)));bottom:3%;width:85%}
+ #iSwitches{grid-template-columns:1fr 1fr;min-height:max(102px,calc(160 * var(--u)))}
+ #iSwitches button{font-size:max(12px,calc(19 * var(--u)));gap:.5em;padding:calc(10 * var(--u)) calc(16 * var(--u))}
+ .iPressure{padding:var(--ip) calc(12 * var(--u))}
+ .icTitle{gap:.4em}.icTitle h2,.icRoutes h2,#camEmpty h2{font-size:max(17px,calc(27 * var(--u)))}
+ #iUnits button{min-width:max(39px,calc(71 * var(--u)));height:max(34px,calc(50 * var(--u)));font-size:max(12px,calc(17 * var(--u)))}
+ .iWheelMap{margin:0;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:calc(15 * var(--u));padding-block:var(--ip)}
+ #instruments #iTyreArt>svg{inset:0;height:100%}
+ #iTyreArt{grid-column:1/3;grid-row:2;min-height:28vh}
+ .iWheel{padding:calc(17 * var(--u));font-size:max(13px,calc(19 * var(--u)));text-align:center}
+ .iWheel>div{justify-content:center}.iWheel:after{display:none}
+ .iWheel strong{font-size:max(24px,calc(41 * var(--u)))}
+ .iRadar{min-height:max(245px,calc(457 * var(--u)))}
+ .icParking{gap:calc(18 * var(--u))}
+ .iParkLine,.icRoute strong,.icWheel .row label{font-size:max(14px,calc(21 * var(--u)))}
+ #iRearApp,.icRoute small,#iDemoRange label,.icKeys,#receiverItems button,.icCameraBar span{font-size:max(12px,calc(17 * var(--u)))}
+ .icRoute{gap:.53em}
+ .icRoute i{font-size:max(13px,calc(21 * var(--u)))}
+ .icRoute .capsule{padding-inline:.9em}
+ .icDevices{grid-template-rows:auto auto;gap:var(--ig)}
+ .icRoutes,.icWheel{gap:calc(17 * var(--u))}
+ #receiverItems{grid-template-columns:1fr 1fr}
+ .icCameraBar{flex-wrap:wrap}.icCameraBar span{min-width:100%}.icCameraBar select{max-width:65%}
+ #roadFlags{top:18%}
+}
+@media(max-width:440px) and (orientation:portrait){
+ #iTabs button{flex-direction:column;gap:3px;height:49px;font-size:11px}
+ .icRoute i{display:none}
+ #i-tyres .icTitle>svg{display:none}
+ #qMain .qTitleRow{justify-content:flex-end}
+ #qMain .qTitleRow button{padding-inline:.28em}
+}

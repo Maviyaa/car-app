@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Altis Studio">
+  <defs>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#101e31"/><stop offset=".57" stop-color="#071220"/><stop offset="1" stop-color="#030915"/>
+    </linearGradient>
+    <radialGradient id="sky" cx=".5" cy=".41" r=".62">
+      <stop stop-color="#28618a"/><stop offset=".56" stop-color="#12304c"/><stop offset="1" stop-color="#08111f"/>
+    </radialGradient>
+    <linearGradient id="rim" x1=".14" y1="0" x2=".81" y2="1">
+      <stop stop-color="#769bb6" stop-opacity=".58"/><stop offset=".44" stop-color="#415470" stop-opacity=".1"/><stop offset=".81" stop-color="#102439"/><stop offset="1" stop-color="#406786" stop-opacity=".51"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".13" y1="0" x2=".71" y2="1">
+      <stop stop-color="#214260"/><stop offset=".48" stop-color="#08182b"/><stop offset="1" stop-color="#050e1b"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#c6f6ff"/><stop offset=".48" stop-color="#79ddfc"/><stop offset="1" stop-color="#258cb9"/>
+    </linearGradient>
+    <linearGradient id="bonnet" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#3f7391"/><stop offset=".18" stop-color="#23465f"/><stop offset=".6" stop-color="#0f2339"/><stop offset="1" stop-color="#1c4563"/>
+    </linearGradient>
+    <linearGradient id="bumper" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#326386"/><stop offset=".41" stop-color="#10273d"/><stop offset="1" stop-color="#071527"/>
+    </linearGradient>
+    <linearGradient id="led" x1="0" y1=".5" x2="1" y2=".5">
+      <stop stop-color="#70e8ff"/><stop offset=".29" stop-color="#f3ffff"/><stop offset=".63" stop-color="#a8f9ff"/><stop offset="1" stop-color="#27caff"/>
+    </linearGradient>
+    <radialGradient id="pool">
+      <stop stop-color="#52dcff"/><stop offset=".43" stop-color="#17a9e7" stop-opacity=".47"/><stop offset="1" stop-color="#198ae7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flare">
+      <stop stop-color="#eeffff"/><stop offset=".23" stop-color="#50e8ff" stop-opacity=".76"/><stop offset="1" stop-color="#0585ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="bloom" x="-.6" y="-1.8" width="2.2" height="4.6">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <g id="wing">
+      <path d="M108 207 96 188Q92 183 85 183L51 188Q44 190 46 197L50 207Q54 211 64 212L92 215Z" fill="#051425" stroke="#2c5573" stroke-width="3"/>
+      <path d="M48 192Q53 186 85 184L93 190 63 194Z" fill="#87d9f0"/>
+    </g>
+    <g id="face">
+      <path d="M103 222Q117 216 138 216L209 266 167 259Z" fill="#4b7894" opacity=".47"/>
+      <path d="M120 217 146 218 211 264Z" fill="#83acc3" opacity=".55"/>
+      <path d="M57 253 87 226 158 245 212 282 185 302 89 287Z" fill="#030e1c"/>
+      <path d="M68 239 155 254 207 287 113 277Q79 271 68 239Z" fill="#32dfff" opacity=".77" filter="url(#bloom)"/>
+      <path d="M67 237 156 252 207 286 113 276Q80 272 67 237Z" fill="url(#led)"/>
+      <path d="M69 238 154 252 181 270 99 256Z" fill="#e7ffff"/>
+      <path d="M105 264 188 280 205 286 116 277Z" fill="#71f4ff"/>
+      <ellipse cx="102" cy="254" rx="86" ry="50" fill="url(#flare)" opacity=".42"/>
+      <ellipse cx="103" cy="253" rx="110" ry="3" fill="url(#flare)" opacity=".86"/>
+      <path d="M57 269 82 284Q105 296 177 304L139 356 57 341Z" fill="url(#bumper)"/>
+      <path d="M60 274Q70 288 108 296L162 304 109 302Q73 299 60 274Z" fill="#4b88a7"/>
+      <path d="M76 298 146 316 128 348 85 338Z" fill="#020911"/>
+      <path d="M84 308 138 321 123 332 94 324Z" fill="#36d7ff" opacity=".44" filter="url(#bloom)"/>
+      <path d="M84 307 137 319 128 327 94 320Z" fill="url(#led)"/>
+      <path d="M63 345 128 358 183 369 107 366Z" fill="#477d9a"/>
+      <path d="M56 248 56 317 65 350 54 341 48 309 49 258Z" fill="#367998"/>
+    </g>
+  </defs>
+  <rect width="512" height="512" fill="url(#base)"/>
+  <rect x="6" y="6" width="500" height="500" rx="110" fill="url(#sky)" stroke="url(#rim)" stroke-width="3"/>
+  <g id="vehicle">
+    <ellipse cx="256" cy="381" rx="224" ry="53" fill="url(#pool)" opacity=".53"/>
+    <ellipse cx="256" cy="381" rx="206" ry="17" fill="#030915" opacity=".91"/>
+    <path d="M62 309H125V376Q125 388 114 388H74Q62 388 62 376ZM450 309H387V376Q387 388 398 388H438Q450 388 450 376Z" fill="#020812"/>
+    <use href="#wing"/><use href="#wing" transform="translate(512) scale(-1 1)"/>
+    <path d="M256 106Q340 106 369 121Q383 128 395 152L420 204 449 232Q462 246 463 270L459 333Q458 353 443 362L384 371Q256 381 128 371L69 362Q54 353 53 333L49 270Q50 246 63 232L92 204 117 152Q129 128 143 121Q172 106 256 106Z" fill="#06111e"/>
+    <path d="M87 218 117 150Q128 125 145 118Q167 105 256 105Q345 105 367 118Q384 125 395 150L425 218 405 208 376 155Q367 139 351 135Q316 125 256 125Q196 125 161 135Q145 139 136 155L107 208Z" fill="url(#metal)"/>
+    <path d="M131 130Q145 104 256 104Q367 104 381 130Q341 115 256 115Q171 115 131 130Z" fill="#ecfeff"/>
+    <path d="M121 198 143 156Q148 144 169 140Q256 127 343 140Q364 144 369 156L391 198Q256 184 121 198Z" fill="url(#glass)"/>
+    <path d="M151 152Q171 136 256 134L191 192 133 197Z" fill="#93ddff" opacity=".095"/>
+    <path d="M57 243 91 207Q100 199 121 197Q256 182 391 197Q412 199 421 207L455 243 365 246 307 285H205L147 246Z" fill="url(#bonnet)"/>
+    <path d="M63 237 88 209Q99 199 121 197Q256 185 391 197Q413 199 424 209L449 237 404 211Q256 199 108 211Z" fill="url(#metal)"/>
+    <path d="M101 202Q256 180 411 202Q256 194 101 202Z" fill="#e0f9ff" opacity=".83"/>
+    <use href="#face"/><use href="#face" transform="translate(512) scale(-1 1)"/>
+    <path d="M171 258 204 277H308L341 258 313 288H199Z" fill="#6baacb" opacity=".83"/>
+    <path d="M140 358 183 303Q256 296 329 303L372 358Q256 365 140 358Z" fill="#020810" stroke="#214360" stroke-width="4"/>
+    <path d="M185 317H327M175 331H337M166 345H346" fill="none" stroke="#183047" stroke-width="4" stroke-linecap="round"/>
+    <path d="M120 363Q256 374 392 363L373 375Q256 387 139 375Z" fill="#1b3b58"/>
+    <path d="M152 372Q256 379 360 372Q256 388 152 372Z" fill="#6cceec"/>
+  </g>
+</svg>
