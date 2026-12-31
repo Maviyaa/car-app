@@ -12,3 +12,7 @@ Thumbs.db
 *.zip
 *.log
 !downloads/Altis-Studio.apk
+
+Dashboard-key.txt
+*owner-secret*
+*.private

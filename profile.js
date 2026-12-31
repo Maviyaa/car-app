@@ -78,8 +78,8 @@
      <p>Install the same APK for either car. Choose your car on first launch or import your saved profile.</p>
      <a class="studioPrimary" id="apkDownload" download="Altis-Studio.apk" href="downloads/Altis-Studio.apk">${dIcon} Download APK</a>
      <a id="profileDownload" class="studioSecondary" download="Altis-Profile.json">${dIcon} Save car profile</a>
-     <a id="appOpen">Open in installed app</a>
-     <p class="transferNote">Using USB? Copy both files to the drive. Install the APK, then tap Import profile and choose the JSON file. Your profile includes any name and plate you enter.</p>
+     <a id="backupAPK" download="Altis-Studio.apk" href="/downloads/Altis-Studio.apk">Backup download</a><a id="appOpen">Open in installed app</a>
+     <p class="transferNote">Using USB? Copy both files to the drive. Install the APK, then tap Import profile and choose the JSON file. Your profile includes any name and plate you enter. We count website requests by car model. GitHub hosts the APK.</p>
     </div>
    </section>
    <input id="studioFile" type="file" accept=".json,.altis,application/json" hidden>`;
@@ -126,7 +126,7 @@
    $('profileDownload').href=webFile;
    $('appOpen').href='altisstudio://setup?'+new URLSearchParams(flat).toString();
    $('appOpen').hidden=!/Android/i.test(navigator.userAgent);
-   if(location.protocol==='file:')$('apkDownload').href='Altis-Studio.apk';
+   if(location.protocol==='file:')$('apkDownload').href='Altis-Studio.apk';else if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname))$('apkDownload').href='/api/download?car='+p.car;
    $('studioTransfer').hidden=false;host.querySelector('.setupShell').setAttribute('inert','');$('transferClose').focus();
  }
  function draw(){

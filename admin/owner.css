@@ -1,0 +1,131 @@
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/inter.woff2) format('woff2')}
+:root{color-scheme:dark;--ink:#f0f5fc;--dim:#9cacbf;--bg:#080c12;--panel:#101720;--line:#233041;--ice:#7ae0ff;--mint:#6edec5;font:15px/1.5 Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{background:radial-gradient(ellipse 65% 55% at 32% 6%,#111d2c77,transparent 88%);min-height:100vh}
+[hidden],svg.symbols{display:none!important}
+.wrap{width:min(1180px,91%);margin:auto}
+.mast{border-bottom:1px solid #202b39;background:#090e15cc}
+.head,.brand,.actions,.titlebar,.pair,.statLabel,.private,.switch,.period,button,.fresh{display:flex;align-items:center}
+.head,.titlebar,.pair{justify-content:space-between}
+.head{height:78px}
+.brand{gap:11px;font-weight:660;font-size:21px;letter-spacing:-.055em}
+.brand svg{color:var(--ice);width:34px;height:28px}
+.brand span,.pill{border-radius:7px;font-size:11px;letter-spacing:.05em;color:var(--ice);background:#133142;font-weight:650;padding:4px 8px}
+.brand span{text-transform:uppercase}
+.private,.fresh,.pair>span,.caption,footer,.period span,.summary p,small{font-size:13px;color:var(--dim)}
+.private,.actions{gap:10px}
+.fresh{gap:8px;margin-right:12px}
+.fresh:before,.dot{content:"";height:6px;width:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px #6edec55c}
+svg:not(.brand svg){width:18px;height:18px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none;flex:none}
+h1,h2,h3{font-weight:610;letter-spacing:-.04em;line-height:1.22}
+h1{font-size:clamp(32px,3vw,42px);letter-spacing:-.057em}
+h2{font-size:20px}h3{font-size:16px}
+p,small{color:var(--dim)}
+button,input{font:inherit;color:inherit;border:1px solid #304055;border-radius:11px;background:#141e2a}
+button{cursor:pointer;justify-content:center;gap:8px;min-height:41px;padding:0 15px;font-size:13px;font-weight:560;white-space:nowrap;transition:background .15s}
+button:hover{background:#213043}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+button:disabled{opacity:.62;cursor:progress}
+button.primary{height:52px;background:var(--ice);color:#061421;border:none;font-size:15px;font-weight:650}
+button.primary:hover{background:#adf0ff}
+button.ghost{background:transparent}
+#loading{padding:25vh 0;text-align:center;color:var(--dim)}
+.card{background:linear-gradient(115deg,#141c28 0%,#101720 82%);border-radius:21px;border:1px solid var(--line);padding:clamp(18px,2vw,27px);min-width:0}
+#signIn{min-height:calc(100svh - 78px);display:grid;grid-template-columns:1.5fr 1fr;gap:7%;align-items:center;padding:6vh 0 9vh}
+.showroom{position:relative}
+.eyebrow{font-weight:620;text-transform:uppercase;letter-spacing:.15em;font-size:12px;color:var(--ice);margin-bottom:15px}
+.showroom h1{font-size:clamp(43px,4.9vw,67px);line-height:1.08;letter-spacing:-.063em}
+.showroom p{font-size:clamp(14px,1.3vw,18px);margin-top:16px}
+.cars{position:relative;aspect-ratio:2.2;margin-top:24px;background:radial-gradient(ellipse at center,#2541587a,transparent 72%);isolation:isolate}
+.cars:after{content:"";position:absolute;inset:auto 0 -6% 0;height:24%;background:radial-gradient(ellipse,#4ecbff18,transparent 64%);z-index:-1}
+.cars img{position:absolute;object-fit:contain}
+.cars .toyota{width:77%;left:-6%;bottom:-4%}
+.cars .suzuki{width:53%;right:-3%;bottom:-4%;filter:drop-shadow(-14px 12px 22px #0207129c)}
+.toyota{mask-image:linear-gradient(90deg,transparent,#000 9%,#000 89%,transparent),linear-gradient(0deg,transparent,#000 19%,#000 80%,transparent);mask-composite:intersect}
+#ownerLogin{padding:clamp(24px,3.1vw,44px);display:flex;flex-direction:column;border-radius:26px;box-shadow:0 30px 70px #03070e55}
+.lock{width:48px;height:48px;display:grid;place-items:center;background:#1a3546;border-radius:15px;color:var(--ice);margin-bottom:25px}
+.lock svg:not(.brand svg){width:25px;height:25px}
+#ownerLogin h2{font-size:29px;margin-bottom:8px}
+label{font-size:14px;font-weight:550;margin:28px 0 8px}
+input{padding:0 15px;height:52px;background:#0a1019;width:100%;font-size:16px}
+input::placeholder{color:#8494a9;font-size:14px}
+#submit{margin:18px 0}
+small{text-align:center}
+#loginError,#error{color:#ffb59c;font-size:14px;margin-top:12px}
+#error{margin:0 0 16px}
+.titlebar{margin:36px 0 27px;gap:18px;flex-wrap:wrap}
+.titlebar p{margin-top:7px;font-size:14px}
+.titlebar p span{padding:0 5px}
+.switch{border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px;background:#0b1019}
+.switch button{min-height:33px;background:none;border:0;color:var(--dim);padding:0 13px;border-radius:8px}
+.switch [aria-pressed=true]{background:#213348;color:#c8f0ff}
+#refresh{width:41px;padding:0}
+#refresh:disabled svg{animation:loading 1s linear infinite}
+@keyframes loading{to{transform:rotate(360deg)}}
+.summary,.details{display:grid;gap:18px}
+.summary{grid-template-columns:repeat(3,1fr)}
+.statLabel{gap:9px;color:#c8d5e5;font-weight:520;font-size:14px}
+.statLabel svg{color:var(--ice)}
+.summary .card{position:relative;overflow:hidden}
+.primaryStat{border-color:#2c5065;background:radial-gradient(ellipse at 100% 0,#16537366,transparent 76%),linear-gradient(115deg,#142330,#0f1d29)}
+.primaryStat:after{content:"";position:absolute;right:-21px;bottom:-17px;width:44%;height:80%;background:repeating-linear-gradient(118deg,transparent 0 9px,#6bddff21 9px 10px);mask-image:linear-gradient(136deg,transparent 15%,black);transform:skewY(-15deg)}
+.metric{display:block;font-size:clamp(36px,3.4vw,50px);font-weight:570;letter-spacing:-.06em;margin:12px 0 6px;line-height:1.13}
+.primaryStat .metric{color:var(--ice)}
+.details{grid-template-columns:1.55fr 1fr;margin:18px 0}
+.pair{gap:8px}
+.pair .pill{font-size:11px;color:#b5d7e7;letter-spacing:.015em;background:#1b3041}
+.period{gap:12px;margin:16px 0 12px}
+.period strong{font-size:26px;font-weight:600;letter-spacing:-.045em}
+#chart{height:174px;position:relative;margin:10px 0 14px}
+.graph{position:absolute;inset:9px 0 26px 28px}
+.gridLine{position:absolute;left:0;right:0;height:1px;background:#2a3849a0}
+.gridLine span{position:absolute;left:-28px;color:#93a6bd;font-size:11px;top:-8px}
+.columns{display:flex;position:absolute;inset:0;gap:1%}
+.column{position:relative;display:flex;flex:1 1 0;justify-content:center;align-items:flex-end;min-width:0}
+.column i{display:block;min-height:0;width:min(64%,38px);background:linear-gradient(180deg,#8ce5ff,#3fb8eabb);border-radius:5px 5px 0 0}
+.column i.noValue{background:#33495c;height:2px}
+.column span{position:absolute;top:calc(100% + 9px);font-size:11px;color:var(--dim);white-space:nowrap}
+.column:hover i,.column:focus-visible i{background:var(--mint)}
+.column:focus-visible{outline:1px solid var(--mint);border-radius:5px}
+.column:after{display:none;content:attr(aria-label);position:absolute;z-index:2;bottom:52%;border:1px solid #416276;background:#162836;padding:6px 10px;color:#fff;border-radius:8px;font-size:12px;white-space:nowrap;pointer-events:none}
+.column:hover:after,.column:focus-visible:after{display:block}
+.column:first-child:after{left:0}.column:last-child:after{right:0}
+.empty{position:absolute;inset:0 0 24px 24px;display:grid;place-items:center;text-align:center;pointer-events:none;font-size:14px}
+.empty span{padding:6px 12px;border-radius:9px;background:#121c28;color:#b6c9db}
+.caption{line-height:1.5;font-size:12px}
+.breakdown{display:flex;flex-direction:column}
+.car{flex:1;display:grid;grid-template-columns:36% 1fr auto;gap:13px;align-items:center;min-height:102px;border-bottom:1px solid var(--line)}
+.car img{width:100%;height:auto;max-height:106px;object-fit:contain}
+.car .suzuki{width:90%;justify-self:center}
+.car span{font-size:12px;color:var(--dim)}
+.car strong{font-size:23px;font-weight:570;letter-spacing:-.045em}
+.track{height:4px;margin-top:12px;background:#243345;border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--ice);border-radius:inherit}
+.track.mint i{background:var(--mint)}
+.direct{padding-top:17px}
+.direct strong{font-size:15px;font-weight:550}
+.versions{padding-bottom:14px}
+table{width:100%;border-collapse:collapse;color:#dee8f4;margin-top:12px;font-size:14px}
+th,td{text-align:left;font-weight:480;padding:14px 0;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--dim)}
+tr:last-child td{border:0}
+th:last-child,td:last-child{text-align:right}
+td a{color:var(--ice);text-decoration:none}
+td a:hover{text-decoration:underline}
+footer{padding:18px 2px 40px;max-width:96ch;line-height:1.65}
+@media(max-width:900px){.details{grid-template-columns:1.22fr 1fr}.wrap{width:94%}.summary,.details{gap:12px}.car{gap:8px}.statLabel{font-size:13px}.showroom h1{font-size:42px}#signIn{gap:4%;grid-template-columns:1.1fr 1fr}}
+@media(max-width:760px){
+ .wrap{width:91%}.head{height:66px}.brand{font-size:18px;gap:7px}.brand svg{width:27px}.brand span{font-size:9px}.private,.fresh{display:none}
+ #signIn{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 66px);padding:34px 0 40px;gap:20px}
+ .showroom,#ownerLogin{width:min(100%,460px)}.showroom h1{font-size:clamp(30px,8.4vw,41px)}.showroom p{margin-top:8px}.eyebrow{display:none}
+ .cars{width:85%;margin:6px auto 0}#ownerLogin{padding:22px}.lock{display:none}#ownerLogin h2{font-size:24px}label{margin-top:16px}
+ .titlebar{margin:23px 0 18px}.details{grid-template-columns:1fr;margin:12px 0}.summary{grid-template-columns:1fr 1fr}
+ .summary .card:first-child{grid-column:1/-1}.summary .card{padding:16px}.statLabel svg{display:none}.summary p{font-size:12px}
+ .titlebar .actions{width:100%;gap:7px}.titlebar button{min-height:38px;padding:0 10px;font-size:12px}.switch button{min-height:30px;padding:0 10px}
+ #refresh{margin-left:auto;width:38px}.ghost{padding:0 10px}#export{gap:6px}.metric{font-size:34px}.car{grid-template-columns:32% 1fr auto;gap:12px}
+ .car img{max-height:88px}.column span{font-size:10px}table{font-size:12px}th{font-size:11px}.period{gap:8px}.period span{font-size:12px}
+ h2{font-size:18px}.card{border-radius:17px}.car strong{font-size:22px}.chartBox{overflow:hidden}.column:after{max-width:130px;white-space:normal}
+}
+@media(max-width:380px){.brand span,#export svg,button.ghost svg{display:none}.titlebar button{font-size:11px}.switch button{padding:0 8px}.summary{gap:8px}.card,.summary .card{padding:13px}.statLabel{font-size:12px}h2{font-size:17px}.summary p{font-size:11px}th,td{font-size:11px}.pair .pill{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

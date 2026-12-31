@@ -12,3 +12,4 @@
 @media(max-aspect-ratio:6/5){#linkState.signal-missing span{display:none}#demoActions{gap:9px}}
 @media(display-mode:standalone){#expand,#demoFull{display:none}}
 @supports (height:100dvh){body{height:100dvh}}
+#setup #backupAPK{font-size:13px;color:#b8cde1;text-decoration:underline;text-underline-offset:3px;min-height:28px}

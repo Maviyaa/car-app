@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Downloads · Altis Studio</title>
+<meta name="theme-color" content="#090d13">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="/icons/icon.svg">
+<link rel="preload" as="font" type="font/woff2" href="/assets/inter.woff2" crossorigin>
+<link rel="stylesheet" href="/admin/owner.css">
+<script src="/admin/owner.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="refreshIcon" viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M4 9a8.4 8.4 0 0 1 14-3l3 4M3 14l3 4a8.4 8.4 0 0 0 14-3"/></symbol>
+<symbol id="downloadIcon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="logoutIcon" viewBox="0 0 24 24"><path d="M10 4H5v16h5m0-8h11m-4-4 4 4-4 4"/></symbol>
+<symbol id="arrowIcon" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="boxIcon" viewBox="0 0 24 24"><path d="m12 3 9 4.5v9L12 21l-9-4.5v-9Zm0 18v-9L3 7.5m9 4.5 9-4.5M7.5 5.25l9 4.5"/></symbol>
+<symbol id="lockIcon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="chartIcon" viewBox="0 0 24 24"><path d="M4 20h16M6 16v-4m6 4V4m6 12V8"/></symbol>
+</defs></svg>
+<header class="mast">
+<div class="wrap head">
+ <div class="brand"><svg width="37" height="32" viewBox="0 0 44 37" aria-hidden="true"><path d="M1 32 18 4h9L10 32Z" fill="currentColor"/><path d="m30 8 13 24H18l5-8h7l-5-8Z" fill="currentColor"/></svg>Altis Studio<span>Owner</span></div>
+ <div class="actions" id="session" hidden><span class="fresh" id="stamp"></span><button class="ghost" id="logout"><svg><use href="#logoutIcon"/></svg>Sign out</button></div>
+ <div class="private" id="private"><svg><use href="#lockIcon"/></svg>Private dashboard</div>
+</div></header>
+<main class="wrap">
+<section id="signIn" hidden>
+ <div class="showroom">
+  <div class="eyebrow">Altis Studio &nbsp;/&nbsp; Android</div>
+  <h1>Download insights</h1>
+  <p>See how your launcher is reaching Altis and Alto drivers.</p>
+  <div class="cars" aria-hidden="true"><img class="toyota" src="/assets/rides/altis-0.webp" alt=""><img class="suzuki" src="/assets/rides/alto-4.webp" alt=""></div>
+ </div>
+ <form id="ownerLogin" class="card" method="post" action="/api/owner">
+  <div class="lock"><svg><use href="#lockIcon"/></svg></div>
+  <h2>Owner sign in</h2>
+  <p>Use your private key to view download reports.</p>
+  <label for="ownerKey">Owner key</label>
+  <input type="password" id="ownerKey" name="key" placeholder="Paste your owner key" autocomplete="current-password" maxlength="192" required>
+  <p role="alert" id="loginError" hidden></p>
+  <button id="submit" class="primary" type="submit">Open dashboard <svg><use href="#arrowIcon"/></svg></button>
+  <small>Your session expires after 8 hours.</small>
+ </form>
+</section>
+<section id="loading" role="status">Checking your session…</section>
+<section id="dashboard" hidden>
+ <div class="titlebar">
+  <div><h1>Downloads</h1><p>Android launcher <span>·</span> Pakistan time</p></div>
+  <div class="actions">
+   <div class="switch" role="group" aria-label="Website reporting period"><button data-range="7" aria-pressed="true">7 days</button><button data-range="30" aria-pressed="false">30 days</button></div>
+   <button id="refresh" title="Refresh" aria-label="Refresh dashboard"><svg><use href="#refreshIcon"/></svg></button>
+   <button id="export"><svg><use href="#downloadIcon"/></svg>Export CSV</button>
+  </div>
+ </div>
+ <p id="error" role="alert" hidden></p>
+ <div class="summary">
+  <article class="card primaryStat"><div class="statLabel"><svg><use href="#downloadIcon"/></svg>Total downloads</div><strong class="metric" id="total">—</strong><p id="totalNote">All tracked GitHub releases</p></article>
+  <article class="card"><div class="statLabel"><svg><use href="#boxIcon"/></svg>Latest release</div><strong class="metric" id="latestCount">—</strong><p id="latestNote">GitHub downloads</p></article>
+  <article class="card"><div class="statLabel"><svg><use href="#chartIcon"/></svg>Website requests today</div><strong class="metric" id="today">—</strong><p id="todayNote">Since midnight in Pakistan</p></article>
+ </div>
+ <div class="details">
+  <article class="card chartBox">
+   <div class="pair"><h2>Website requests</h2><span id="source" class="pill">Checking</span></div>
+   <div class="period"><strong id="period">—</strong><span id="periodNote"></span></div>
+   <div id="chart" aria-label="Daily download requests"></div>
+   <p class="caption" id="chartInfo"></p>
+  </article>
+  <article class="card breakdown">
+   <div class="pair"><h2>Car selection</h2><span id="dateNote"></span></div>
+   <div class="car"><img class="toyota" src="/assets/rides/altis-0.webp" alt=""><div><span>Toyota</span><h3>Corolla Altis</h3><div class="track"><i id="altisBar"></i></div></div><strong id="altis">—</strong></div>
+   <div class="car"><img class="suzuki" src="/assets/rides/alto-4.webp" alt=""><div><span>Suzuki</span><h3>Alto AGS</h3><div class="track mint"><i id="altoBar"></i></div></div><strong id="alto">—</strong></div>
+   <div class="pair direct"><span>No car selected</span><strong id="direct">—</strong></div>
+  </article>
+ </div>
+ <article class="card versions">
+  <div class="pair"><h2>Release history</h2><span>All time</span></div>
+  <div class="tableFrame"><table><thead><tr><th>Version</th><th>Published</th><th>APK size</th><th>Downloads</th></tr></thead><tbody id="releases"></tbody></table></div>
+ </article>
+ <footer>GitHub counts release downloads, including repeats. Website requests show which car was selected when a download was requested. Neither measures installations or active drivers. Older direct links, USB copies and in-app updates are outside these counts.</footer>
+</section>
+</main>
+</body></html>

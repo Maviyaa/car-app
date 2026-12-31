@@ -4,7 +4,7 @@ Choose a 2015 Toyota Corolla Altis or a Pakistan Suzuki Alto AGS. Pick a colour 
 
 ## One Android installer
 
-Both cars use [the same signed APK](downloads/Altis-Studio.apk). It requires Android 6 or later, a compatible current Android System WebView and permission to install apps on the head unit. It runs directly on Android. Android Auto and CarPlay projection cannot install this app.
+Both cars use [the same signed APK](https://github.com/Maviyaa/car-app/releases/download/v1.5/Altis-Studio.apk). It requires Android 6 or later, a compatible current Android System WebView and permission to install apps on the head unit. It runs directly on Android. Android Auto and CarPlay projection cannot install this app.
 
 1. Park the car and install the APK using the head unit's file manager. Restore any temporary installation permission afterwards.
 2. Open **Altis Studio** as an ordinary app. Select the car and tap **Start launcher**. The app remembers your choice. Use **Apps → My car** to switch later.
@@ -30,9 +30,18 @@ The updater depends on the public GitHub repository. Keep the release file and s
 
 The web demo stores settings for the current browser tab. **Apps → Install web demo** adds the browser version to a supported device. After the first successful load, the browser can reopen the dashboard offline. The APK download, web audio, live map and weather require connectivity. The APK bundles its dashboard, vehicle graphics and three music tracks.
 
+## Owner dashboard
+
+Open [the owner dashboard](https://car-app-psi-rose.vercel.app/admin/) and enter the private owner key. A secure, HTTP-only session expires after eight hours. The repository contains the public verifier only. A deployment can override it with a random 32-byte base64url key in the server-only `ALTIS_OWNER_KEY` environment variable. Never put a usable sign-in key in this repository.
+
+- The all-time total and per-version figures are public GitHub Release asset counts. The dashboard refreshes while visible. Repeated downloads count. Installations, individual drivers, legacy raw links, the backup file, USB copies and native updater traffic are outside these metrics.
+- The website's main download button redirects to the same signed release file for both cars. The app saves aggregate website request counts by chosen model and Pakistan calendar day. No driver name, plate, GPS, device ID or address is stored by the counter. Hosting providers handle normal network requests.
+- The last 7 or 30 days can be exported to CSV. Vercel Runtime Cache yields estimates that may lose requests under concurrency or eviction. For durable atomic counters, configure a Redis REST store using `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` together. Only new requests enter that store. Request counters expire after 30 days.
+- For each new version publish the matching signed asset named `Altis-Studio.apk` in a GitHub release tagged `v<versionName>` before promoting the site. Keep the file in `downloads/` for the backup and installed clients. Verify the GitHub asset digest matches `updates.json`. Never count an install from a download.
+
 ## Deploy on Vercel
 
-Import the repository as a project with root directory `./`, framework **Other**, and empty build and install commands. Serve the repository root. No API keys or environment variables are required. Use HTTPS for GPS, camera and offline support. For a local preview use `python -m http.server 8000 --bind 127.0.0.1` and visit `http://localhost:8000`.
+Import the repository as a project with root directory `./`, framework **Other**, and no build step. Serve the repository root. Keep the install command from vercel.json so the Node functions can load the runtime cache SDK. No database credentials are required for estimated traffic. Use HTTPS for GPS, camera and offline support. For a static launcher preview without server functions use `python -m http.server 8000 --bind 127.0.0.1` and visit `http://localhost:8000`.
 
 The APK's SHA-256 digest is `632fc003d796a39f270460accb234aa067ff861336a8b30ee25ec48067178e46`. The installer is deliberately excluded from the offline browser cache.
 

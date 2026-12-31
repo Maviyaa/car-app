@@ -1,0 +1,11 @@
+{
+  "name": "altis-studio-web",
+  "private": true,
+  "version": "1.5.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@vercel/functions": "4.0.10"
+  }
+}
