@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "package": "work.altis.studio",
-  "versionCode": 7,
-  "versionName": "1.6",
-  "size": 5448794,
-  "sha256": "07cf6c013193656d2dce9782329a0f49a0808664ccc0c11e6cdc834d116d5a0c",
-  "notes": "we changed this for a compatible devices",
+  "versionCode": 8,
+  "versionName": "1.7",
+  "size": 5456986,
+  "sha256": "28a33ce3ae8b22422867c58d3df3b7247b5dbbad1efc58f83e80c28730452cf0",
+  "notes": "Set up your own car, colour and dashboard. Open your panel’s Bluetooth music app, switch between phone and local audio, and check panel performance and vehicle signals.",
   "catalog": {
     "themes": [
       {
