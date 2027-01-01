@@ -78,6 +78,7 @@
      }
    }
    function run(id){
+     if(prefs.carApps[id]&&!linked(id))loadApps();
      const app=linked(id);
      if(!app){openPicker(id);return}
      try{if(n.launch(app.packageName))return}catch{}
@@ -98,18 +99,21 @@
      if(k==='toggle'||k==='next'||k==='prev'||k==='pause')Player[k]();
      else if(k==='play'&&!Player.current().playing)Player.toggle();
    }
+   const phoneAudio=()=>!!(window.Player&&Player.source&&Player.source()==='bluetooth');
    function wheel(){
      const enabled=!!prefs.wheel;
      $('wheelEnable').checked=enabled;
      $('wheelHint').textContent=n?'While parked, press a steering media button. Only keys forwarded to this launcher control music. Android handles volume.':'Preview with your keyboard’s media keys. On Android, the panel must forward steering buttons as media keys.';
-     if(n&&n.enableMediaKeys)n.enableMediaKeys(enabled);
+     if(n&&n.enableMediaKeys)n.enableMediaKeys(enabled&&!phoneAudio());
+     if(phoneAudio())$('wheelHint').textContent='Android handles steering buttons while Bluetooth audio is selected.';
      if(!enabled){
        $('wheelLast').textContent='—';
        for(const el of $('wheelKeys').children)el.classList.remove('received');
      }
    }
    $('wheelEnable').onchange=e=>{prefs.wheel=e.target.checked;save();wheel()};
-   window.onAltisMediaKey=k=>{if(prefs.wheel&&!document.hidden)notifyKey(k)};
+   window.addEventListener('altismusicsource',wheel);
+   window.onAltisMediaKey=k=>{if(prefs.wheel&&!document.hidden&&!phoneAudio())notifyKey(k)};
    document.addEventListener('keydown',e=>{
      if(n||!prefs.wheel||document.hidden||e.repeat||e.defaultPrevented)return;
      const key={MediaTrackPrevious:'prev',MediaTrackNext:'next',MediaPlayPause:'toggle',MediaPlay:'play',MediaPause:'pause',MediaStop:'pause'}[e.key];
@@ -190,7 +194,8 @@
      change(tab,active){
        if(!active||current!==tab)closeOverlay();
        current=tab;screen=active;
-       if(active&&(tab==='devices'||tab==='parking')){loadApps();routesUI()}
+       if(active&&tab==='devices'){if(Object.keys(prefs.carApps).length)loadApps();routesUI()}
+       if(active&&tab==='parking')$('iRearLaunch').textContent=prefs.carApps.rearApp?'Open camera app':'Link camera app';
      },
      back(){if($('iOverlay').hidden)return false;closeOverlay();return true}
    };

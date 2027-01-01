@@ -10,7 +10,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 i[data-icon]{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 i[data-icon]>svg,.systemIcon{width:1.38em;height:1.38em;display:block}
 [hidden],.native .webOnly,body:not(.native) .androidOnly{display:none!important}
-.view{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% -20%,#181e29 0,transparent 70%),#070a10}
+.view{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% -20%,#181e29 0,transparent 70%),#070a10}
 #home{display:grid;grid-template-columns:calc(93 * var(--u)) 1fr 32.2%;gap:var(--pad);padding:var(--pad);background:radial-gradient(ellipse at 32% 46%,rgba(var(--rgb),.062),transparent 58%),linear-gradient(170deg,#10151e 0%,#070a10 59%,#090c12)}
 .panel{background:linear-gradient(138deg,#1a202b 0,#11161f 68%,#10151d);border:1px solid var(--line);border-radius:var(--r);box-shadow:inset 0 1px 0 #ffffff05,0 calc(9 * var(--u)) calc(29 * var(--u)) #0002}
 .rail{min-height:0;display:flex;flex-direction:column;padding:calc(8 * var(--u));background:linear-gradient(155deg,#1b222e 0%,#111720 65%,#121720)}
@@ -46,7 +46,7 @@ body:not(.native) #bluetooth,body.native #expand{display:none}
 .carWrap{position:relative;aspect-ratio:1.5;max-width:100%;max-height:100%;pointer-events:none;isolation:isolate}
 .carWrap canvas,.customCar{display:block;width:100%;height:100%;object-fit:contain}
 .carWrap canvas{-webkit-mask-image:radial-gradient(ellipse 61% 60% at 50% 51%,#000 61%,rgba(0,0,0,.94) 73%,transparent 99%);mask-image:radial-gradient(ellipse 61% 60% at 50% 51%,#000 61%,rgba(0,0,0,.94) 73%,transparent 99%)}
-.carWrap.photo canvas{visibility:hidden}.customCar{position:absolute;inset:0;border-radius:var(--r);-webkit-mask-image:radial-gradient(ellipse 65% 68%,black 61%,transparent)}
+.carWrap.photo canvas{visibility:hidden}.customCar{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:var(--r);-webkit-mask-image:radial-gradient(ellipse 65% 68%,black 61%,transparent)}
 #mainCar{width:min(94%,72vh);max-height:none;cursor:pointer;pointer-events:auto}
 .floor{bottom:4.8%;left:9%;width:82%;height:15%;background:radial-gradient(ellipse 50% 48% at 50% 60%,rgba(var(--rgb),.12),transparent)}
 .floor:after{content:'';position:absolute;height:1px;top:60%;left:5%;width:90%;background:linear-gradient(90deg,transparent,rgba(var(--rgb),.09) 17%,rgba(var(--rgb),.52) 50%,rgba(var(--rgb),.09) 83%,transparent)}
@@ -56,7 +56,7 @@ body:not(.native) #bluetooth,body.native #expand{display:none}
 .nudge{position:absolute;top:41%;height:20%;width:8%;color:#8e9db2;z-index:3;display:grid;place-items:center}
 .nudge svg{width:calc(25 * var(--u));height:calc(25 * var(--u))}
 #prevPaint{left:0}#nextPaint{right:0}
-.model{position:absolute;inset:auto 0 18.1%;display:flex;justify-content:center}
+.model{position:absolute;top:auto;right:0;bottom:18.1%;left:0;display:flex;justify-content:center}
 #garageShortcut{display:flex;align-items:center;gap:calc(13 * var(--u));padding:calc(12 * var(--u));border-radius:99px}
 .modelName{font-size:calc(26 * var(--u));font-weight:510;letter-spacing:-.035em}
 .modelSub{color:var(--muted);font-size:calc(16 * var(--u));border-left:1px solid #aabbcc44;padding-left:calc(13 * var(--u))}
@@ -122,7 +122,7 @@ h1,h2,p{margin:0;font-weight:500}h1{font-size:calc(34 * var(--u));letter-spacing
 #drive .bar{margin-bottom:0}#drive .date{margin:0}.driveClock{font-size:calc(34 * var(--u))}
 #speedFocus{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:calc(26 * var(--u));color:#dce6f5;padding-bottom:3%}
 #speedFocus .kmh{font-size:min(34vh,24vw);font-weight:270;letter-spacing:-.055em;line-height:1.14;position:relative;min-width:60%;margin-bottom:calc(22 * var(--u))}
-#speedFocus .kmh:after{position:absolute;content:'';inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,rgba(var(--rgb),.88),transparent)}
+#speedFocus .kmh:after{position:absolute;content:'';top:auto;right:0;bottom:0;left:0;height:2px;background:linear-gradient(90deg,transparent,rgba(var(--rgb),.88),transparent)}
 #speedFocus small{font-size:calc(18 * var(--u));color:var(--accent);margin-top:calc(12 * var(--u))}
 .strip{min-height:calc(102 * var(--u));justify-content:space-around;padding:0 3%;gap:calc(20 * var(--u))}
 .strip>div,.strip button{display:flex;align-items:center;gap:calc(16 * var(--u));justify-content:center}
@@ -132,7 +132,7 @@ h1,h2,p{margin:0;font-weight:500}h1{font-size:calc(34 * var(--u));letter-spacing
 .strip svg{width:calc(28 * var(--u));height:calc(28 * var(--u))}
 #driveTrack{flex:1;justify-content:flex-start;min-width:0;overflow:hidden}#driveCover{height:100%;border-radius:22%}#driveTitle{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #driveToggle{border-radius:50%;background:var(--accent);color:#05121a}
-#shade,#welcomeScreen{position:fixed;inset:0;width:100%;height:100%}
+#shade,#welcomeScreen{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
 #shade{background:#000;pointer-events:none;opacity:0;z-index:40}
 #toast{position:fixed;left:50%;bottom:6%;transform:translateX(-50%);max-width:88%;width:max-content;z-index:50;padding:calc(16 * var(--u)) calc(28 * var(--u));border:1px solid var(--line);background:#222e3e;color:#fff;border-radius:calc(19 * var(--u));box-shadow:0 10px 60px #0008;text-align:center;font-size:max(14px,calc(18 * var(--u)));pointer-events:none}
 #welcomeScreen{z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(var(--rgb),.095),transparent 64%),#05080d;overflow:hidden;animation:reveal .3s ease both}
@@ -206,3 +206,16 @@ h1,h2,p{margin:0;font-weight:500}h1{font-size:calc(34 * var(--u));letter-spacing
 @media(min-aspect-ratio:6/5){#mainCar{width:min(95%,88vh)}.showroom{top:12%;bottom:23%}.model{bottom:17.7%}}
 @media(min-aspect-ratio:21/10){#mainCar{width:min(89%,90vh)}#prevPaint{left:7%}#nextPaint{right:7%}}
 @media(max-aspect-ratio:6/5){.floor{bottom:5%}#prevPaint{left:0}#nextPaint{right:0}.nudge{width:7%}}
+
+
+/* On entry-level panels, transitions and compositing compete with navigation. */
+html[data-performance="ultra"] *,
+html[data-performance="ultra"] *::before,
+html[data-performance="ultra"] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html[data-performance="ultra"] .panel,
+html[data-performance="ultra"] .orb,
+html[data-performance="ultra"] .capsule {box-shadow:none}
+html[data-performance="lite"] #welcomeScreen *,
+html[data-performance="lite"] #welcomeScreen {animation:none!important;transition:none!important}
+html[data-performance="ultra"] .mu-wave {display:none}
+html[data-performance="ultra"] #appGrid button img,html[data-performance="lite"] #appGrid button img {object-fit:contain}

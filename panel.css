@@ -1,0 +1,95 @@
+/* One device-level preference applies to every saved car. */
+#panelCheck{
+ --pc:clamp(.68px,var(--u),1.65px);--space:calc(18 * var(--pc));--inset:calc(25 * var(--pc));
+ --small:clamp(12px,calc(15.5 * var(--pc)),25px);
+ --soft:#aab8ca;--pcButton:clamp(42px,calc(53 * var(--pc)),90px);
+ padding:calc(23 * var(--pc)) calc(37 * var(--pc));overflow:hidden;
+ font-size:clamp(14px,calc(19 * var(--pc)),32px);
+}
+#panelCheck .bar{margin:0 0 var(--space);flex:none;min-height:var(--pcButton);gap:var(--space)}
+#panelCheck .orb{min-width:var(--pcButton);height:var(--pcButton)}
+#panelCheck .orb svg{width:1.25em;height:1.25em}
+#pcHeading{font-size:clamp(23px,calc(34 * var(--pc)),58px);flex:none}
+.pcIdentity{margin-left:auto;min-width:0;text-align:right;display:grid;gap:2px}
+.pcIdentity b,.pcIdentity span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcIdentity b{font-weight:550;letter-spacing:-.02em}
+.pcIdentity span,#panelCheck p{font-size:var(--small);color:var(--soft);font-weight:420;line-height:1.43;margin:0}
+#pcScroll{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#384558 transparent;overscroll-behavior:contain}
+.pcColumns{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:var(--space)}
+#panelCheck .panel{border-radius:calc(24 * var(--pc));box-shadow:none}
+.pcCard{min-width:0;padding:var(--inset);display:flex;flex-direction:column;gap:calc(13 * var(--pc))}
+.pcEyebrow{display:flex;align-items:center;justify-content:space-between;text-transform:uppercase;letter-spacing:.115em;font-size:max(11px,calc(14 * var(--pc)));font-weight:650;color:var(--soft)}
+#pcStatus{color:var(--accent);letter-spacing:0;font-size:var(--small);font-weight:520;text-transform:none}
+#panelCheck .pcChoice{background:radial-gradient(ellipse at 95% 0%,rgba(var(--rgb),.095),transparent 64%),linear-gradient(150deg,#1c2430,#101620)}
+.pcHero{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#pcName{font-size:calc(48 * var(--pc));font-weight:520;letter-spacing:-.06em;line-height:1.12}
+#pcSteps{display:flex;gap:calc(5 * var(--pc));align-items:flex-end;height:calc(38 * var(--pc));margin-right:calc(4 * var(--pc))}
+#pcSteps i{width:calc(10 * var(--pc));height:25%;border-radius:2px;background:var(--accent)}
+#pcSteps i:nth-child(2){height:50%}#pcSteps i:nth-child(3){height:75%}#pcSteps i:nth-child(4){height:100%}
+#pcSteps[data-level="1"] i:nth-child(n+2),#pcSteps[data-level="2"] i:nth-child(n+3),#pcSteps[data-level="3"] i:nth-child(4){background:#bcdafb29}
+#panelCheck #pcDescription{min-height:3em;max-width:30em}
+.pcModeList{display:grid;grid-template-columns:1fr 1fr;gap:calc(10 * var(--pc));margin-top:auto}
+#pcScroll button{display:flex;align-items:center;justify-content:center;gap:.6em;min-height:var(--pcButton);background:#222c39;border:1px solid #bcdafb13;border-radius:calc(15 * var(--pc));font-weight:520;font-size:max(13px,calc(17.5 * var(--pc)));padding:5px 10px}
+#pcScroll button[aria-pressed=true]{background:rgba(var(--rgb),.12);color:var(--accent);border-color:rgba(var(--rgb),.55)}
+#pcScroll button svg,#pcScroll .pcFeatures svg{width:1.2em;height:1.2em;color:var(--accent);flex:none}
+#pcScroll #pcAuto{grid-column:1/-1;justify-content:space-between;padding-inline:var(--space);min-height:calc(1.13 * var(--pcButton))}
+#pcAuto>span,.pcFeatures>span{display:flex;align-items:center;gap:.45em}
+#pcAuto small{font-size:max(11px,calc(14.5 * var(--pc)));font-weight:460}
+#pcHardware{display:flex;flex:1;flex-direction:column;gap:calc(13 * var(--pc))}
+#pcHardware dl,#pcHardware dd{margin:0}
+#pcHardware dt{color:var(--soft);font-weight:450;font-size:var(--small)}
+.pcSpecs{display:grid;grid-template-columns:1fr 1fr 1.12fr;gap:calc(12 * var(--pc));border-bottom:1px solid var(--line);padding:calc(3 * var(--pc)) 0 calc(17 * var(--pc))}
+.pcSpecs>div+div{border-left:1px solid var(--line);padding-left:calc(21 * var(--pc))}
+#pcHardware .pcSpecs dd{margin-top:calc(4 * var(--pc));font-size:max(18px,calc(27 * var(--pc)));letter-spacing:-.04em;font-weight:520;overflow-wrap:anywhere}
+.pcInfo{display:grid;gap:calc(8 * var(--pc))}
+.pcInfo>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pcInfo dd{text-align:right;overflow-wrap:anywhere;font-weight:480;font-size:max(12px,calc(16.5 * var(--pc)))}
+.pcFeatures{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:calc(18 * var(--pc))}
+.pcFeatures>span{font-size:max(12px,calc(17 * var(--pc)));color:#95a3b6}
+#pcScroll .pcFeatures svg{color:currentColor}
+#pcScroll .pcFeatures .pcFound{color:var(--accent)}
+#panelCheck .pcHint{display:flex;align-items:center;gap:.5em;font-size:max(11px,calc(14 * var(--pc)))}
+.pcKey{width:.55em;height:.55em;display:inline-block;border-radius:50%;background:var(--accent)}
+.pcKey.unknown{margin-left:.6em;background:#95a3b6}
+#panelCheck #pcCarService{margin-top:auto}
+.pcActions{display:grid;grid-template-columns:1fr 1fr;gap:calc(12 * var(--pc))}
+#pcFallback{display:flex;flex:1;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:var(--space)}
+#pcFallback>svg{width:calc(60 * var(--pc));height:calc(60 * var(--pc));color:var(--accent)}
+#pcFallback h2{font-size:max(19px,calc(26 * var(--pc)))}
+#panelCheck #pcFallback p{max-width:32em}
+#pcFallback .pcConnection{padding:8px 20px}
+#pcReport{margin-top:var(--space);display:flex;align-items:center;justify-content:space-between;gap:calc(30 * var(--pc));padding:calc(19 * var(--pc)) var(--inset)}
+#pcReport strong{font-weight:550;letter-spacing:-.015em}
+#panelCheck #pcReport p{max-width:64em;margin-top:calc(4 * var(--pc))}
+#pcScroll #pcShare{flex:none;border-radius:999px;background:rgba(var(--rgb),.11);padding-inline:calc(24 * var(--pc));color:var(--accent)}
+#panelCheck #pcReportResult,#panelCheck #pcAppNames{color:var(--accent);overflow-wrap:anywhere}
+@media(max-height:560px) and (orientation:landscape){
+ #panelCheck{--space:10px;--inset:14px;--pcButton:40px;padding:12px 18px}
+ .pcCard,#pcHardware{gap:8px}
+ #pcReport{padding:10px 14px;gap:14px}
+ .pcFeatures{padding-top:9px}
+ .pcSpecs{padding:0 0 9px}
+}
+@media(max-width:705px),(max-aspect-ratio:6/5){
+ #panelCheck{--space:12px;--inset:16px;padding:14px 14px 12px}
+ .pcColumns{grid-template-columns:minmax(0,1fr)}
+ #pcReport{flex-direction:column;align-items:stretch;gap:12px;padding:var(--inset)}
+ #panelCheck .bar{gap:10px}
+ #pcHeading{font-size:21px}
+ .pcIdentity b{font-size:13px}
+ .pcIdentity span{font-size:11px}
+ .pcFeatures{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ #panelCheck .pcSpecs>div+div{padding-left:9px}
+ #pcHardware .pcSpecs dd{font-size:16px}
+ #panelCheck #pcDescription{min-height:0}
+ .pcModeList{margin-top:5px}
+ #pcScroll .pcActions button{padding:5px;gap:5px}
+}
+@media(max-width:357px){
+ #pcHeading{font-size:18px}
+ #panelCheck{padding-inline:10px}
+ #pcScroll #pcAuto{padding-inline:8px}
+ #pcScroll .pcActions button{font-size:12px}
+ .pcIdentity{max-width:120px}
+ .pcSpecs{grid-template-columns:.85fr 1fr 1.15fr}
+}

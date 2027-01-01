@@ -2,9 +2,11 @@ window.ProfileSetup.start(function initializeLauncher(){
  'use strict';
  const $=id=>document.getElementById(id), each=(sel,fn)=>document.querySelectorAll(sel).forEach(fn);
  const native=window.AltisNative,auto=window.CarProfile,key=auto.key;
+ const tier=()=>document.documentElement.dataset.performance;
+ const compact=()=>tier()==='ultra'||tier()==='lite';
  const prefs={driver:'Driver',plate:auto.plate,paint:0,accent:0,hours:false,lights:true,
    gps:false,limit:100,brightness:85,sysLight:true,nightMode:'off',autoPark:false,city:'Islamabad',live:false,
-   motion:!!native||matchMedia('(prefers-reduced-motion: reduce)').matches,intro:true,voice:false};
+   motion:(!!native&&tier()!=='premium')||matchMedia('(prefers-reduced-motion: reduce)').matches,intro:true,voice:false};
  try{Object.assign(prefs,JSON.parse(sessionStorage.getItem(key)||'{}'))}catch{}
  if(!Number.isInteger(prefs.paint)||!Garage.paints[prefs.paint])prefs.paint=0;
  document.body.classList.toggle('reduce',prefs.motion);
@@ -13,7 +15,7 @@ window.ProfileSetup.start(function initializeLauncher(){
  const presets=[['Ice','#71dbff'],['Glacier','#8ba9ff'],['Orchid','#c2a0ff'],['Rose','#ff7b9e'],['Ember','#ffb162'],['Mint','#64e6b2']];
  if(!Number.isInteger(prefs.accent)||!presets[prefs.accent])prefs.accent=0;
  let colors=[];
- let tab='garage',page='home',toneTimer,toastTimer,hideTimer,closeTimer,tripStart=Date.now(),firstApp=true;
+ let tab='garage',page='home',toneTimer,toastTimer,hideTimer,closeTimer,tripStart=Date.now(),appGeneration=0;
 
  const isNative=!!native;
  document.body.classList.toggle('native',isNative);
@@ -32,6 +34,7 @@ window.ProfileSetup.start(function initializeLauncher(){
    if(!$(next)||!$(next).classList.contains('view'))return;
    if(next==='vehicle')endWelcome(true);
    if(document.activeElement)document.activeElement.blur();
+   if(page==='apps'){appGeneration++;window.onPanelAppsReady=null}
    const previous=page;page=next;vehicle.page(next);each('.view',v=>v.hidden=v.id!==page);
    controls.page(next);instruments.page(next,previous);
    if(page==='settings')openTab(tab);
@@ -48,6 +51,7 @@ window.ProfileSetup.start(function initializeLauncher(){
    if(ProfileSetup.active())return ProfileSetup.back();
    if(!$('welcomeScreen').hidden){endWelcome(true);return true}
    if(window.StudioUpdates&&StudioUpdates.back())return true;
+   if(page==='panelCheck'){go('settings');return true}
    if(page==='instruments')return instruments.back();
    if(page==='controls'&&controls.back())return true;
    if(page==='vehicle'&&vehicle.back())return true;
@@ -69,20 +73,25 @@ window.ProfileSetup.start(function initializeLauncher(){
    catch{showToast('Full screen is unavailable in this browser.')}
  };
  const pad=n=>String(n).padStart(2,'0');
+ let dateStamp='',cachedDate='';
  function tick(){
    if(window.StudioUpdates)StudioUpdates.refresh();
    const now=new Date(),h=now.getHours(),mins=Math.max(0,Math.floor((Date.now()-tripStart)/60000));
    same('.time',(prefs.hours?pad(h):h%12||12)+':'+pad(now.getMinutes()));
    same('.meridian',prefs.hours?'':h<12?'AM':'PM');
-   same('.date',now.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}));
+   const day=now.getFullYear()*10000+now.getMonth()*100+now.getDate();
+   if(dateStamp!==day){dateStamp=day;cachedDate=now.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
+   same('.date',cachedDate);
    same('.tripTime',pad(Math.floor(mins/60))+':'+pad(mins%60));
    if(page==='drive')syncTrack();
  }
  $('clock').onclick=()=>{$('hours').checked=prefs.hours=!prefs.hours;save();tick()};
  function syncTrack(){
-   const t=Player.current();$('driveTitle').textContent=t.title;
+   const t=Player.current();if($('driveTitle').textContent!==t.title)$('driveTitle').textContent=t.title;
    if($('driveCover').getAttribute('src')!==t.cover)$('driveCover').src=t.cover;
-   $('driveToggle').innerHTML=symbol(t.playing?'pause':'play');
+   const button=$('driveToggle'),icon=t.source==='bluetooth'?'toggle':t.playing?'pause':'play';
+   button.setAttribute('aria-label',icon==='toggle'?'Send play or pause to the active media app':t.playing?'Pause':'Play');
+   if(button.dataset.iconState!==icon){button.innerHTML=icon==='toggle'?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5v14l10-7zm12 0h2.8v14H15zm5 0h2.8v14H20z"/></svg>':symbol(icon);button.dataset.iconState=icon}
  }
  $('driveTrack').onclick=()=>go('library');
  for(const [id,cmd] of [['driveToggle','toggle'],['drivePrev','prev'],['driveNext','next']]){
@@ -107,6 +116,12 @@ window.ProfileSetup.start(function initializeLauncher(){
    $('resetPhoto').hidden=!custom;$('prevPaint').hidden=$('nextPaint').hidden=custom;
    each('#paints button',(el,index)=>{el.setAttribute('aria-pressed',String(!custom&&prefs.paint===index));el.disabled=custom});
  }
+ const theme=$('theme');
+ function applyTheme(value){
+   document.body.dataset.theme=theme.value=['midnight','graphite'].includes(value)?value:'studio';
+ }
+ applyTheme(prefs.theme);
+ theme.onchange=()=>{prefs.theme=theme.value;applyTheme(prefs.theme);save()};
  const swatches=$('accents'),accentName=document.createElement('small');
  accentName.id='accentName';swatches.previousElementSibling.appendChild(accentName);
  swatches.setAttribute('role','group');swatches.setAttribute('aria-label','Accent colour');
@@ -274,8 +289,8 @@ window.ProfileSetup.start(function initializeLauncher(){
    const name=prefs.driver||'Driver',s=$('welcomeScreen');
    $('greetName').previousElementSibling.textContent=name==='Driver'?'Welcome to':'Welcome back,';
    $('greetName').textContent=name==='Driver'?auto.name:name;s.hidden=false;Garage.refresh();
-   function fade(){s.classList.add('fading');hideTimer=setTimeout(()=>endWelcome(false),480)}
-   closeTimer=setTimeout(fade,prefs.motion?1150:2650);
+   function fade(){if(prefs.motion||compact()){endWelcome(false);return}s.classList.add('fading');hideTimer=setTimeout(()=>endWelcome(false),480)}
+   closeTimer=setTimeout(fade,manual||prefs.voice?(prefs.motion?1150:2650):tier()==='ultra'?550:tier()==='lite'?850:prefs.motion?1150:2650);
    if(!prefs.voice)return;
    if(mediaCache.recording){
      welcomeAudio.src=mediaCache.recording;
@@ -304,12 +319,34 @@ window.ProfileSetup.start(function initializeLauncher(){
    for(const [title,glyph,id] of [['Maps','nav','navigation'],['Music','note','library'],['Drive','gauge','drive'],['Vehicle','car','vehicle'],['Controls','sliders','controls'],['Weather','weather','weather'],['Trip','timer','trip'],['Settings','gear','settings']])add(title,glyph,()=>go(id));
    for(const [title,glyph,id] of [['Engine','gauge','engine'],['Tyres','tyre','tyres'],['Parking','parking','parking'],['Car devices','devices','devices']])add(title,glyph,()=>instruments.open(id));
    if(!native)return;
-   setTimeout(()=>{
-     if(page!=='apps')return;
-     try{const list=JSON.parse(native.apps());for(const app of list)add(app.label,'apps',()=>{
-       if(!native.launch(app.packageName))showToast('Could not open this app.');
-     },app.icon)}catch{showToast('Could not load installed apps. Android settings are still available.')}
-   },40);
+   if(native.bluetoothAudioState&&Player.openBluetooth)add('BT Music','bt',()=>Player.openBluetooth());
+   const generation=++appGeneration;
+   const valid=()=>generation===appGeneration&&page==='apps';
+   let consumed=false;
+   function displayApps(){
+     if(!valid()||consumed)return;
+     consumed=true;window.onPanelAppsReady=null;
+     try{
+       const list=JSON.parse(native.apps());
+       let index=0;
+       function batch(){
+         if(!valid())return;
+         const end=Math.min(index+(compact()?6:16),list.length);
+         for(;index<end;index++){
+           const app=list[index];
+           add(app.label,'apps',()=>{
+             if(!native.launch(app.packageName))showToast('Could not open this app.');
+           },app.icon);
+         }
+         if(index<list.length)requestAnimationFrame(batch);
+       }
+       batch();
+     }catch{showToast('Could not load installed apps. Android settings are still available.')}
+   }
+   if(native.preloadApps){
+     window.onPanelAppsReady=displayApps;
+     try{native.preloadApps()}catch{setTimeout(displayApps,40)}
+   }else setTimeout(displayApps,40);
  }
  const cities={Islamabad:[33.69,73.04],Karachi:[24.86,67.01],Lahore:[31.55,74.34],Rawalpindi:[33.60,73.05],Faisalabad:[31.42,73.09],Multan:[30.20,71.47],Peshawar:[34.01,71.52],Quetta:[30.18,66.98],Sialkot:[32.49,74.53],Gujranwala:[32.16,74.19],Hyderabad:[25.39,68.36],Abbottabad:[34.16,73.22],Sargodha:[32.08,72.67],Bahawalpur:[29.4,71.68],Gujrat:[32.57,74.08],Sukkur:[27.7,68.86]};
  for(const city of Object.keys(cities).sort())$('city').add(new Option(city,city));

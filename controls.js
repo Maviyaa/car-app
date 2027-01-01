@@ -70,7 +70,7 @@
      if(!connected)return;
      const s=status,access=s.btPermission===false&&s.btSupported!==false;
      card('wifi',s.wifiConnected?'Connected':s.wifiEnabled===true?(s.wifiConnected===false?'On · Not connected':'On'):s.wifiEnabled===false?'Off':'Open settings',s.wifiConnected||s.wifiEnabled);
-     card('bluetooth',s.btSupported===false?'Unavailable':access?'Open settings':s.btConnected?'Audio connected':s.btEnabled===false?'Off':s.btEnabled?('On'+(Number.isInteger(s.paired)?' · '+s.paired+' paired':'')):'Open settings',s.btEnabled);
+     card('bluetooth',s.btSupported===false?'Unavailable':access?'Open settings':s.btConnected?'Device connected':s.btEnabled===false?'Off':s.btEnabled?('On'+(Number.isInteger(s.paired)?' · '+s.paired+' paired':'')):'Open settings',s.btEnabled);
      const transport={wifi:'Wi-Fi',mobile:'Mobile',ethernet:'Ethernet',vpn:'VPN',bluetooth:'Bluetooth'}[s.network];
      card('internet',s.internet===true?(transport||'Online'):s.network==='offline'?'Offline':s.internet===false?'No internet':'Open settings',s.internet===true);
      card('location',s.locationEnabled===true?'On':s.locationEnabled===false?'Off':'Open settings',s.locationEnabled);
@@ -141,7 +141,11 @@
        }
      }
      if(view==='controls'){volume();light()}
-     if(connected)timer=setTimeout(refresh,Math.max(300,(view==='controls'?5000:10000)-(now-lastRead)));
+     if(connected){
+       const mode=document.documentElement.dataset.performance;
+       const interval=view==='controls'?5000:mode==='ultra'?20000:mode==='lite'?15000:10000;
+       timer=setTimeout(refresh,Math.max(300,interval-(now-lastRead)));
+     }
    }
    function resume(){
      if(!shown()){

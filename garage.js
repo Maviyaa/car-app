@@ -1,7 +1,8 @@
 (() => {
  'use strict';
  const paints=[['Pearl white','#f3f5fa'],['Silver metallic','#9aabba'],['Graphite','#4c5363'],['Attitude black','#222432'],['Midnight blue','#21569b'],['Ruby red','#be2033'],['Champagne','#c2aa8a']];
- const src=(car,i)=>window.studioFiles?window.studioFiles[car+'-'+i]:'assets/rides/'+car+'-'+i+'.webp';
+ const compact=()=>['ultra','lite'].includes(document.documentElement.dataset.performance);
+ const src=id=>window.studioFiles?window.studioFiles[id]:'assets/rides/'+id+'.webp';
  // All paintwork is baked during packaging. Each visible copy shares the browser's decoded bitmap.
  const views=new WeakMap();
  function draw(host,car,paint,plate,lit,photo){
@@ -24,9 +25,9 @@
      view.text.textContent=label;
      view.text.setAttribute('font-size',Math.min(42,Math.floor((car==='alto'?167:185)/(.86*Array.from(label).length))));
    }
-   const id=car+'-'+paint;
+   const id=(compact()?'compact/':'')+car+'-'+paint;
    if(view.last!==id&&!photo){
-     view.img.src=src(car,paint);view.last=id;
+     view.img.decoding='async';view.img.src=src(id);view.last=id;
    }
    host.classList.toggle('lit',!!lit&&!photo);host.classList.toggle('photo',!!photo);
    view.custom.hidden=!photo;
@@ -47,5 +48,12 @@
    }
  }
  function release(host){views.delete(host);host.textContent=""}
+ window.addEventListener('panelmodechange',()=>{
+   for(const id of ['mainCar','smallCar','splashCar']){
+     const host=document.getElementById(id);
+     if(host&&host.closest('[hidden]')&&views.has(host))release(host);
+   }
+   refresh();
+ });
  window.Garage={paints,draw,update,refresh,release};
 })();

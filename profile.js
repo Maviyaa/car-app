@@ -26,8 +26,7 @@
    const m=model[p.car];
    if(p.trim&&!m.trims.some(t=>t[0]===p.trim))return null;
    let year=String(p.year||'');
-   if(p.car==='altis'){if(year&&year!=='2015')return null;year='2015'}
-   else if(year&&(!/^\d{4}$/.test(year)||+year<2019||+year>maxYear))return null;
+   if(year&&(!/^\d{4}$/.test(year)||+year<(p.car==='altis'?2014:2019)||+year>maxYear))return null;
    return {v:1,car:p.car,year,trim:p.trim||'',name:text(p.name,22),plate:text(text(p.plate,9).toUpperCase(),9),paint:p.paint};
  }
  function defaults(car){
@@ -38,7 +37,9 @@
    const c=get(key);
    return ['altis','alto'].includes(c)?defaults(c):null;
  }
- let selection,opened=false,started=false,boot,webFile='',notice='',drafts={};
+ let selection,opened=false,started=false,boot,notice='',drafts={};
+ const colours=['#71dbff','#8ba9ff','#c2a0ff','#ff7b9e','#ffb162','#64e6b2'];
+ const names=['Ice','Glacier','Orchid','Rose','Ember','Mint'];
  variants(window.StudioCatalog);
  const host=$('setup');
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened&&!started)cancel()});
@@ -48,50 +49,56 @@
    host.innerHTML=`
    <div class="setupShell">
     <header class="setupTop">
-     <div class="setupBrand"><svg viewBox="0 0 44 37" fill="none" aria-hidden="true"><path d="M1 32 18 4h9L10 32Z" fill="currentColor"/><path d="m30 8 13 24H18l5-8h7l-5-8Z" fill="currentColor"/></svg><strong>Altis Studio</strong><small>Beta</small></div>
-     <div class="setupActions"><button id="studioImport" title="Import profile" aria-label="Import profile">${symbol('folder')}<span>Import profile</span></button><button id="setupClose" aria-label="Cancel changes">${symbol('close')}</button></div>
+     <div class="setupBrand"><svg viewBox="0 0 44 37" fill="none" aria-hidden="true"><path d="M1 32 18 4h9L10 32Z" fill="currentColor"/><path d="m30 8 13 24H18l5-8h7l-5-8Z" fill="currentColor"/></svg><strong>Altis Studio</strong><small>1.7</small></div>
+     <div class="setupActions">
+      ${web?'<a class="getApk" id="apkDownload" download="Altis-Studio.apk" href="/api/download">'+dIcon+' Download APK</a>':''}
+      <button id="setupClose" aria-label="Cancel changes">${symbol('close')}</button>
+     </div>
     </header>
-    <div class="setupBody">
+    <section class="vehicleChoice" id="vehicleChoice">
+      <div class="choiceIntro"><h1>Choose your car</h1>
+        <p>${web?'Preview the dashboard here, or install the Android app on your car screen.':'Set up your dashboard while parked. You can change these details later.'}</p>
+      </div>
+      <div class="rideCards">${Object.keys(model).map(id=>'<button class="rideCard" id="select-'+id+'"><span class="choicePhoto carWrap"></span><span class="rideCaption"><img alt="" src="'+model[id].badge+'"><span><small>'+model[id].make+'</small><strong>'+model[id].name+(id==='alto'?' AGS':'')+'</strong></span><i>'+symbol('right')+'</i></span></button>').join('')}</div>
+      <p class="choiceNote">${web?'Android 6+ with a compatible System WebView. Check audio and the reverse camera before changing your Home app.':'Your car profile stays on this device.'}</p>
+    </section>
+    <div class="setupBody" id="personalise" hidden>
      <section class="setupStage">
       <div class="setupHeading"><span id="studioMake"></span><h1 id="studioName"></h1></div>
       <div class="setupShowroom"><div class="carWrap" id="studioArt"></div></div>
       <div class="setupColours"><div id="studioPaints"></div><span id="studioFinish"></span></div>
      </section>
      <section class="setupOptions">
-      <div class="setupChoose"><h2>Choose your car</h2><div class="setupModels">${Object.keys(model).map(id=>'<button id="select-'+id+'"><img src="'+model[id].badge+'" alt=""><span><small>'+model[id].make+'</small><strong>'+model[id].name+'</strong></span></button>').join('')}</div></div>
+      <div class="setupChoose"><button id="chooseAgain">${symbol('left')} Change car</button><h2>Your dashboard</h2></div>
       <div class="setupFields">
        <label>Year<select id="setupYear"></select></label><label>Variant<select id="setupTrim"></select></label>
-       <label>Driver name<input id="setupName" autocomplete="off" maxlength="22" placeholder="Optional"></label><label>Plate text<input id="setupPlate" autocomplete="off" maxlength="9" spellcheck="false"></label>
+       <label>Driver name<input id="setupName" autocomplete="off" maxlength="22" placeholder="Optional"></label><label>Number plate<input placeholder="Optional" id="setupPlate" autocomplete="off" maxlength="9" spellcheck="false"></label>
+      </div>
+      <div class="appearance">
+       <label>Theme<select id="setupTheme"><option value="">Choose theme</option><option value="studio">Studio</option><option value="midnight">Midnight</option><option value="graphite">Graphite</option></select></label>
+       <div class="ambient"><span>Accent light</span><div id="setupAccents"></div></div>
       </div>
       <div class="setupFoot">
        <p id="setupNotice" role="status" hidden></p>
        <button class="studioPrimary" id="studioStart">${symbol(web?'play':'car')}<span>${web?'Preview dashboard':'Start launcher'}</span></button>
-       <button id="studioGet" class="studioSecondary">${web?dIcon+ ' Free Android APK':symbol('folder')+' Load setup from USB'}</button>
       </div>
      </section>
     </div>
-   </div>
-   <section id="studioTransfer" hidden>
-    <div class="setupSheet" role="dialog" aria-modal="true" aria-labelledby="transferTitle">
-     <header><h2 id="transferTitle">Android setup</h2><button id="transferClose" aria-label="Close">${symbol('close')}</button></header>
-     <div id="profileReadout"></div>
-     <p>Install the same APK for either car. Choose your car on first launch or import your saved profile.</p>
-     <a class="studioPrimary" id="apkDownload" download="Altis-Studio.apk" href="downloads/Altis-Studio.apk">${dIcon} Download APK</a>
-     <a id="profileDownload" class="studioSecondary" download="Altis-Profile.json">${dIcon} Save car profile</a>
-     <a id="backupAPK" download="Altis-Studio.apk" href="/downloads/Altis-Studio.apk">Backup download</a><a id="appOpen">Open in installed app</a>
-     <p class="transferNote">Using USB? Copy both files to the drive. Install the APK, then tap Import profile and choose the JSON file. Your profile includes any name and plate you enter. We count website requests by car model. GitHub hosts the APK.</p>
-    </div>
-   </section>
-   <input id="studioFile" type="file" accept=".json,.altis,application/json" hidden>`;
+   </div>`;
+   if(web&&location.protocol==='file:')$('apkDownload').href='Altis-Studio.apk';
+   names.forEach((name,i)=>{
+     const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);
+     b.style.setProperty('--light',colours[i]);b.onclick=()=>{selection.accent=i;draw()};
+     $('setupAccents').appendChild(b);
+   });
+   $('setupTheme').onchange=e=>{selection.theme=e.target.value;draw()};
+   $('chooseAgain').onclick=chooseModel;
    Garage.paints.forEach(([name,colour],index)=>{
      const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);
      b.style.setProperty('--paint',colour);b.onclick=()=>{selection.paint=index;draw()};$('studioPaints').appendChild(b);
    });
    for(const id of Object.keys(model))$('select-'+id).onclick=()=>{
-     if(selection.car===id)return;
-     drafts[selection.car]=selection;
-     selection=drafts[id]||defaults(id);
-     message('');fill();
+     selection=drafts[id]||draft(id);showForm();
    };
    $('setupYear').onchange=e=>{selection.year=e.target.value;draw()};
    $('setupTrim').onchange=e=>{selection.trim=e.target.value;draw()};
@@ -99,78 +106,84 @@
    $('setupPlate').oninput=e=>{selection.plate=e.target.value;draw()};
    $('setupClose').onclick=cancel;
    $('studioStart').onclick=apply;
-   $('studioGet').onclick=web?transfer:choose;
-   $('studioImport').onclick=choose;
-   $('transferClose').onclick=closeSheet;
-   $('studioTransfer').onclick=e=>{if(e.target===$('studioTransfer'))closeSheet()};
-   $('studioFile').onchange=async e=>{
-     const file=e.target.files&&e.target.files[0];e.target.value='';
-     if(!file)return;
-     if(file.size>4096){message('Choose a profile saved by Altis Studio.');return}
-     try{const data=validate(JSON.parse(await file.text()));if(!data)throw Error();open(data)}catch{message('This profile could not be read. Choose an Altis Studio JSON file.')}
-   };
  }
- function choose(){if(n&&n.chooseCarSetup)n.chooseCarSetup();else $('studioFile').click()}
+ function draft(id,base){
+   const prefs=get(settingsKey(id))||{},saved=get(key+'.'+id);
+   const p=base||defaults(id);
+   const known=!!(base||saved);
+   return Object.assign({},p,{
+     paint:known?p.paint:-1,trim:known?(p.trim||'base'):'',
+     theme:known?(prefs.theme||'studio'):'',
+     accent:known?(Number.isInteger(prefs.accent)?prefs.accent:0):-1,
+     originalAccent:prefs.accent
+   });
+ }
+ function chooseModel(){
+   if(selection)drafts[selection.car]=selection;
+   selection=null;
+   Garage.release($('studioArt'));
+   $('personalise').hidden=true;$('vehicleChoice').hidden=false;
+   host.dataset.stage='choice';delete host.dataset.theme;host.style.removeProperty('--mint');host.scrollTop=0;
+   for(const id of Object.keys(model)){
+     const node=$('select-'+id).querySelector('.choicePhoto');
+     Garage.draw(node,id,0,'',false,'');
+   }
+ }
+ function showForm(){
+   for(const node of host.querySelectorAll('.choicePhoto'))Garage.release(node);
+   $('vehicleChoice').hidden=true;$('personalise').hidden=false;host.scrollTop=0;
+   host.dataset.stage='form';message('');fill();
+ }
  function message(s){notice=s;if($('setupNotice')){$('setupNotice').hidden=!s;$('setupNotice').textContent=s}}
- function closeSheet(){
-   if(!$('studioTransfer'))return;
-   $('studioTransfer').hidden=true;host.querySelector('.setupShell').removeAttribute('inert');
-   if(webFile)URL.revokeObjectURL(webFile);webFile='';
- }
- function transfer(){
-   const p=validate(selection);if(!p)return;
-   const m=model[p.car],flat=Object.fromEntries(Object.entries(p).filter(([k,v])=>v!==''));
-   $('profileReadout').textContent=[m.make+' '+m.name,p.year,Garage.paints[p.paint][0]].filter(Boolean).join('  ·  ');
-   if(webFile)URL.revokeObjectURL(webFile);
-   webFile=URL.createObjectURL(new Blob([JSON.stringify(flat,null,2)],{type:'application/json'}));
-   $('profileDownload').href=webFile;
-   $('appOpen').href='altisstudio://setup?'+new URLSearchParams(flat).toString();
-   $('appOpen').hidden=!/Android/i.test(navigator.userAgent);
-   if(location.protocol==='file:')$('apkDownload').href='Altis-Studio.apk';else if(!['localhost','127.0.0.1','[::1]'].includes(location.hostname))$('apkDownload').href='/api/download?car='+p.car;
-   $('studioTransfer').hidden=false;host.querySelector('.setupShell').setAttribute('inert','');$('transferClose').focus();
- }
  function draw(){
-   const p=selection,m=model[p.car],trim=m.trims.find(([k])=>k===p.trim)[1];
-   $('studioMake').textContent=[m.make,p.year,p.car==='alto'?trim:'Sedan'].filter(Boolean).join('  ·  ');
+   const p=selection,m=model[p.car];
+   $('studioMake').textContent=[m.make,p.year,m.type].filter(Boolean).join('  ·  ');
    $('studioName').textContent=m.name;
-   $('studioFinish').textContent=Garage.paints[p.paint][0];
+   $('studioFinish').textContent=p.paint<0?'Choose a paint colour':Garage.paints[p.paint][0];
    [...$('studioPaints').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===p.paint)));
-   Garage.draw($('studioArt'),p.car,p.paint,text(p.plate,9),false,'');
+   [...$('setupAccents').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===p.accent)));
+   host.style.setProperty('--mint',colours[p.accent]||'#73e2ff');host.dataset.theme=p.theme;
+   Garage.draw($('studioArt'),p.car,Math.max(0,p.paint),text(p.plate,9),false,'');
+   if(notice)message('');
  }
  function fill(){
    const p=selection,m=model[p.car];
-   for(const k of Object.keys(model))$('select-'+k).setAttribute('aria-pressed',String(p.car===k));
-   const year=$('setupYear');year.textContent='';
-   if(p.car==='altis'){year.add(new Option('2015','2015'));year.disabled=true}
-   else{
-     year.disabled=false;year.add(new Option('Optional',''));
-     for(let y=maxYear;y>=2019;y--)year.add(new Option(y,y));
-   }
+   const year=$('setupYear');year.textContent='';year.add(new Option('Choose year',''));
+   for(let y=maxYear;y>=(p.car==='altis'?2014:2019);y--)year.add(new Option(y,y));
    year.value=p.year;
-   $('setupTrim').textContent='';
-   for(const [key,name] of m.trims)$('setupTrim').add(new Option(name,key));
-   $('setupTrim').value=p.trim;$('setupName').value=p.name;$('setupPlate').value=p.plate;$('setupPlate').placeholder=m.plate;
-   draw();
+   const variant=$('setupTrim');variant.textContent='';variant.add(new Option('Choose variant',''));
+   for(const [id,name] of m.trims)variant.add(new Option(name,id||'base'));
+   variant.value=p.trim;$('setupName').value=p.name;$('setupPlate').value=p.plate;
+   $('setupTheme').value=p.theme;draw();
  }
  function open(imported){
-   mount();closeSheet();opened=true;drafts={};
-   if(started){window.onAltisHome();if(window.Player)Player.pause()}
+   mount();opened=true;selection=null;drafts={};
+   if(started){window.onAltisHome();if(window.Player&&(!Player.source||Player.source()==='local'))Player.pause()}
    host.hidden=false;host.scrollTop=0;$('setupClose').hidden=!started;
-   selection=imported||current()||defaults('altis');
-   message(imported?'Profile received. Check your details before continuing.':'');
-   fill();
+   const known=imported||current();
+   if(!known){chooseModel();return}
+   selection=draft(known.car,known);showForm();
+   if(imported)message('Check your details before continuing.');
  }
  function cancel(){
    if(!opened)return false;
-   if(!$('studioTransfer').hidden){closeSheet();return true}
+   if(selection&&!started){chooseModel();return true}
    if(!started)return false;
-   opened=false;host.hidden=true;Garage.release($('studioArt'));return true;
+   opened=false;host.hidden=true;for(const el of host.querySelectorAll('.carWrap'))Garage.release(el);return true;
  }
  function apply(){
-   const p=validate(selection);
+   const required=[['year','Choose the model year.'],['trim','Choose a variant.'],['paint','Choose a paint colour under the car.'],['theme','Choose a dashboard theme.'],['accent','Choose an accent light colour.']];
+   const missing=required.find(([k])=>selection[k]===''||selection[k]===-1);
+   if(missing){
+     message(missing[1]);
+     const target={year:'setupYear',trim:'setupTrim',paint:'studioPaints',theme:'setupTheme',accent:'setupAccents'}[missing[0]];
+     const el=$(target);(el.querySelector('button')||el).focus();return;
+   }
+   const p=validate(Object.assign({},selection,{trim:selection.trim==='base'?'':selection.trim}));
    if(!p){message('Check your car and model year.');return}
    const k=settingsKey(p.car),prefs=get(k)||{};
-   Object.assign(prefs,{driver:p.name||'Driver',plate:p.plate||model[p.car].plate,paint:p.paint});
+   Object.assign(prefs,{driver:p.name||'Driver',plate:p.plate||model[p.car].plate,paint:p.paint,theme:selection.theme,accent:selection.accent});
+   if(selection.accent!==selection.originalAccent)delete prefs.accentColor;
    if(!store(k,prefs)||!store(key+'.'+p.car,{year:p.year,trim:p.trim})||!store(key,p.car)){
      message('Storage is unavailable. Allow site data or free some space, then retry.');return;
    }
@@ -199,6 +212,7 @@
  window.ProfileSetup={variants,open:()=>open(null),back:cancel,active:()=>opened,start(fn){
    boot=fn;
    const incoming=pending(),p=current();
+   const fallback=$('downloadFallback');if(fallback)fallback.remove();
    if(incoming||!p){
      window.onAltisHome=()=>{};window.onAltisBack=cancel;
      open(incoming);if(n&&n.ready)n.ready();

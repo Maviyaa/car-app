@@ -1,16 +1,16 @@
-# Altis Studio Beta
+# Altis Studio 1.7
 
-Choose a 2015 Toyota Corolla Altis or a Pakistan Suzuki Alto AGS. Pick a colour and variant, then select **Preview dashboard**. The year and trim of the Alto can stay unspecified. Driver name and plate are optional.
+[Open the website](https://car-app-psi-rose.vercel.app/) or [download the signed Android launcher](https://car-app-psi-rose.vercel.app/api/download). The website also offers an interactive preview. Both cars use the same installer. The browser preview stays separate from the profile on your panel.
 
-## One Android installer
+## Install on an Android head unit
 
-Both cars use [the same signed APK](https://car-app-psi-rose.vercel.app/api/download). It requires Android 6 or later, a compatible current Android System WebView and permission to install apps on the head unit. It runs directly on Android. Android Auto and CarPlay projection cannot install this app.
+1. Park the car. Open the website in your panel's browser, tap **Download APK** and open the download. If Android requests installation permission for your browser, restore its previous setting after installing. The panel needs Android 6 or later, a compatible Android System WebView and support for app installation. Android Auto and CarPlay projection alone cannot install this app.
+2. Launch Altis Studio as an ordinary app. Select Corolla Altis or Alto AGS. Choose your model year and trim, paint, dashboard theme and accent. Driver name and number plate are optional. Tap **Start launcher**. Later, use **Apps → My car** to edit. Year and trim personalise the label. The illustration represents the selected model.
+3. Test the original reverse camera, steering buttons, GPS, calls, music and sleep/wake behaviour. Keep the original Home app installed. If all checks pass and your panel allows it, use **Settings → System → Choose Home** to choose Altis Studio or switch back.
 
-1. Park the car and install the APK using the head unit's file manager. Restore any temporary installation permission afterwards.
-2. Open **Altis Studio** as an ordinary app. Select the car and tap **Start launcher**. The app remembers your choice. Use **Apps → My car** to switch later.
-3. Check the factory reverse camera, sound, steering controls, GPS, display size and startup speed before considering a change of default Home app. Keep the original launcher installed. If anything important stops working, keep the factory Home app selected.
+## Bluetooth music
 
-You can also set up your car on the website. Pick **Free Android APK → Save car profile** and copy the JSON file and APK to USB. On the head unit choose **Import profile**, check the details and confirm. Android browsers can send the same selection to an installed copy through **Open in installed app**. A profile includes any name and plate you enter. Share just the APK with other drivers.
+Pair your phone with the panel's original Bluetooth receiver and enable media audio on the phone. Select **Music → Bluetooth**. Choose the panel's BT Music app if necessary. Open that receiver and start music on the phone. **Local music** switches back to the built-in player. The launcher can dispatch media keys to the active Android player. Vendor hardware may hide incoming audio status or handle playback commands separately. Verify actual sound and controls on your panel.
 
 ## Optional updates
 
@@ -40,7 +40,7 @@ Open [the owner dashboard](https://car-app-psi-rose.vercel.app/admin/) and enter
 
 ### Optional panel reports
 
-In the 1.6 test build, **Settings → System → Panel check** shows Android hardware features and a recommended performance mode. The local check and the optional app scan do not submit a report. **Review report → Send once** shares only the panel model, Android API level, rounded memory, recommended mode and launcher version. The hosting service handles a normal HTTPS request.
+**Settings → System → Panel check** shows Android hardware features and a recommended performance mode. The local check and the optional app scan do not submit a report. **Review report → Send once** shares only the panel model, Android API level, rounded memory, recommended mode and launcher version. The hosting service handles a normal HTTPS request.
 
 The dashboard shows estimated submission counts by model, Android API, RAM and recommended mode over the last 30 Pakistan calendar days. A panel can submit again after 24 hours. Counts may include repeats and can change if temporary cache entries expire. Each feature still needs a real-world test on the installed head unit.
 

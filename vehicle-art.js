@@ -608,7 +608,7 @@
       root.classList.toggle('va-unknown',state===null);
       cancelAnimationFrame(frame);
       const from=phase,to=state===true?1:0;
-      if(from===to||state===null||reduced.matches||svg.closest('.reduce')||svg.classList.contains('va-initial')){
+      if(from===to||state===null||reduced.matches||document.documentElement.dataset.performance==='ultra'||svg.closest('.reduce')||svg.classList.contains('va-initial')){
         phase=to;render();return;
       }
       const start=performance.now(),duration=(to?590:480)*Math.abs(to-from);

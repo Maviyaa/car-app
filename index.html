@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script src="panel.js"></script>
 <link rel="stylesheet" href="main.css">
 <link rel="stylesheet" href="atlas.css">
 <link rel="stylesheet" href="music.css">
@@ -22,9 +23,10 @@
 <link rel="stylesheet" href="instruments.css">
 <link rel="stylesheet" href="profile.css">
 <link rel="stylesheet" href="updates.css">
+<link rel="stylesheet" href="panel.css">
 <link rel="stylesheet" href="demo.css">
 </head>
-<body>
+<body><div id="downloadFallback"><b>Altis Studio</b><a href="/downloads/Altis-Studio.apk" download="Altis-Studio.apk">Download APK</a></div>
 <section id="setup" aria-label="Set up your car" hidden></section>
 <main id="home" class="view">
   <nav class="rail panel" aria-label="Launcher">
@@ -110,6 +112,7 @@
         <div class="row"><div><label>Personal recording</label><p>Use a short audio clip in place of the greeting.</p></div><div class="buttons"><button id="resetRecording" hidden>Remove</button><button class="capsule" id="pickAudio">Choose audio</button><input type="file" accept="audio/*" id="recording" hidden></div></div>
       </section>
       <section id="display" hidden>
+        <div class="row"><label for="theme">Dashboard theme</label><select id="theme"><option value="studio">Studio</option><option value="midnight">Midnight</option><option value="graphite">Graphite</option></select></div>
         <div class="row"><label>Accent colour</label><div id="accents" class="swatches"></div></div>
         <div class="row"><label for="hours">24-hour clock</label><input id="hours" type="checkbox"></div>
         <div class="row"><label for="sysLight">Use system brightness</label><input id="sysLight" type="checkbox"></div>
@@ -126,6 +129,7 @@
         <div class="row"><label>Local weather</label><button class="capsule" data-view="weather">Choose city</button></div>
       </section>
       <section id="system" hidden>
+        <div class="row" id="panelRow"><div><label for="panelOpen">Panel &amp; performance</label><p id="panelSummary">Check this screen and choose a performance mode.</p></div><button class="capsule" id="panelOpen"><i data-icon="display"></i>Panel check</button></div>
         <div class="row androidOnly" id="updateRow" hidden><div><label for="updateCheck">Launcher updates</label><p id="updateStatus" role="status">Checks automatically when online.</p></div><button class="capsule" id="updateCheck">Check for updates</button></div>
         <div class="row"><div><label>Quick controls</label><p>Connections, sound, brightness and favourite apps.</p></div><button class="capsule" data-view="controls">Controls</button></div>
         <div class="row"><div><label>Car devices</label><p>Camera, steering buttons and phone projection apps.</p></div><button class="capsule" id="systemDevices">Set up</button></div>
@@ -134,7 +138,7 @@
         <div class="row androidOnly"><label>Bluetooth devices</label><button class="capsule" data-os="bluetoothSettings">Connect</button></div>
         <div class="row androidOnly"><label>Android location services</label><button class="capsule" data-os="locationSettings">Location</button></div>
         <div class="row webOnly"><div><label>Browser preview</label><p>Demo preferences stay in this browser tab. Live maps request tiles for the viewed area from OpenStreetMap. Location and camera are optional.</p></div></div>
-        <div class="row"><div><label>Altis Studio · 1.5 Beta</label><p>One launcher for Corolla Altis and Alto AGS. Vehicle status is read-only. Use Vehicle to check available inputs and your device details.</p></div></div>
+        <div class="row"><div><label>Altis Studio · 1.7</label><p>One launcher for Corolla Altis and Alto AGS. Vehicle status is read-only. Use Vehicle to check available inputs and your device details.</p></div></div>
       </section>
     </article>
   </div>
@@ -142,7 +146,7 @@
 <section id="apps" class="view sub" hidden>
   <header class="bar"><button class="orb" data-view="home" aria-label="Back to Home"><i data-icon="left"></i></button><h1>Apps</h1><button class="capsule" id="appsCar">My car</button><button class="capsule androidOnly" data-os="settings">Android settings</button></header>
   <div id="appGrid"></div>
- <div id="demoActions"><button id="demoVehicle" class="capsule">Test doors &amp; lights</button><button class="capsule" id="demoFull">Full screen</button><button class="capsule installAltis">Install web demo</button></div><p class="webOnly">Use Test in Engine, Tyres or Parking for sample data. GPS uses this device’s location with permission.</p>
+ <div id="demoActions"><button id="demoVehicle" class="capsule">Test doors &amp; lights</button><button class="capsule" id="demoFull">Full screen</button><a class="capsule" href="/api/download" download="Altis-Studio.apk">Download APK</a></div><p class="webOnly">Use Test in Engine, Tyres or Parking for sample data. GPS uses this device’s location with permission.</p>
 </section>
 <section id="weather" class="view sub" hidden>
   <header class="bar"><button class="orb" data-view="home" aria-label="Back to Home"><i data-icon="left"></i></button><h1>Weather</h1><select id="city" aria-label="Weather city"></select></header>
