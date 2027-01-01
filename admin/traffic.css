@@ -1,0 +1,95 @@
+#traffic{margin-top:18px}
+.trafficHeader,.trafficSync,.trafficFooter,#trafficPager{display:flex;align-items:center}
+.trafficHeader,.trafficFooter{gap:14px;flex-wrap:wrap;justify-content:space-between}
+.trafficTitle{margin-right:auto}
+.trafficSync,#trafficPager{font-size:12px;gap:7px;color:var(--dim)}
+.trafficSync{margin-top:3px}
+#trafficStamp{display:inline-flex;align-items:center;gap:8px}
+#trafficStamp:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+#traffic[data-state=live] #trafficStamp:before{background:var(--mint);box-shadow:0 0 8px #6edec55e}
+#traffic[data-state=error] #trafficStamp:before{background:#ffb59c}
+#trafficToggle{padding:0 4px;min-height:24px;font-size:12px;background:none;border:0;color:var(--ice)}
+#trafficToggle:hover{text-decoration:underline}
+#traffic .switch span{font-size:11px;color:var(--dim);font-weight:500}
+#traffic .switch [aria-pressed=true] span{color:var(--ice)}
+.trafficSearch{position:relative;min-width:0;margin:0}
+.trafficSearch svg{position:absolute;top:50%;left:12px;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+#trafficSearch{font-size:13px;height:41px;width:248px;padding:0 12px 0 39px;background:#0b111a}
+#trafficSearch::placeholder{font-size:13px}
+#trafficEmpty,#trafficError{font-size:14px;padding:23px 0 12px}
+#trafficError{color:#ffb59c}
+#trafficTable{table-layout:fixed;margin-top:8px}
+#trafficTable th,#trafficTable td{padding:12px 14px 12px 0;vertical-align:middle;overflow-wrap:anywhere}
+#trafficTable th:nth-child(1){width:21%}
+#trafficTable th:nth-child(2){width:20%}
+#trafficTable th:nth-child(3){width:22%}
+#trafficTable th:nth-child(5){width:14%}
+#trafficTable th:last-child,#trafficTable td:last-child{padding-right:0}
+#trafficTable td{font-size:13px;font-weight:530;line-height:1.42}
+#trafficTable td span{display:block;color:var(--dim);font-size:12px;font-weight:440;margin-top:2px}
+#trafficTable td:first-child div{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:34px;padding-left:44px}
+#trafficTable svg{position:absolute;left:0;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:8px;border-radius:10px;background:#183242;color:var(--ice)}
+#trafficTable tr[data-event=download] svg{background:#133432;color:var(--mint)}
+#trafficTable td:nth-child(3){color:#c4d4e6;font-weight:450;unicode-bidi:isolate}
+#trafficTable td:last-child{white-space:nowrap}
+.trafficFooter{border-top:1px solid var(--line);margin-top:3px;padding-top:14px}
+#trafficNote{flex:1 1 315px}
+#trafficNote:empty{display:none}
+#trafficPosition{margin-right:6px}
+#trafficPager button{padding:0;width:34px;min-height:34px;border-radius:9px}
+#trafficPager button:disabled{opacity:.4;cursor:default}
+#trafficPrev svg{transform:rotate(180deg)}
+@media(max-width:960px){
+ .trafficHeader{gap:10px}
+ #traffic .switch button{padding-inline:9px;gap:5px}
+ #trafficSearch{width:232px}
+ #trafficTable td{font-size:12px}
+ #trafficTable th,#trafficTable td{padding-right:9px}
+ #trafficTable td:first-child div{padding-left:36px}
+ #trafficTable svg{width:29px;height:29px;padding:6px}
+}
+@media(max-width:820px){
+ .trafficTitle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+ .trafficSync{margin:0}
+ .trafficSearch{flex:1}
+ #trafficSearch{width:100%;font-size:16px}
+ #traffic .switch button{min-height:33px}
+}
+@media(max-width:760px){
+ #traffic{margin-top:12px}
+ #trafficTable,#trafficTable tbody{display:block}
+ #trafficTable thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #trafficTable thead tr{display:block;overflow:hidden;width:1px;height:1px}
+ #trafficTable thead th{position:absolute;clip-path:inset(50%);padding:0;border:0;width:1px;height:1px;overflow:hidden}
+ #trafficTable tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding:16px 0;border-top:1px solid var(--line)}
+ #trafficTable td{padding:0;border:0;min-width:0;font-size:13px}
+ #trafficTable td:first-child div{padding-left:41px}
+ #trafficTable svg{width:32px;height:32px;padding:7px}
+ #trafficTable td:last-child{grid-area:1/2;align-self:center}
+ #trafficTable td:nth-child(2){grid-area:2/1}
+ #trafficTable td:nth-child(3){grid-area:3/1/4/3}
+ #trafficTable td:nth-child(2):before,#trafficTable td:nth-child(4):before,#trafficTable td:nth-child(3):before{display:block;color:var(--dim);font-size:11px;margin-bottom:3px;font-weight:450}
+ #trafficTable td:nth-child(2):before{content:"Approx. location"}
+ #trafficTable td:nth-child(4):before{content:"Device & browser"}
+ #trafficTable td:nth-child(3){display:flex;align-items:baseline;gap:8px}
+ #trafficTable td:nth-child(3):before{content:"Referrer";margin:0}
+ .trafficFooter{margin:0;gap:10px}
+ #trafficPager button{width:38px;min-height:38px}
+}
+@media(max-width:630px){
+ #traffic .switch{width:100%}
+ #traffic .switch button{flex:auto;min-height:36px;padding-inline:5px;font-size:12px}
+ #trafficPager{width:100%;order:-1}
+ #trafficPosition{margin-right:auto}
+}
+@media(max-width:410px){
+ #trafficTable tr{grid-template-columns:1.1fr 1fr;column-gap:10px}
+ #trafficTable td:nth-child(4){grid-area:2/2}
+ #trafficTable td:first-child div{padding-left:0}
+ #trafficTable svg{display:none}
+ #traffic .switch button{gap:4px}
+}
+@media(max-width:350px){
+ #traffic .switch button{font-size:11px;padding-inline:3px}
+ #traffic .switch span{font-size:10px}
+}

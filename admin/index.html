@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="/admin/owner.css">
 <link rel="stylesheet" href="/admin/publish.css">
 <link rel="stylesheet" href="/admin/panels.css">
+<link rel="stylesheet" href="/admin/traffic.css">
+<script src="/admin/traffic.js" defer></script>
 <script src="/admin/panels.js" defer></script>
 <script src="/admin/owner.js" defer></script>
 <script src="/admin/bridge.js" defer></script>
@@ -25,6 +27,8 @@
 <symbol id="boxIcon" viewBox="0 0 24 24"><path d="m12 3 9 4.5v9L12 21l-9-4.5v-9Zm0 18v-9L3 7.5m9 4.5 9-4.5M7.5 5.25l9 4.5"/></symbol>
 <symbol id="lockIcon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
 <symbol id="chartIcon" viewBox="0 0 24 24"><path d="M4 20h16M6 16v-4m6 4V4m6 12V8"/></symbol>
+<symbol id="visitIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18m-9-9c-5 4-5 14 0 18 5-4 5-14 0-18Z"/></symbol>
+<symbol id="searchIcon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.75"/><path d="m15 15 6 6"/></symbol>
 </defs></svg>
 <header class="mast">
 <div class="wrap head">
@@ -43,7 +47,7 @@
  <form id="ownerLogin" class="card" method="post" action="/api/owner">
   <div class="lock"><svg><use href="#lockIcon"/></svg></div>
   <h2>Owner sign in</h2>
-  <p>Use your private key to view downloads, read panel reports and publish updates.</p>
+  <p>Use your private key to view traffic, downloads and panel reports or publish updates.</p>
   <label for="ownerKey">Owner key</label>
   <input type="password" id="ownerKey" name="key" placeholder="Paste your owner key" autocomplete="current-password" maxlength="192" required>
   <p role="alert" id="loginError" hidden></p>
@@ -66,11 +70,39 @@
  <div class="summary">
   <article class="card primaryStat"><div class="statLabel"><svg><use href="#downloadIcon"/></svg>Total downloads</div><strong class="metric" id="total">—</strong><p id="totalNote">All tracked GitHub releases</p></article>
   <article class="card"><div class="statLabel"><svg><use href="#boxIcon"/></svg>Latest release</div><strong class="metric" id="latestCount">—</strong><p id="latestNote">GitHub downloads</p></article>
-  <article class="card"><div class="statLabel"><svg><use href="#chartIcon"/></svg>Website requests today</div><strong class="metric" id="today">—</strong><p id="todayNote">Since midnight in Pakistan</p></article>
+  <article class="card"><div class="statLabel"><svg><use href="#chartIcon"/></svg>APK requests today</div><strong class="metric" id="today">—</strong><p id="todayNote">Since midnight in Pakistan</p></article>
  </div>
+ <article id="traffic" class="card" aria-labelledby="trafficTitle">
+  <div class="trafficHeader">
+   <div class="trafficTitle">
+    <h2 id="trafficTitle">Live traffic</h2>
+    <div class="trafficSync"><span id="trafficStamp">Checking for activity…</span><button type="button" id="trafficToggle" hidden>Pause</button></div>
+   </div>
+   <div class="switch" role="group" aria-label="Traffic type">
+    <button type="button" data-traffic="all" aria-pressed="true">All <span>—</span></button>
+    <button type="button" data-traffic="visit" aria-pressed="false">Visits <span>—</span></button>
+    <button type="button" data-traffic="download" aria-pressed="false">Downloads <span>—</span></button>
+   </div>
+   <label class="trafficSearch"><svg aria-hidden="true"><use href="#searchIcon"/></svg><input type="search" id="trafficSearch" maxlength="100" autocomplete="off" aria-label="Search traffic by location, source, device or car" placeholder="City, source or device"></label>
+  </div>
+  <p id="trafficError" role="alert" hidden></p>
+  <p id="trafficEmpty" role="status">Loading recent activity…</p>
+  <table id="trafficTable" aria-label="Recent website visits and APK download requests" hidden>
+   <thead><tr><th scope="col">Activity</th><th scope="col">Approx. location</th><th scope="col">Referrer</th><th scope="col">Device &amp; browser</th><th scope="col">Time (PKT)</th></tr></thead>
+   <tbody id="trafficRows"></tbody>
+  </table>
+  <div class="trafficFooter">
+   <p id="trafficNote" class="caption"></p>
+   <div id="trafficPager" hidden>
+    <span id="trafficPosition" role="status"></span>
+    <button type="button" id="trafficPrev" aria-label="Previous traffic page"><svg aria-hidden="true"><use href="#arrowIcon"/></svg></button>
+    <button type="button" id="trafficNext" aria-label="Next traffic page"><svg aria-hidden="true"><use href="#arrowIcon"/></svg></button>
+   </div>
+  </div>
+ </article>
  <div class="details">
   <article class="card chartBox">
-   <div class="pair"><h2>Website requests</h2><span id="source" class="pill">Checking</span></div>
+   <div class="pair"><h2>Website APK requests</h2><span id="source" class="pill">Checking</span></div>
    <div class="period"><strong id="period">—</strong><span id="periodNote"></span></div>
    <div id="chart" aria-label="Daily download requests"></div>
    <p class="caption" id="chartInfo"></p>

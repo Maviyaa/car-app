@@ -1,5 +1,7 @@
 'use strict';
 const {record}=require('../lib/counts.cjs');
+const activity=require('../lib/traffic.cjs');
+const {isProbe}=require('../lib/traffic-metadata.cjs');
 const version=require('../updates.json').versionName;
 const release='https://github.com/Maviyaa/car-app/releases/download/v'+encodeURIComponent(version)+'/Altis-Studio.apk';
 
@@ -13,14 +15,17 @@ module.exports = function download(req,res){
     res.setHeader('Allow','GET, HEAD');res.statusCode=405;res.end();return;
   }
   const h=req.headers;
-  const browserProbe=/prefetch|prerender/i.test([h['sec-purpose'],h.purpose,h['x-purpose']].join(' '));
-  if(req.method==='GET' && !browserProbe && !h.range && !/bot\b|crawler|spider|unfurl|preview/i.test(h['user-agent']||'')){
-    let car='direct';
+  if(req.method==='GET'&&!isProbe(h)){
+    let car='direct',ref='';
     try{
-      const selected=new URL(req.url,'https://launcher.invalid').searchParams.get('car');
-      if((selected==='altis'||selected==='alto')&&h['sec-fetch-site']!=='cross-site')car=selected;
+      const search=new URL(req.url,'https://launcher.invalid').searchParams;
+      if(h['sec-fetch-site']!=='cross-site'){
+        const selected=search.get('car');
+        if(selected==='altis'||selected==='alto')car=selected;
+        if(h['sec-fetch-site']==='same-origin'||h.referer?.startsWith('https://'+h.host+'/'))ref=search.get('src');
+      }
     }catch{}
-    const pending=record(car).catch(()=>false);
+    const pending=Promise.allSettled([record(car),activity.record(h,{type:'download',car,ref})]);
     try{require('@vercel/functions').waitUntil(pending)}catch{}
   }
   res.statusCode=302;res.setHeader('Location',release);res.end();

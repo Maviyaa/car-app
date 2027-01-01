@@ -60,7 +60,7 @@
         <p>${web?'Preview the dashboard here, or install the Android app on your car screen.':'Set up your dashboard while parked. You can change these details later.'}</p>
       </div>
       <div class="rideCards">${Object.keys(model).map(id=>'<button class="rideCard" id="select-'+id+'"><span class="choicePhoto carWrap"></span><span class="rideCaption"><img alt="" src="'+model[id].badge+'"><span><small>'+model[id].make+'</small><strong>'+model[id].name+(id==='alto'?' AGS':'')+'</strong></span><i>'+symbol('right')+'</i></span></button>').join('')}</div>
-      <p class="choiceNote">${web?'Android 6+ with a compatible System WebView. Check audio and the reverse camera before changing your Home app.':'Your car profile stays on this device.'}</p>
+      <p class="choiceNote">${web?'Android 6+ with a compatible System WebView. Test audio and the camera before changing Home. <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Website privacy</a>':'Your car profile stays on this device.'}</p>
     </section>
     <div class="setupBody" id="personalise" hidden>
      <section class="setupStage">
@@ -118,7 +118,13 @@
      originalAccent:prefs.accent
    });
  }
+ // Send only the model selected for this link. A draft must not change the active preview.
+ function downloadCar(link,car){
+   if(!web||!link||location.protocol==='file:')return;
+   link.setAttribute('href','/api/download'+(car==='altis'||car==='alto'?'?car='+car:''));
+ }
  function chooseModel(){
+   downloadCar($('apkDownload'));
    if(selection)drafts[selection.car]=selection;
    selection=null;
    Garage.release($('studioArt'));
@@ -130,6 +136,7 @@
    }
  }
  function showForm(){
+   downloadCar($('apkDownload'),selection.car);
    for(const node of host.querySelectorAll('.choicePhoto'))Garage.release(node);
    $('vehicleChoice').hidden=true;$('personalise').hidden=false;host.scrollTop=0;
    host.dataset.stage='form';message('');fill();
@@ -192,6 +199,7 @@
    location.reload();
  }
  function begin(p){
+   downloadCar(document.querySelector('#demoActions a[download]'),p.car);
    const m=model[p.car],trim=m.trims.find(t=>t[0]===p.trim)[1];
    const sub=p.car==='alto'?[p.year,trim].filter(Boolean).join(' · '):[p.year,p.trim?trim.replace('Altis ',''):''].filter(Boolean).join(' · ');
    window.CarProfile={id:p.car,make:m.make,name:m.name,sub,trim,year:p.year,plate:m.plate,key:settingsKey(p.car)};

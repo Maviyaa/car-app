@@ -38,6 +38,12 @@ Open [the owner dashboard](https://car-app-psi-rose.vercel.app/admin/) and enter
 - The website's main download button redirects to the same signed release file for both cars. The app saves aggregate website request counts by chosen model and Pakistan calendar day. No driver name, plate, GPS, device ID or address is stored by the counter. Hosting providers handle normal network requests.
 - The last 7 or 30 days can be exported to CSV. Vercel Runtime Cache yields estimates that may lose requests under concurrency or eviction. For durable atomic counters, configure a Redis REST store using `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` together. Only new requests enter that store. Request counters expire after 30 days.
 
+### Live traffic
+
+The private **Live traffic** table refreshes every 15 seconds while visible. Choose **Visits** for public page loads or **Downloads** for APK requests. Search by country, city, referring domain, device, browser, OS or selected car. **Pause** holds the current results while you read them. The dashboard's 7- and 30-day buttons also apply to this table.
+
+The feed shows up to 300 recent events from the last 30 days. City and country are network estimates. A missing referrer appears as **Direct or unknown**. Returning visitors can appear more than once. Older aggregate counts do not contain individual event details. The website does not collect a driver name, plate, raw IP address, GPS coordinates, visitor ID or full referring URL in this feed. See [Website privacy](https://car-app-psi-rose.vercel.app/privacy.html).
+
 ### Optional panel reports
 
 **Settings → System → Panel check** shows Android hardware features and a recommended performance mode. The local check and the optional app scan do not submit a report. **Review report → Send once** shares only the panel model, Android API level, rounded memory, recommended mode and launcher version. The hosting service handles a normal HTTPS request.

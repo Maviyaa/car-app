@@ -18,3 +18,4 @@
 #downloadFallback a,#demoActions a{color:#71dbff;text-decoration:none}
 #downloadFallback a{padding:18px;margin:24px;border:1px solid #71dbff;border-radius:32px}
 #demoActions a{display:inline-flex;align-items:center;justify-content:center}
+.choiceNote a{color:#8ee3ff;text-underline-offset:3px;white-space:nowrap}

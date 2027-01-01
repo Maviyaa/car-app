@@ -109,7 +109,7 @@
      releaseRows();draw();
      set('stamp','Updated '+clock.format(new Date(report.asOf))+' PKT');
      mode('dashboard');error('error');error('loginError');
-     window.dispatchEvent(new Event('studio-report-ready'));
+     window.dispatchEvent(new CustomEvent('studio-report-ready',{detail:{range}}));
    }catch(e){
      if(request!==current)return;
      if(e.status===401||!data){
@@ -134,7 +134,15 @@
  };
  $('refresh').onclick=refresh;
  window.addEventListener('studio-published',()=>{refresh();setTimeout(()=>{if(data&&!document.hidden)refresh()},70000)});
- for(const b of document.querySelectorAll('[data-range]'))b.onclick=()=>{if(data){range=+b.dataset.range;draw()}};
+ window.addEventListener('studio-session-expired',()=>{
+   if(data){clear();error('loginError','Your session expired. Sign in again.')}
+ });
+ for(const b of document.querySelectorAll('[data-range]'))b.onclick=()=>{
+   if(data){
+     range=+b.dataset.range;draw();
+     window.dispatchEvent(new CustomEvent('studio-range-changed',{detail:{range}}));
+   }
+ };
  $('export').onclick=()=>{
    if(!data)return;
    const rows=[['Date (PKT)','Altis requests','Alto requests','Unselected','Requests','Source']];
